@@ -103,7 +103,12 @@ export default function BlogDetailPage() {
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal-800 leading-tight">
-            {post.id === 4 ? (
+            {post.id === 5 ? (
+              <>
+                Tulip City Sector 3 Dharuhera:{' '}
+                <span className="gold-gradient-text font-serif">Residential Plots, Price, Location &amp; Complete Project Guide</span>
+              </>
+            ) : post.id === 4 ? (
               <>
                 MGH Anandam Sector 19 Dharuhera:{' '}
                 <span className="gold-gradient-text font-serif">Residential Plots, Price, Location &amp; Project Guide</span>
@@ -160,13 +165,22 @@ export default function BlogDetailPage() {
         <div className="relative rounded-2xl overflow-hidden border border-borderlight shadow-md mb-10 aspect-[16/9] sm:aspect-[21/9] bg-cream">
           <img
             src={post.coverImage}
-            alt={post.id === 3 ? "Property investment in Dharuhera Haryana" : post.title}
+            alt={
+              post.id === 5
+                ? 'Tulip City Sector 3 Dharuhera residential plots near NH-48'
+                : post.id === 3
+                ? 'Property investment in Dharuhera Haryana'
+                : post.title
+            }
+            title={post.id === 5 ? 'Tulip City Dharuhera Residential Plot Guide' : post.title}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
             <span className="text-[11px] font-bold tracking-wider uppercase text-gold-400 block">
-              {post.id === 4
+              {post.id === 5
+                ? 'Tulip City Project Guide'
+                : post.id === 4
                 ? 'MGH Anandam Project Guide'
                 : post.id === 3
                 ? 'Property Investment Guide'
@@ -1062,6 +1076,432 @@ export default function BlogDetailPage() {
                   <p><strong>Phone:</strong> <a href="tel:+919053848222" className="text-gold-700 font-bold hover:underline">+91 90538 48222</a> &bull; <strong>Website:</strong> <a href="https://www.vedikrealty.com" className="text-gold-700 font-bold hover:underline">www.vedikrealty.com</a></p>
                 </div>
               </div>
+            </section>
+
+          </div>
+        ) : post.id === 5 ? (
+          /* POST 5 CONTENT: Tulip City Sector 3 Dharuhera */
+          <div className="prose prose-slate max-w-none space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+
+            {/* Intro Lead */}
+            <div className="space-y-4">
+              <p className="text-base sm:text-lg text-charcoal-800 font-medium leading-relaxed bg-white p-5 rounded-2xl border-l-4 border-gold-500 shadow-xs">
+                Are you looking for <strong>residential plots in Dharuhera, Haryana</strong>, with convenient highway connectivity and planned residential surroundings? <strong>Tulip City</strong>, located in Sector 3, Dharuhera, is a residential plotted development offering property opportunities for buyers planning to build their dream home or explore long-term property ownership.
+              </p>
+              <p>
+                With its connectivity towards NH-48, wide roads and green surroundings, Tulip City is a project worth exploring for buyers searching for{' '}
+                <Link to="/properties" className="font-semibold text-gold-700 hover:underline">
+                  property in Dharuhera
+                </Link>.
+              </p>
+              <p>
+                Vedik Realty provides property consultation, project information and site visit assistance to help buyers make informed decisions.
+              </p>
+            </div>
+
+            {/* Section 1: Project Overview */}
+            <section id="project-overview" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Tulip City Dharuhera – Project Overview
+              </h2>
+              <p>
+                <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  Tulip City Sector 3 Dharuhera
+                </Link>{' '}
+                is a residential plotted development offering residential land options within a planned township environment.
+              </p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-3">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-gold-700" />
+                  <span>Featured Property Details</span>
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Project Name: Tulip City',
+                    'Location: Sector 3, Dharuhera, Haryana',
+                    'Property Type: Residential Plot',
+                    'Plot Size: 125 Square Yards',
+                    'Facing: East Facing',
+                    'Advertised Price: ₹67,000 Per Gaj',
+                    'Connectivity: NH-48',
+                    'Wide Internal Roads',
+                    'Parks and Green Spaces',
+                    'Planned Residential Infrastructure'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="text-sm text-slate-600">
+                Current plot availability and project details should be confirmed before booking.
+              </p>
+            </section>
+
+            {/* Section 2: Plot Price */}
+            <section id="plot-price" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Tulip City Dharuhera Plot Price
+              </h2>
+              <p>
+                If you are searching for a 125 gaj residential plot in Dharuhera, Tulip City offers a property option worth evaluating.
+              </p>
+
+              <div className="overflow-x-auto rounded-2xl border border-borderlight bg-white shadow-xs">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-cream border-b border-borderlight text-charcoal-800 font-bold">
+                      <th className="py-3.5 px-4">Property Details</th>
+                      <th className="py-3.5 px-4">Information</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-borderlight">
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Plot Size</td>
+                      <td className="py-3 px-4">125 Square Yards</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Approximate Area</td>
+                      <td className="py-3 px-4">1,125 Square Feet</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Facing</td>
+                      <td className="py-3 px-4">East Facing</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Advertised Rate</td>
+                      <td className="py-3 px-4">₹67,000 Per Gaj</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Estimated Base Price</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹83.75 Lakh</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="text-xs sm:text-sm text-slate-600 italic">
+                The estimated base price is calculated using the advertised rate of ₹67,000 per square yard. Registration charges, applicable taxes, development charges and other expenses may be additional. Buyers should confirm the final property cost and payment terms with Vedik Realty.
+              </p>
+            </section>
+
+            {/* Section 3: Location Advantages */}
+            <section id="location-advantages" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Location Advantages of Tulip City Sector 3 Dharuhera
+              </h2>
+              <p>
+                Location plays an important role when purchasing residential property. Tulip City is situated in Sector 3, Dharuhera, with road connectivity towards NH-48 and nearby residential and industrial areas.
+              </p>
+              <div className="p-5 rounded-2xl bg-cream border border-borderlight space-y-2.5">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-gold-700" />
+                  <span>Key Location Advantages</span>
+                </h3>
+                <ul className="space-y-2 text-sm">
+                  {[
+                    'Connectivity towards Delhi–Jaipur Highway (NH-48)',
+                    'Road access towards Gurugram and Manesar',
+                    'Connectivity to Bhiwadi and Rewari',
+                    'Proximity to nearby industrial and employment areas',
+                    'Access to residential neighbourhoods and local facilities'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                Buyers should evaluate actual travel distances and surrounding infrastructure during a personal site visit.
+              </p>
+            </section>
+
+            {/* Section 4: Township Features */}
+            <section id="township-features" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Township Features and Residential Amenities
+              </h2>
+              <p>
+                Tulip City promotional information highlights several features designed to support residential living.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    title: 'Wide Internal Roads',
+                    desc: 'Planned internal roads provide access to residential plots and support movement within the township.'
+                  },
+                  {
+                    title: 'Parks and Green Areas',
+                    desc: 'Green spaces and parks contribute to the residential environment and offer opportunities for outdoor activities.'
+                  },
+                  {
+                    title: 'Planned Residential Development',
+                    desc: 'The township offers residential plot options for buyers who wish to construct a home according to their requirements, subject to applicable building regulations.'
+                  },
+                  {
+                    title: 'East-Facing Residential Plot',
+                    desc: 'The featured 125 square yard plot is advertised as east-facing. Buyers who prefer a particular orientation can explore this option and verify its actual facing and dimensions during a site visit.'
+                  }
+                ].map((feature) => (
+                  <div key={feature.title} className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1.5">
+                    <h3 className="font-serif text-lg font-bold text-charcoal-800">{feature.title}</h3>
+                    <p className="text-sm text-slate-600">{feature.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1.5">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800">Essential Infrastructure</h3>
+                <p className="text-sm text-slate-600">
+                  Buyers should check the current availability and operational status of electricity, water supply, drainage and other essential facilities before purchasing.
+                </p>
+              </div>
+            </section>
+
+            {/* Section 5: Why Consider */}
+            <section id="why-consider" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Why Consider Property in Tulip City Dharuhera?
+              </h2>
+              <p>
+                For individuals exploring residential plots near NH-48, Tulip City offers several factors worth considering:
+              </p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  'Residential plot options in Sector 3',
+                  'Connectivity towards major highways',
+                  'Planned residential surroundings',
+                  'Parks and open green spaces',
+                  'Opportunity to construct a customised home',
+                  'Proximity to nearby employment areas'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-slate-600">
+                Property appreciation is influenced by market conditions, infrastructure development, demand and project progress. Buyers should conduct independent research before making an investment decision.
+              </p>
+            </section>
+
+            {/* Section 6: Tulip City vs MGH Anandam */}
+            <section id="tulip-vs-anandam" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Tulip City vs MGH Anandam Dharuhera
+              </h2>
+              <p>
+                Buyers searching for residential plots in Dharuhera can also explore{' '}
+                <Link to="/blog/mgh-anandam-sector-19-dharuhera-plots-price" className="font-semibold text-gold-700 hover:underline">
+                  MGH Anandam in Sector 19
+                </Link>.
+              </p>
+
+              <div className="overflow-x-auto rounded-2xl border border-borderlight bg-white shadow-xs">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-cream border-b border-borderlight text-charcoal-800 font-bold">
+                      <th className="py-3.5 px-4">Feature</th>
+                      <th className="py-3.5 px-4">Tulip City</th>
+                      <th className="py-3.5 px-4">MGH Anandam</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-borderlight">
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Location</td>
+                      <td className="py-3 px-4">Sector 3</td>
+                      <td className="py-3 px-4">Sector 19</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Advertised Plot Sizes</td>
+                      <td className="py-3 px-4">125 Sq. Yards</td>
+                      <td className="py-3 px-4">102, 110 and 116 Sq. Yards</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Advertised Rate</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹67,000 Per Gaj</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹70,000 Per Gaj</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Property Type</td>
+                      <td className="py-3 px-4">Residential Plots</td>
+                      <td className="py-3 px-4">Residential Plots</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Connectivity</td>
+                      <td className="py-3 px-4">NH-48</td>
+                      <td className="py-3 px-4">NH-48 and KMP Expressway</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                Both projects offer different property options. Buyers should compare location, plot dimensions, documentation, development status, infrastructure and total purchase cost before selecting a property. Explore our{' '}
+                <Link to="/blog/mgh-anandam-sector-19-dharuhera-plots-price" className="font-semibold text-gold-700 hover:underline">
+                  MGH Anandam Sector 19 Dharuhera project guide
+                </Link>{' '}
+                to learn more about residential plot opportunities in Sector 19.
+              </p>
+            </section>
+
+            {/* Section 7: Things to Verify */}
+            <section id="things-to-verify" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Things to Verify Before Buying a Plot in Tulip City
+              </h2>
+              <p>Before booking a residential plot, buyers should carefully review the following:</p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-2.5">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Property ownership and title documents',
+                    'Applicable RERA registration and project approvals',
+                    'Approved township layout',
+                    'Actual plot size and facing direction',
+                    'Registry eligibility',
+                    'Development and possession status',
+                    'Loan eligibility and payment terms',
+                    'Total property cost, including additional charges'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <FileCheck className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                A personal site visit and independent legal document verification are recommended before making any payment.
+              </p>
+            </section>
+
+            {/* Section 8: How Vedik Realty Can Help */}
+            <section id="how-vedik-helps" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                How Vedik Realty Can Help You
+              </h2>
+              <p>
+                Vedik Realty is a real estate and property consultancy based in Dharuhera, Haryana. We assist buyers in exploring suitable residential plots, residential properties and commercial property opportunities according to their requirements.
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                {[
+                  'Residential plot enquiries',
+                  'Property buying and selling assistance',
+                  'Project information',
+                  'Property price and availability assistance',
+                  'Site visit coordination',
+                  'Real estate consultation'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <ShieldCheck className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/properties/tulip-city-sector-3-dharuhera"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gold-500 text-white hover:text-charcoal-900 font-bold text-xs uppercase tracking-wider transition shadow-sm"
+                >
+                  <span>View Tulip City Property</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/properties"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-borderlight bg-white hover:border-gold-500 text-charcoal-800 font-bold text-xs uppercase tracking-wider transition shadow-xs"
+                >
+                  <span>All Properties</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-borderlight bg-cream hover:border-gold-500 text-charcoal-800 font-bold text-xs uppercase tracking-wider transition shadow-xs"
+                >
+                  <span>Contact Vedik Realty</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </section>
+
+            {/* Section 9: FAQ */}
+            <section id="faq" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Frequently Asked Questions About Tulip City Dharuhera
+              </h2>
+              <div className="space-y-3">
+                {[
+                  {
+                    q: 'Where is Tulip City located?',
+                    a: 'Tulip City is located in Sector 3, Dharuhera, Haryana, with connectivity towards NH-48.'
+                  },
+                  {
+                    q: 'What is the plot price in Tulip City Dharuhera?',
+                    a: 'The featured residential plot is advertised at ₹67,000 per gaj. Current pricing and availability should be confirmed with Vedik Realty.'
+                  },
+                  {
+                    q: 'What is the estimated cost of a 125 gaj plot in Tulip City?',
+                    a: 'At the advertised rate of ₹67,000 per gaj, the estimated base price is ₹83.75 lakh, excluding additional applicable charges.'
+                  },
+                  {
+                    q: 'Is an east-facing plot available in Tulip City?',
+                    a: 'The featured 125 square yard plot is advertised as east-facing. Buyers should confirm its current availability and actual orientation.'
+                  },
+                  {
+                    q: 'Is Tulip City RERA approved?',
+                    a: 'Project promotional information mentions RERA approval. Buyers should independently verify the applicable RERA registration number, project details and approval documents through the official authority before purchasing.'
+                  },
+                  {
+                    q: 'Is Tulip City suitable for residential construction?',
+                    a: 'Tulip City is promoted as a residential plotted development. Construction is subject to applicable building regulations, approved plans and township guidelines.'
+                  },
+                  {
+                    q: 'How can I arrange a site visit?',
+                    a: 'Contact Vedik Realty to enquire about current property availability and schedule a site visit.'
+                  }
+                ].map((faq) => (
+                  <div key={faq.q} className="p-4 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1">
+                    <h3 className="font-serif text-base font-bold text-charcoal-800">{faq.q}</h3>
+                    <p className="text-sm text-slate-600">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Office Contact & Disclaimer */}
+            <section className="space-y-4 pt-4">
+              <div className="bg-cream p-6 rounded-2xl border border-borderlight space-y-3 text-xs sm:text-sm">
+                <p className="font-bold text-charcoal-800">
+                  Looking for an east-facing residential plot in Tulip City Sector 3 Dharuhera? Book Your Site Visit Today!
+                </p>
+                <ul className="space-y-1.5 text-slate-700">
+                  <li className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-gold-700 shrink-0" />
+                    <span>First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, Haryana – 123106</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <PhoneCall className="w-4 h-4 text-gold-700 shrink-0" />
+                    <span>
+                      <a href="tel:+919053848222" className="hover:text-gold-700 font-semibold">+91 90538 48222</a>
+                      {' | '}
+                      <a href="tel:+919728295353" className="hover:text-gold-700 font-semibold">+91 97282 95353</a>
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ExternalLink className="w-4 h-4 text-gold-700 shrink-0" />
+                    <a href="https://www.vedikrealty.com/" className="hover:text-gold-700 font-semibold">www.vedikrealty.com</a>
+                  </li>
+                </ul>
+                <p className="pt-2 italic text-slate-500 font-serif text-xs">
+                  VEDIK REALTY — Finding Spaces, Building Futures.
+                </p>
+              </div>
+              <p className="text-xs text-slate-500 italic">
+                Disclaimer: Property prices, availability, amenities, approvals, payment offers and project details are subject to confirmation and change. Buyers should independently verify relevant legal documents and project approvals before purchasing. Future property returns are not guaranteed.
+              </p>
             </section>
 
           </div>

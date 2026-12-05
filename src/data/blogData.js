@@ -148,5 +148,46 @@ export const BLOG_POSTS = [
       { id: 'why-vedik-realty', title: 'Why Choose Vedik Realty?' },
       { id: 'faq', title: 'Frequently Asked Questions' }
     ]
+  },
+  {
+    id: 5,
+    slug: 'tulip-city-sector-3-dharuhera-plots-price',
+    title: 'Tulip City Sector 3 Dharuhera: Residential Plots, Price, Location & Complete Project Guide',
+    metaTitle: 'Tulip City Sector 3 Dharuhera | Residential Plots & Price',
+    metaDescription: 'Explore Tulip City Sector 3 Dharuhera, featuring a 125 sq. yard east-facing residential plot at ₹67,000 per gaj. Contact Vedik Realty for details.',
+    primaryKeyword: 'Tulip City Dharuhera',
+    secondaryKeywords: [
+      'Residential Plots in Sector 3 Dharuhera',
+      'Tulip City Sector 3 Dharuhera',
+      'Tulip City Plot Price',
+      'Residential Plots in Dharuhera',
+      'Property in Dharuhera',
+      'Plots for Sale in Dharuhera',
+      'East Facing Plot in Dharuhera',
+      'Property Near NH-48',
+      '125 Gaj Plot in Dharuhera',
+      'Sector 3 Dharuhera Property',
+      'Real Estate in Dharuhera',
+      'Property Dealer in Dharuhera',
+      'Vedik Realty'
+    ],
+    excerpt: 'Explore Tulip City Sector 3 Dharuhera, featuring a 125 sq. yard east-facing residential plot at an advertised rate of ₹67,000 per gaj. Discover project features, NH-48 connectivity, estimated property prices and site visit opportunities with Vedik Realty.',
+    author: 'Vedik Realty',
+    publishedDate: '2026-12-05',
+    readTime: '5–6 min read',
+    category: 'Project Guide',
+    coverImage: '/tulip-city-sector-3-dharuhera.webp',
+    canonicalUrl: 'https://vedikrealty.com/blog/tulip-city-sector-3-dharuhera-plots-price',
+    tableOfContents: [
+      { id: 'project-overview', title: 'Tulip City Dharuhera – Project Overview' },
+      { id: 'plot-price', title: 'Tulip City Dharuhera Plot Price' },
+      { id: 'location-advantages', title: 'Location Advantages of Tulip City' },
+      { id: 'township-features', title: 'Township Features and Residential Amenities' },
+      { id: 'why-consider', title: 'Why Consider Property in Tulip City?' },
+      { id: 'tulip-vs-anandam', title: 'Tulip City vs MGH Anandam Dharuhera' },
+      { id: 'things-to-verify', title: 'Things to Verify Before Buying a Plot' },
+      { id: 'how-vedik-helps', title: 'How Vedik Realty Can Help You' },
+      { id: 'faq', title: 'Frequently Asked Questions' }
+    ]
   }
 ];
