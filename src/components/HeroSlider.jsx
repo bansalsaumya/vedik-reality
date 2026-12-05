@@ -74,6 +74,8 @@ export default function HeroSlider() {
           >
             <img
               src={slide.image}
+              srcSet={`${slide.image.replace('w=1280', 'w=640')} 640w, ${slide.image} 1280w`}
+              sizes="100vw"
               alt={slide.alt || slide.title}
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchPriority={index === 0 ? 'high' : 'low'}
