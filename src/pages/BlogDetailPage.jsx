@@ -103,7 +103,12 @@ export default function BlogDetailPage() {
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal-800 leading-tight">
-            {post.id === 5 ? (
+            {post.id === 6 ? (
+              <>
+                Best Areas to Buy Residential Plots in Dharuhera:{' '}
+                <span className="gold-gradient-text font-serif">Sector 3, 19 &amp; 24</span>
+              </>
+            ) : post.id === 5 ? (
               <>
                 Tulip City Sector 3 Dharuhera:{' '}
                 <span className="gold-gradient-text font-serif">Residential Plots, Price, Location &amp; Complete Project Guide</span>
@@ -166,7 +171,9 @@ export default function BlogDetailPage() {
           <img
             src={post.coverImage}
             alt={
-              post.id === 5
+              post.id === 6
+                ? 'Residential plots in Sector 3, Sector 19 and Sector 24 Dharuhera Haryana – Vedik Realty'
+                : post.id === 5
                 ? 'Tulip City Sector 3 Dharuhera residential plots near NH-48'
                 : post.id === 3
                 ? 'Property investment in Dharuhera Haryana'
@@ -178,7 +185,9 @@ export default function BlogDetailPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
             <span className="text-[11px] font-bold tracking-wider uppercase text-gold-400 block">
-              {post.id === 5
+              {post.id === 6
+                ? 'Dharuhera Location Guide'
+                : post.id === 5
                 ? 'Tulip City Project Guide'
                 : post.id === 4
                 ? 'MGH Anandam Project Guide'
@@ -1076,6 +1085,331 @@ export default function BlogDetailPage() {
                   <p><strong>Phone:</strong> <a href="tel:+919053848222" className="text-gold-700 font-bold hover:underline">+91 90538 48222</a> &bull; <strong>Website:</strong> <a href="https://www.vedikrealty.com" className="text-gold-700 font-bold hover:underline">www.vedikrealty.com</a></p>
                 </div>
               </div>
+            </section>
+
+          </div>
+        ) : post.id === 6 ? (
+          /* POST 6 CONTENT: Best Areas to Buy Residential Plots in Dharuhera */
+          <div className="prose prose-slate max-w-none space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+
+            {/* Intro Lead */}
+            <div className="space-y-4">
+              <p className="text-base sm:text-lg text-charcoal-800 font-medium leading-relaxed bg-white p-5 rounded-2xl border-l-4 border-gold-500 shadow-xs">
+                <strong>Dharuhera</strong>, located in the Rewari district of Haryana, is a residential and industrial destination for property buyers exploring opportunities in the Delhi NCR region. Its proximity to NH-48, Bhiwadi, Rewari and Manesar makes it an interesting location for families, working professionals and property investors.
+              </p>
+              <p>
+                If you are planning to buy{' '}
+                <Link to="/properties" className="font-semibold text-gold-700 hover:underline">
+                  property in Dharuhera
+                </Link>
+                , choosing the right sector is an important part of your property journey.
+              </p>
+            </div>
+
+            {/* Section 1: Sector 19 */}
+            <section id="sector-19" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                1. Sector 19 – MGH Anandam Awaas
+              </h2>
+              <p>
+                Sector 19 is one of the locations to explore for buyers interested in residential plotted developments in Dharuhera.{' '}
+                <Link to="/properties/anandam-awaas-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  MGH Anandam Awaas
+                </Link>{' '}
+                offers residential plot options for buyers planning to build their own homes.
+              </p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-3">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-gold-700" />
+                  <span>Project Highlights</span>
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Residential plotted township',
+                    'Plot options of 102, 110 and 116 square yards',
+                    'Wide internal roads',
+                    'Parks and green spaces',
+                    'Connectivity to NH-48 and KMP Expressway',
+                    'Gated township'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                Buyers looking for residential plots in Sector 19 Dharuhera can explore{' '}
+                <Link to="/properties/anandam-awaas-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  MGH Anandam Awaas
+                </Link>{' '}
+                through Vedik Realty.
+              </p>
+            </section>
+
+            {/* Section 2: Sector 3 */}
+            <section id="sector-3" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                2. Sector 3 – Tulip City
+              </h2>
+              <p>
+                <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  Tulip City
+                </Link>{' '}
+                in Sector 3, Dharuhera, is another residential plotted development worth exploring. Its location near NH-48 makes it relevant for buyers who consider highway connectivity an important factor when purchasing property.
+              </p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-3">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-gold-700" />
+                  <span>Project Highlights</span>
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Residential plot options',
+                    '125 square yard plot option',
+                    'East-facing plot option',
+                    'Parks and green areas',
+                    'Wide roads',
+                    'Connectivity to NH-48'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  Tulip City
+                </Link>{' '}
+                can be considered by buyers looking for residential property in Dharuhera for personal use or long-term ownership.
+              </p>
+            </section>
+
+            {/* Section 3: Sector 24 */}
+            <section id="sector-24" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                3. Sector 24 – Anandam Estate
+              </h2>
+              <p>
+                <Link to="/properties/anandam-estate-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  Anandam Estate
+                </Link>{' '}
+                in Sector 24, Dharuhera, is a residential plotted development by MGH. Buyers interested in purchasing residential land can explore the project based on their budget, location preferences and construction requirements.
+              </p>
+              <div className="p-5 rounded-2xl bg-cream border border-borderlight space-y-3">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800">Factors to Consider</h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Residential plot availability',
+                    'Surrounding infrastructure',
+                    'Road connectivity',
+                    'Project development status',
+                    'Long-term residential requirements'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+            {/* Section 4: Comparing Locations */}
+            <section id="comparing-locations" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Comparing Residential Plot Locations in Dharuhera
+              </h2>
+
+              <div className="overflow-x-auto rounded-2xl border border-borderlight bg-white shadow-xs">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-cream border-b border-borderlight text-charcoal-800 font-bold">
+                      <th className="py-3.5 px-4">Location</th>
+                      <th className="py-3.5 px-4">Project</th>
+                      <th className="py-3.5 px-4">Property Type</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-borderlight">
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Sector 19</td>
+                      <td className="py-3 px-4">
+                        <Link to="/properties/anandam-awaas-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                          MGH Anandam Awaas
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4">Residential Plots</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Sector 3</td>
+                      <td className="py-3 px-4">
+                        <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                          Tulip City
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4">Residential Plots</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Sector 24</td>
+                      <td className="py-3 px-4">
+                        <Link to="/properties/anandam-estate-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                          Anandam Estate
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4">Residential Plots</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                The right location depends on your budget, preferred plot size, connectivity requirements and purpose of purchase.
+              </p>
+            </section>
+
+            {/* Section 5: Why Dharuhera */}
+            <section id="why-dharuhera" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Why Consider Buying Property in Dharuhera?
+              </h2>
+              <p>Dharuhera offers several factors that property buyers may find attractive:</p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  'Connectivity through NH-48',
+                  'Proximity to industrial and employment hubs',
+                  'Residential development opportunities',
+                  'Multiple plotted township options',
+                  'Access to nearby cities and markets',
+                  'Potential for future infrastructure development'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-slate-600">
+                However, buyers should independently evaluate current development, property prices and market conditions before making a purchase.
+              </p>
+            </section>
+
+            {/* Section 6: Important Things to Check */}
+            <section id="things-to-check" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Important Things to Check Before Buying a Plot
+              </h2>
+              <p>Before finalising any residential plot in Dharuhera, make sure to check:</p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-2.5">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Property ownership and title documents',
+                    'Applicable RERA registration and project approvals',
+                    'Plot dimensions and facing direction',
+                    'Road width and accessibility',
+                    'Electricity, water and drainage facilities',
+                    'Total purchase cost and additional charges',
+                    'Current availability and development status'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <FileCheck className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                A physical site visit can help you understand the location and surrounding infrastructure more clearly.
+              </p>
+            </section>
+
+            {/* Section 7: FAQ */}
+            <section id="faq" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-3">
+                {[
+                  {
+                    q: 'Which sector is suitable for buying residential plots in Dharuhera?',
+                    a: 'Sector 3, Sector 19 and Sector 24 are locations buyers can explore. The most suitable sector depends on individual requirements and budget.'
+                  },
+                  {
+                    q: 'Are residential plots available near NH-48 in Dharuhera?',
+                    a: 'Residential plotted developments are located in areas with access to NH-48. Contact Vedik Realty for current property options and availability.'
+                  },
+                  {
+                    q: 'Can I buy a plot in Dharuhera to build my own house?',
+                    a: 'Yes, subject to applicable land-use permissions, building regulations and project conditions.'
+                  },
+                  {
+                    q: 'How can I arrange a property site visit in Dharuhera?',
+                    a: 'You can contact Vedik Realty to discuss your requirements, explore available properties and arrange a site visit.'
+                  }
+                ].map((faq) => (
+                  <div key={faq.q} className="p-4 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1">
+                    <h3 className="font-serif text-base font-bold text-charcoal-800">{faq.q}</h3>
+                    <p className="text-sm text-slate-600">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Closing & Internal Links */}
+            <section className="space-y-4 pt-4">
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-3">
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-charcoal-800">
+                  Find the Right Property with Vedik Realty
+                </h2>
+                <p className="text-sm">
+                  Whether you are searching for residential plots, residential properties or commercial property in Dharuhera, Vedik Realty helps you explore suitable options based on your requirements.
+                </p>
+                <p className="text-sm">
+                  Explore{' '}
+                  <Link to="/properties/anandam-awaas-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                    MGH Anandam Awaas
+                  </Link>
+                  ,{' '}
+                  <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                    Tulip City
+                  </Link>
+                  ,{' '}
+                  <Link to="/properties/anandam-estate-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                    Anandam Estate
+                  </Link>{' '}
+                  and other property opportunities in Dharuhera.
+                </p>
+              </div>
+
+              <div className="bg-cream p-6 rounded-2xl border border-borderlight space-y-3 text-xs sm:text-sm">
+                <p className="font-bold text-charcoal-800">Contact Vedik Realty</p>
+                <ul className="space-y-1.5 text-slate-700">
+                  <li className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-gold-700 shrink-0" />
+                    <span>Sector 19, Dharuhera, Haryana</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <PhoneCall className="w-4 h-4 text-gold-700 shrink-0" />
+                    <span>
+                      <a href="tel:+919053848222" className="hover:text-gold-700 font-semibold">+91 90538 48222</a>
+                      {' | '}
+                      <a href="tel:+919728295353" className="hover:text-gold-700 font-semibold">+91 97282 95353</a>
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ExternalLink className="w-4 h-4 text-gold-700 shrink-0" />
+                    <a href="https://www.vedikrealty.com/" className="hover:text-gold-700 font-semibold">www.vedikrealty.com</a>
+                  </li>
+                </ul>
+                <p className="pt-2 italic text-slate-500 font-serif text-xs">
+                  Vedik Realty – Finding Spaces, Building Futures.
+                </p>
+              </div>
+              <p className="text-xs text-slate-500 italic">
+                Property availability, pricing, amenities and project details are subject to change and should be verified before purchase.
+              </p>
             </section>
 
           </div>

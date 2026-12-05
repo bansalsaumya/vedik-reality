@@ -189,5 +189,41 @@ export const BLOG_POSTS = [
       { id: 'how-vedik-helps', title: 'How Vedik Realty Can Help You' },
       { id: 'faq', title: 'Frequently Asked Questions' }
     ]
+  },
+  {
+    id: 6,
+    slug: 'best-areas-to-buy-plots-in-dharuhera',
+    title: 'Best Areas to Buy Residential Plots in Dharuhera: Sector 3, 19 & 24',
+    metaTitle: 'Best Areas to Buy Plots in Dharuhera – Sector 3, 19 & 24',
+    metaDescription: 'Explore residential plots in Dharuhera across Sector 3, Sector 19 and Sector 24. Compare locations, connectivity and property options with Vedik Realty.',
+    primaryKeyword: 'Best areas to buy plots in Dharuhera',
+    secondaryKeywords: [
+      'Property in Dharuhera',
+      'Plots for sale in Dharuhera',
+      'Best sectors in Dharuhera',
+      'Residential plots in Dharuhera',
+      'MGH Anandam Sector 19',
+      'Tulip City Sector 3',
+      'Anandam Estate Sector 24',
+      'Property near NH-48',
+      'Property dealer in Dharuhera',
+      'Real estate in Dharuhera Haryana'
+    ],
+    excerpt: 'Explore residential plots in Dharuhera across Sector 3, Sector 19 and Sector 24. Compare locations, connectivity and property options with Vedik Realty.',
+    author: 'Vedik Realty',
+    publishedDate: '2026-12-05',
+    readTime: '6 min read',
+    category: 'Location Guide',
+    coverImage: '/best-residential-plots-sector-3-19-24-dharuhera.webp',
+    canonicalUrl: 'https://vedikrealty.com/blog/best-areas-to-buy-plots-in-dharuhera',
+    tableOfContents: [
+      { id: 'sector-19', title: '1. Sector 19 – MGH Anandam Awaas' },
+      { id: 'sector-3', title: '2. Sector 3 – Tulip City' },
+      { id: 'sector-24', title: '3. Sector 24 – Anandam Estate' },
+      { id: 'comparing-locations', title: 'Comparing Residential Plot Locations' },
+      { id: 'why-dharuhera', title: 'Why Consider Buying Property in Dharuhera?' },
+      { id: 'things-to-check', title: 'Important Things to Check Before Buying' },
+      { id: 'faq', title: 'Frequently Asked Questions' }
+    ]
   }
 ];
