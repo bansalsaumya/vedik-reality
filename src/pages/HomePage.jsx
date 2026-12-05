@@ -44,12 +44,11 @@ export default function HomePage() {
 
         if (propsData.properties && propsData.properties.length > 0) {
           const featured = propsData.properties.filter(p => p.is_featured === 1);
-          setFeaturedProperties(featured.length > 0 ? featured : propsData.properties.slice(0, 3));
+          setFeaturedProperties((featured.length > 0 ? featured : propsData.properties).slice(0, 3));
           setLatestProperties(propsData.properties);
         }
-        if (projData.projects && projData.projects.length > 0) setProjects(projData.projects);
-        if (locData.locations && locData.locations.length > 0) setLocations(locData.locations);
-        if (testData.testimonials && testData.testimonials.length > 0) setTestimonials(testData.testimonials);
+        if (projData.projects && projData.projects.length >= FALLBACK_PROJECTS.length) setProjects(projData.projects);
+        if (testData.testimonials && testData.testimonials.length >= FALLBACK_TESTIMONIALS.length) setTestimonials(testData.testimonials);
       } catch (err) {
         console.error('API load error, using fallbacks:', err);
       }

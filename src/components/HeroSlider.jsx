@@ -5,31 +5,31 @@ import EnquiryModal from './EnquiryModal';
 
 const HERO_SLIDES = [
   {
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85',
+    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1280&q=75&fm=webp',
     title: 'Real Estate Agent & Property Dealer in Dharuhera',
     location: 'Sector 19, Dharuhera',
     alt: 'Real Estate Agent in Dharuhera Haryana Sector 19'
   },
   {
-    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1920&q=85',
+    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1280&q=75&fm=webp',
     title: 'Plots & Land for Sale in Dharuhera',
     location: 'Anandam Awaas, Dharuhera',
     alt: 'Plots for Sale in Dharuhera near Anandam Awaas'
   },
   {
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=85',
+    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1280&q=75&fm=webp',
     title: 'Ready to Move 2 BHK & 3 BHK Flats',
     location: 'Dharuhera, Haryana',
     alt: 'Flats for Sale in Dharuhera 2 BHK 3 BHK'
   },
   {
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1280&q=75&fm=webp',
     title: 'Commercial Property & SCO Shops',
     location: 'NH-48 Corridor Dharuhera',
     alt: 'Commercial Property in Dharuhera Haryana'
   },
   {
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=75&fm=webp',
     title: 'Independent Houses & Villas',
     location: 'Sector 19 & Rewari District',
     alt: 'House for Sale in Dharuhera'
@@ -64,6 +64,9 @@ export default function HeroSlider() {
             <img
               src={slide.image}
               alt={slide.alt || slide.title}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+              decoding="async"
               className={`w-full h-full object-cover filter brightness-[0.7] contrast-[1.05] ${
                 isActive ? 'animate-kenburns' : ''
               }`}
