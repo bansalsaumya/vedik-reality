@@ -108,5 +108,45 @@ export const BLOG_POSTS = [
       { id: 'why-local-guidance-matters', title: '8. Why Local Property Guidance Can Help' },
       { id: 'final-takeaway', title: '9. Final Takeaway' }
     ]
+  },
+  {
+    id: 4,
+    slug: 'mgh-anandam-sector-19-dharuhera-plots-price',
+    title: 'MGH Anandam Sector 19 Dharuhera: Residential Plots, Price, Location & Project Guide',
+    metaTitle: 'MGH Anandam Sector 19 Dharuhera | Plots & Price',
+    metaDescription: 'Explore MGH Anandam Sector 19 Dharuhera, residential plots of 102, 110 and 116 sq. yards at ₹70,000 per gaj. Contact Vedik Realty for site visits.',
+    primaryKeyword: 'MGH Anandam Dharuhera',
+    secondaryKeywords: [
+      'MGH Anandam Sector 19',
+      'Anandam Awaas Dharuhera',
+      'Property in Dharuhera',
+      'Residential Plots in Dharuhera',
+      'Plots for Sale in Dharuhera',
+      'Plot Price in Dharuhera',
+      'Sector 19 Dharuhera Property',
+      'Plots Near NH-48',
+      'Property Near KMP Expressway',
+      'Real Estate in Dharuhera',
+      'Property Dealer in Dharuhera',
+      'Vedik Realty'
+    ],
+    excerpt: 'Explore MGH Anandam Sector 19 Dharuhera, a residential plotted township offering 102, 110 and 116 sq. yard plots at an advertised price of ₹70,000 per gaj. Discover project features, location advantages, estimated plot prices and site visit opportunities with Vedik Realty.',
+    author: 'Vedik Realty',
+    publishedDate: '2026-12-05',
+    readTime: '5–6 min read',
+    category: 'Project Guide',
+    coverImage: '/blog-mgh-anandam-dharuhera.jpg',
+    canonicalUrl: 'https://vedikrealty.com/blog/mgh-anandam-sector-19-dharuhera-plots-price',
+    tableOfContents: [
+      { id: 'project-overview', title: 'MGH Anandam Dharuhera – Project Overview' },
+      { id: 'plot-sizes-prices', title: 'Plot Sizes and Prices' },
+      { id: 'location-connectivity', title: 'Location and Connectivity' },
+      { id: 'township-features', title: 'Township Features and Amenities' },
+      { id: 'why-consider', title: 'Why Consider Residential Plots in MGH Anandam?' },
+      { id: 'who-can-consider', title: 'Who Can Consider Buying a Plot?' },
+      { id: 'things-to-verify', title: 'Important Things to Verify Before Booking' },
+      { id: 'why-vedik-realty', title: 'Why Choose Vedik Realty?' },
+      { id: 'faq', title: 'Frequently Asked Questions' }
+    ]
   }
 ];

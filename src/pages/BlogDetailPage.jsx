@@ -103,7 +103,17 @@ export default function BlogDetailPage() {
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal-800 leading-tight">
-            {post.id === 2 ? (
+            {post.id === 4 ? (
+              <>
+                MGH Anandam Sector 19 Dharuhera:{' '}
+                <span className="gold-gradient-text font-serif">Residential Plots, Price, Location &amp; Project Guide</span>
+              </>
+            ) : post.id === 3 ? (
+              <>
+                Property Investment in Dharuhera:{' '}
+                <span className="gold-gradient-text font-serif">Why Location Matters for Buyers</span>
+              </>
+            ) : post.id === 2 ? (
               <>
                 Residential Plots in Dharuhera: <span className="gold-gradient-text font-serif">What Buyers Should Check Before Buying</span>
               </>
@@ -122,7 +132,13 @@ export default function BlogDetailPage() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-gold-700" />
-                <span>October 22, 2026</span>
+                <span>
+                  {new Date(`${post.publishedDate}T00:00:00`).toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })}
+                </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-gold-700" />
@@ -150,7 +166,13 @@ export default function BlogDetailPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
             <span className="text-[11px] font-bold tracking-wider uppercase text-gold-400 block">
-              {post.id === 3 ? 'Property Investment Guide' : (post.id === 2 ? 'Residential Plots Checklist' : 'Dharuhera Real Estate Guide')}
+              {post.id === 4
+                ? 'MGH Anandam Project Guide'
+                : post.id === 3
+                ? 'Property Investment Guide'
+                : post.id === 2
+                ? 'Residential Plots Checklist'
+                : 'Dharuhera Real Estate Guide'}
             </span>
             <p className="text-xs sm:text-sm font-medium text-slate-200">
               {post.excerpt}
@@ -1040,6 +1062,370 @@ export default function BlogDetailPage() {
                   <p><strong>Phone:</strong> <a href="tel:+919053848222" className="text-gold-700 font-bold hover:underline">+91 90538 48222</a> &bull; <strong>Website:</strong> <a href="https://www.vedikrealty.com" className="text-gold-700 font-bold hover:underline">www.vedikrealty.com</a></p>
                 </div>
               </div>
+            </section>
+
+          </div>
+        ) : post.id === 4 ? (
+          /* POST 4 CONTENT: MGH Anandam Sector 19 Dharuhera */
+          <div className="prose prose-slate max-w-none space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+
+            {/* Intro Lead */}
+            <div className="space-y-4">
+              <p className="text-base sm:text-lg text-charcoal-800 font-medium leading-relaxed bg-white p-5 rounded-2xl border-l-4 border-gold-500 shadow-xs">
+                Are you searching for premium <strong>residential plots in Dharuhera, Haryana</strong>? <strong>MGH Anandam</strong>, located in Sector 19, Dharuhera, is a residential plotted township offering property options for homebuyers and individuals exploring long-term real estate opportunities.
+              </p>
+              <p>
+                With its location, planned infrastructure, green spaces and connectivity towards NH-48 and KMP Expressway, MGH Anandam is a project worth exploring for buyers looking to purchase land and build their dream home.
+              </p>
+              <p>
+                Vedik Realty helps buyers explore available residential plots, understand project details and arrange property site visits in Dharuhera.
+              </p>
+            </div>
+
+            {/* Section 1: Project Overview */}
+            <section id="project-overview" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                MGH Anandam Dharuhera – Project Overview
+              </h2>
+              <p>
+                MGH Anandam is a residential plotted development located in Sector 19, Dharuhera, Rewari, Haryana. The township is designed to offer residential plots within a planned environment with essential infrastructure and green surroundings.
+              </p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-3">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-gold-700" />
+                  <span>Project Highlights</span>
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Project Name: MGH Anandam',
+                    'Location: Sector 19, Dharuhera, Haryana',
+                    'Property Type: Residential Plots',
+                    'Plot Sizes: 102, 110 and 116 square yards',
+                    'Advertised Price: ₹70,000 per gaj',
+                    'Gated Township',
+                    'Wide Internal Roads',
+                    'Parks and Green Spaces',
+                    'Water and Electricity Facilities',
+                    'Registry and Loan Facility Options'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+            {/* Section 2: Plot Sizes and Prices */}
+            <section id="plot-sizes-prices" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                MGH Anandam Sector 19 Dharuhera – Plot Sizes and Prices
+              </h2>
+              <p>
+                Buyers looking for residential plots in Sector 19 Dharuhera can explore different plot sizes according to their budget, construction requirements and preferences.
+              </p>
+
+              <div className="overflow-x-auto rounded-2xl border border-borderlight bg-white shadow-xs">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-cream border-b border-borderlight text-charcoal-800 font-bold">
+                      <th className="py-3.5 px-4">Plot Size</th>
+                      <th className="py-3.5 px-4">Price Per Gaj</th>
+                      <th className="py-3.5 px-4">Estimated Base Price</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-borderlight">
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">102 Sq. Yards</td>
+                      <td className="py-3 px-4">₹70,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹71.40 Lakh</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">110 Sq. Yards</td>
+                      <td className="py-3 px-4">₹70,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹77.00 Lakh</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">116 Sq. Yards</td>
+                      <td className="py-3 px-4">₹70,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹81.20 Lakh</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="text-xs sm:text-sm text-slate-600 italic">
+                The above prices are indicative calculations based on the advertised rate. Registration charges, applicable taxes, additional charges and other expenses may not be included.
+              </p>
+              <p>
+                Contact Vedik Realty for the latest plot availability, final pricing and payment details.
+              </p>
+            </section>
+
+            {/* Section 3: Location and Connectivity */}
+            <section id="location-connectivity" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Location and Connectivity of MGH Anandam
+              </h2>
+              <p>
+                Location is an important factor when purchasing residential property in Dharuhera. MGH Anandam is situated in Sector 19, with connectivity towards major road networks and nearby residential and industrial areas.
+              </p>
+              <div className="p-5 rounded-2xl bg-cream border border-borderlight space-y-2.5">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-gold-700" />
+                  <span>Location Advantages</span>
+                </h3>
+                <ul className="space-y-2 text-sm">
+                  {[
+                    'Connectivity towards NH-48',
+                    'Access towards KMP Expressway',
+                    'Connectivity to Bhiwadi and Rewari',
+                    'Road connectivity towards Gurugram and Manesar',
+                    'Proximity to residential and industrial areas'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                Buyers should visit the project personally to evaluate actual travel distances, road access and surrounding infrastructure.
+              </p>
+            </section>
+
+            {/* Section 4: Township Features and Amenities */}
+            <section id="township-features" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Township Features and Amenities
+              </h2>
+              <p>
+                MGH Anandam offers a planned residential environment for buyers looking to construct their own homes.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    title: 'Gated Residential Township',
+                    desc: 'A gated township layout provides a defined residential environment with designated entry and exit points.'
+                  },
+                  {
+                    title: 'Wide Internal Roads',
+                    desc: 'The project promotional information highlights internal roads of 30 feet, 40 feet and 60 feet, supporting movement within the township.'
+                  },
+                  {
+                    title: 'Parks and Green Spaces',
+                    desc: 'Planned parks and open green spaces contribute to the residential surroundings and provide areas for outdoor activities.'
+                  },
+                  {
+                    title: 'Essential Infrastructure',
+                    desc: 'The project information includes provisions for water supply, electricity and sewerage infrastructure. Buyers should confirm the current operational status of these facilities during their site visit.'
+                  }
+                ].map((feature) => (
+                  <div key={feature.title} className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1.5">
+                    <h3 className="font-serif text-lg font-bold text-charcoal-800">{feature.title}</h3>
+                    <p className="text-sm text-slate-600">{feature.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1.5">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800">Flexible Home Construction</h3>
+                <p className="text-sm text-slate-600">
+                  Purchasing a residential plot allows buyers to plan their future home according to their requirements, subject to applicable building regulations and township guidelines.
+                </p>
+              </div>
+            </section>
+
+            {/* Section 5: Why Consider */}
+            <section id="why-consider" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Why Consider Residential Plots in MGH Anandam?
+              </h2>
+              <p>
+                For buyers exploring property in Dharuhera, MGH Anandam offers several factors worth considering:
+              </p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  'Residential plot options in different sizes',
+                  'Planned township surroundings',
+                  'Connectivity towards major highways',
+                  'Opportunity to construct a customised home',
+                  'Proximity to established residential and industrial areas',
+                  'Potential for long-term property ownership'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-slate-600">
+                Future property appreciation depends on market demand, infrastructure development, project progress and other economic factors. Buyers should evaluate these factors independently before purchasing.
+              </p>
+            </section>
+
+            {/* Section 6: Who Can Consider */}
+            <section id="who-can-consider" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Who Can Consider Buying a Plot in MGH Anandam?
+              </h2>
+              <p>MGH Anandam may be suitable for:</p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  'Families planning to build their dream home',
+                  'First-time residential plot buyers',
+                  'Working professionals in nearby industrial areas',
+                  'Buyers looking for property near NH-48',
+                  'Individuals exploring long-term real estate opportunities in Dharuhera'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Section 7: Important Things to Verify */}
+            <section id="things-to-verify" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Important Things to Verify Before Booking a Plot
+              </h2>
+              <p>Before purchasing any residential plot in Dharuhera, buyers should verify:</p>
+              <div className="p-5 rounded-2xl bg-white border border-borderlight shadow-xs space-y-2.5">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  {[
+                    'Property ownership and title documents',
+                    'Applicable RERA registration and project approvals',
+                    'Approved township layout',
+                    'Actual plot dimensions and facing',
+                    'Registry eligibility',
+                    'Loan eligibility and financing terms',
+                    'Development status and possession details',
+                    'Total property cost and additional charges'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <FileCheck className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                A personal site visit and independent document verification are recommended before making any booking or payment.
+              </p>
+            </section>
+
+            {/* Section 8: Why Choose Vedik Realty */}
+            <section id="why-vedik-realty" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Why Choose Vedik Realty for MGH Anandam Property Enquiries?
+              </h2>
+              <p>
+                Vedik Realty is a real estate and property consultancy based in Sector 19, Dharuhera, Haryana. We help buyers explore residential plots, understand available property options and make informed property decisions.
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                {[
+                  'Residential plot enquiries',
+                  'Project information and property consultation',
+                  'Property price and availability assistance',
+                  'Site visit coordination',
+                  'Property buying and selling assistance',
+                  'Residential and commercial property enquiries'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <ShieldCheck className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div>
+                <Link
+                  to="/properties"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gold-500 text-white hover:text-charcoal-900 font-bold text-xs uppercase tracking-wider transition shadow-sm"
+                >
+                  <span>Explore Properties in Dharuhera</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </section>
+
+            {/* Section 9: FAQ */}
+            <section id="faq" className="scroll-mt-28 space-y-4 pt-4">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-800 border-b border-borderlight pb-2">
+                Frequently Asked Questions About MGH Anandam Dharuhera
+              </h2>
+              <div className="space-y-3">
+                {[
+                  {
+                    q: 'Where is MGH Anandam located?',
+                    a: 'MGH Anandam is located in Sector 19, Dharuhera, Rewari, Haryana.'
+                  },
+                  {
+                    q: 'What plot sizes are available in MGH Anandam?',
+                    a: 'Advertised plot options include 102, 110 and 116 square yards. Current inventory is subject to availability.'
+                  },
+                  {
+                    q: 'What is the plot price in MGH Anandam Dharuhera?',
+                    a: 'The advertised rate is ₹70,000 per gaj. Buyers should contact Vedik Realty for the latest price and complete cost details.'
+                  },
+                  {
+                    q: 'What is the estimated price of a 116 gaj plot?',
+                    a: 'At the advertised rate of ₹70,000 per gaj, the estimated base price of a 116 square yard plot is ₹81.20 lakh, excluding additional applicable charges.'
+                  },
+                  {
+                    q: 'Is MGH Anandam connected to NH-48?',
+                    a: 'The project is located in Sector 19, Dharuhera, with connectivity towards NH-48 and KMP Expressway.'
+                  },
+                  {
+                    q: 'Is a home loan facility available?',
+                    a: 'Loan facility options are mentioned in the project promotional information. Actual eligibility, approval and financing terms depend on the lender and property documentation.'
+                  },
+                  {
+                    q: 'How can I book a site visit for MGH Anandam?',
+                    a: 'You can contact Vedik Realty directly to enquire about available residential plots and schedule a site visit.'
+                  }
+                ].map((faq) => (
+                  <div key={faq.q} className="p-4 rounded-2xl bg-white border border-borderlight shadow-xs space-y-1">
+                    <h3 className="font-serif text-base font-bold text-charcoal-800">{faq.q}</h3>
+                    <p className="text-sm text-slate-600">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Office Contact & Disclaimer */}
+            <section className="space-y-4 pt-4">
+              <div className="bg-cream p-6 rounded-2xl border border-borderlight space-y-3 text-xs sm:text-sm">
+                <p className="font-bold text-charcoal-800">
+                  Looking for residential plots in MGH Anandam Sector 19 Dharuhera? Book Your Site Visit Today!
+                </p>
+                <ul className="space-y-1.5 text-slate-700">
+                  <li className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-gold-700 shrink-0" />
+                    <span>First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, Haryana – 123106</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <PhoneCall className="w-4 h-4 text-gold-700 shrink-0" />
+                    <span>
+                      <a href="tel:+919053848222" className="hover:text-gold-700 font-semibold">+91 90538 48222</a>
+                      {' | '}
+                      <a href="tel:+919728295353" className="hover:text-gold-700 font-semibold">+91 97282 95353</a>
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ExternalLink className="w-4 h-4 text-gold-700 shrink-0" />
+                    <a href="https://www.vedikrealty.com/" className="hover:text-gold-700 font-semibold">www.vedikrealty.com</a>
+                  </li>
+                </ul>
+                <p className="pt-2 italic text-slate-500 font-serif text-xs">
+                  VEDIK REALTY — Finding Spaces, Building Futures.
+                </p>
+              </div>
+              <p className="text-xs text-slate-500 italic">
+                Disclaimer: Prices, plot availability, amenities, approvals, financing facilities and project details are subject to confirmation and change. Buyers should independently verify all legal documents and applicable approvals before making a purchase. Future property returns are not guaranteed.
+              </p>
             </section>
 
           </div>
