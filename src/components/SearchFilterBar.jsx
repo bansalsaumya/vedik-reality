@@ -31,10 +31,12 @@ export default function SearchFilterBar({ className = "" }) {
         
         {/* Location Filter */}
         <div>
-          <label className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+          <label htmlFor="filter-location" className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-gold-600" /> Location
           </label>
           <select
+            id="filter-location"
+            aria-label="Location"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             className="w-full bg-white border border-borderlight rounded-xl px-4 py-3 text-xs text-charcoal-800 font-medium focus:border-gold-500 focus:outline-none transition-all custom-select shadow-sm"
@@ -50,10 +52,12 @@ export default function SearchFilterBar({ className = "" }) {
 
         {/* Property Type */}
         <div>
-          <label className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+          <label htmlFor="filter-type" className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
             <Building className="w-3.5 h-3.5 text-gold-600" /> Property Type
           </label>
           <select
+            id="filter-type"
+            aria-label="Property Type"
             value={type}
             onChange={(e) => setType(e.target.value)}
             className="w-full bg-white border border-borderlight rounded-xl px-4 py-3 text-xs text-charcoal-800 font-medium focus:border-gold-500 focus:outline-none transition-all custom-select shadow-sm"
@@ -68,10 +72,12 @@ export default function SearchFilterBar({ className = "" }) {
 
         {/* BHK Filter */}
         <div>
-          <label className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+          <label htmlFor="filter-bhk" className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
             <Home className="w-3.5 h-3.5 text-gold-600" /> Bedrooms / BHK
           </label>
           <select
+            id="filter-bhk"
+            aria-label="Bedrooms or BHK"
             value={bhk}
             onChange={(e) => setBhk(e.target.value)}
             className="w-full bg-white border border-borderlight rounded-xl px-4 py-3 text-xs text-charcoal-800 font-medium focus:border-gold-500 focus:outline-none transition-all custom-select shadow-sm"
@@ -85,10 +91,12 @@ export default function SearchFilterBar({ className = "" }) {
 
         {/* Budget Filter */}
         <div>
-          <label className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+          <label htmlFor="filter-budget" className="block text-[11px] font-bold text-gold-700 uppercase tracking-widest mb-1.5 flex items-center gap-1">
             <DollarSign className="w-3.5 h-3.5 text-gold-600" /> Max Budget
           </label>
           <select
+            id="filter-budget"
+            aria-label="Max Budget"
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             className="w-full bg-white border border-borderlight rounded-xl px-4 py-3 text-xs text-charcoal-800 font-medium focus:border-gold-500 focus:outline-none transition-all custom-select shadow-sm"

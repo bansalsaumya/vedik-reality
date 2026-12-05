@@ -406,7 +406,7 @@ export default function HomePage() {
 
                 <div className="mt-6 pt-4 border-t border-borderlight flex items-center justify-between">
                   <div>
-                    <h4 className="font-serif text-sm font-bold text-charcoal-800">{test.client_name || test.name}</h4>
+                    <h3 className="font-serif text-sm font-bold text-charcoal-800">{test.client_name || test.name}</h3>
                     <p className="text-[11px] text-gold-700 font-semibold">{test.property_purchased || test.role}</p>
                   </div>
                   <span className="text-[10px] text-slate-400 font-semibold uppercase">{test.location}</span>

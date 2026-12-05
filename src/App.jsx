@@ -8,8 +8,9 @@ import FloatingContactWidget from './components/FloatingContactWidget';
 
 import ScrollToTop from './components/ScrollToTop';
 
-// Route Code Splitting for 5x Faster Initial Page Load
-const HomePage = lazy(() => import('./pages/HomePage'));
+import HomePage from './pages/HomePage';
+
+// Route Code Splitting for Faster Initial Page Load
 const PropertiesPage = lazy(() => import('./pages/PropertiesPage'));
 const PropertyDetailPage = lazy(() => import('./pages/PropertyDetailPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
