@@ -520,18 +520,50 @@ export const FALLBACK_SERVICES = [
 export const FALLBACK_TESTIMONIALS = [
   {
     id: 1,
-    client_name: 'Rajesh Kumar (Delhi NCR Investor)',
+    client_name: 'Rajesh Kumar',
     location: 'Sector 19, Dharuhera',
-    property_purchased: 'Anandam Estate 200 Sq. Yd Plot',
-    content: 'Vedik Reality guided us perfectly in selecting a plot in Anandam Estate Sector 19 Dharuhera. The entire process from site visit to registry was completely transparent and smooth.',
+    property_purchased: 'MGH Anandam Awaas',
+    content: 'Vedik Realty guided us perfectly in selecting a plot in MGH Anandam Sector 19 Dharuhera. The entire process from site visit to registry was completely transparent and smooth.',
     rating: 5
   },
   {
     id: 2,
     client_name: 'Suresh Sharma',
     location: 'Sector 3, Dharuhera',
-    property_purchased: 'Tulip City 120 Sq. Yd Plot',
-    content: 'Bought a plot in Tulip City Sector 3 Dharuhera through Vedik Reality. Excellent road work and greenery. Highly recommended!',
+    property_purchased: 'Tulip City Residential Plot',
+    content: 'Bought a plot in Tulip City Sector 3 Dharuhera through Vedik Realty. Excellent road work, greenery, and seamless connectivity near NH-48. Highly recommended!',
+    rating: 5
+  },
+  {
+    id: 3,
+    client_name: 'Vikramjit & Ananya Singh',
+    location: 'Sector 24, Dharuhera',
+    property_purchased: 'Anandam Estate Plot',
+    content: 'Vedik Realty demonstrated exceptional professionalism during our residential plot purchase in Sector 24. Their team verified all documents and made our transition completely hassle-free.',
+    rating: 5
+  },
+  {
+    id: 4,
+    client_name: 'Amit Verma',
+    location: 'NH-48 Corridor, Dharuhera',
+    property_purchased: 'Residential Plot Near NH-48',
+    content: 'Being based in Gurugram, I wanted a reliable local consultant in Dharuhera. Vedik Realty arranged multiple site visits and helped us choose a well-located plot with clear title.',
+    rating: 5
+  },
+  {
+    id: 5,
+    client_name: 'Dr. Meenakshi Sundaram',
+    location: 'Dharuhera (NRI Client)',
+    property_purchased: 'MGH Anandam Sector 19',
+    content: 'As an NRI buyer, trust and transparency were paramount. The virtual tours, video walk-throughs, and honest guidance from Vedik Realty made our plot purchase stress-free.',
+    rating: 5
+  },
+  {
+    id: 6,
+    client_name: 'Pradeep Yadav',
+    location: 'Bhiwadi–Alwar Highway',
+    property_purchased: 'Ekta Enclave Plot',
+    content: 'Great experience with Vedik Realty while exploring plotted developments on the Bhiwadi–Alwar Highway. Honest pricing guidance and prompt support at every step.',
     rating: 5
   }
 ];

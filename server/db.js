@@ -3,7 +3,7 @@ import { open } from 'sqlite';
 import bcrypt from 'bcryptjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { FALLBACK_PROPERTIES, FALLBACK_LOCATIONS } from '../src/data/fallbackData.js';
+import { FALLBACK_PROPERTIES, FALLBACK_LOCATIONS, FALLBACK_TESTIMONIALS } from '../src/data/fallbackData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -288,13 +288,11 @@ Why Explore This Project?
   // Seed Testimonials if empty
   const testCount = await db.get(`SELECT COUNT(*) as count FROM testimonials`);
   if (testCount.count === 0) {
-    const seedTestimonials = [
-      ['Vikramjit & Ananya Singh', 'Golf Course Road, Gurgaon', 'The Vedik Pinnacle Residences', 'Vedik Reality demonstrated exceptional professionalism during our 4 BHK purchase. Their team negotiated transparently, ensured complete RERA verification, and made our transition seamless.', 5, 1],
-      ['Rajesh Agarwal (Managing Director)', 'SPR Corridor, Gurgaon', 'Cyber Horizon Commercial', 'Finding high-yield Grade-A commercial office space used to be complicated until we met Vedik Reality. Their deep Gurgaon market insight guided us to an asset yielding over 8.5% annual returns.', 5, 1],
-      ['Dr. Meenakshi Sundaram', 'Dwarka Expressway', 'Skyline Heights Duplex', 'As an NRI living in London, trust was paramount. The virtual tours, video walk-throughs, and transparent guidance provided by Vedik Reality made our penthouse purchase totally stress-free.', 5, 1]
-    ];
-    for (const t of seedTestimonials) {
-      await db.run(`INSERT INTO testimonials (client_name, location, property_purchased, content, rating, is_published) VALUES (?, ?, ?, ?, ?, ?)`, t);
+    for (const t of FALLBACK_TESTIMONIALS) {
+      await db.run(
+        `INSERT INTO testimonials (client_name, location, property_purchased, content, rating, is_published) VALUES (?, ?, ?, ?, ?, ?)`,
+        [t.client_name, t.location, t.property_purchased, t.content, t.rating || 5, 1]
+      );
     }
   }
 
