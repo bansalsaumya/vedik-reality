@@ -3,6 +3,7 @@ import { open } from 'sqlite';
 import bcrypt from 'bcryptjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { FALLBACK_PROPERTIES } from '../src/data/fallbackData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -194,58 +195,34 @@ async function initDb(db) {
   // Seed Properties if empty
   const propCount = await db.get(`SELECT COUNT(*) as count FROM properties`);
   if (propCount.count === 0) {
-    const seedProps = [
-      {
-        slug: 'anandam-awaas-anandam-estate-dharuhera',
-        title: 'Anandam Awaas & Anandam Estate Residential Plots',
-        type: 'Plot',
-        category: 'Sale',
-        price: '₹ 25.0 Lakhs Onwards',
-        price_numeric: 2500000,
-        location: 'Sector 19 & 24, Dharuhera, Haryana',
-        address: 'Anandam Awaas & Anandam Estate, Sector 19 & 24, Dharuhera, Haryana – 123106',
-        bhk: '72 to 519 Sq.Yards Plots',
-        area: '72 – 519 Sq.Yards',
-        status: 'Available',
-        is_featured: 1,
-        description: `Anandam Awaas and Anandam Estate by MGH offer residential plot opportunities in Sector 19 & 24, Dharuhera, Haryana. Spread across a total land area of 71 acres, the projects provide multiple plot-size options for buyers looking for residential property in Dharuhera.
-
-Plot Options:
-• Anandam Awaas — 72–177 sq. yards
-• Anandam Estate — 150–519 sq. yards
-
-Why Explore This Project?
-• Residential plot options in Dharuhera
-• Located in Sector 19 & 24
-• Multiple plot-size options
-• 71-acre total project area
-• Suitable for buyers exploring property opportunities in Dharuhera`,
-        amenities: JSON.stringify(['Gated Security', '71-Acre Township', 'In-House Temple', 'Kids Play Park', '30ft Wide Roads', 'Underground Utilities', 'Immediate Registry']),
-        images: JSON.stringify([
-          '/anandam/anandam-estate-logo.jpg',
-          '/anandam/logo.png',
-          '/anandam/housing.jpg',
-          '/anandam/gate.jpg',
-          '/anandam/temple.jpg',
-          '/anandam/park.jpg'
-        ]),
-        video_url: '',
-        rera_number: 'HRERA Registered',
-        builder_name: 'MGH Group',
-        meta_title: 'Anandam Awaas & Anandam Estate | Residential Plots in Dharuhera',
-        meta_description: 'Explore Anandam Awaas and Anandam Estate by MGH in Sector 19 & 24, Dharuhera. Residential plots from 72–519 sq. yards across a 71-acre project.'
-      }
-    ];
-
-    for (const p of seedProps) {
+    for (const p of FALLBACK_PROPERTIES) {
       await db.run(
         `INSERT INTO properties (
           slug, title, type, category, price, price_numeric, location, address, bhk, area, status,
-          is_featured, description, amenities, images, video_url, rera_number, builder_name, meta_title, meta_description
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          is_featured, description, amenities, images, video_url, rera_number, builder_name, meta_title, meta_description, views
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          p.slug, p.title, p.type, p.category, p.price, p.price_numeric, p.location, p.address, p.bhk, p.area, p.status,
-          p.is_featured, p.description, p.amenities, p.images, p.video_url, p.rera_number, p.builder_name, p.meta_title, p.meta_description
+          p.slug,
+          p.title,
+          p.type,
+          p.category,
+          p.price,
+          p.price_numeric || 0,
+          p.location,
+          p.address || '',
+          p.bhk || '',
+          p.area,
+          p.status,
+          p.is_featured ?? 0,
+          p.description,
+          JSON.stringify(p.amenities || []),
+          JSON.stringify(p.images || []),
+          p.video_url || '',
+          p.rera_number || '',
+          p.builder_name || '',
+          p.meta_title || '',
+          p.meta_description || '',
+          p.views || 0
         ]
       );
     }
