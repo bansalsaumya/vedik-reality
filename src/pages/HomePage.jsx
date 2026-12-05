@@ -258,6 +258,8 @@ export default function HomePage() {
                   <img
                     src={proj.image || (proj.images && (typeof proj.images === 'string' ? JSON.parse(proj.images)[0] : proj.images[0])) || '/anandam/anandam-estate-logo.jpg'}
                     alt={proj.title || proj.name}
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full ${proj.image?.includes('logo') || (proj.images && proj.images.includes('logo')) ? 'object-contain bg-white p-2' : 'object-cover group-hover:scale-105'} transition-transform duration-500`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
@@ -344,18 +346,20 @@ export default function HomePage() {
             {locations.map((loc) => (
               <Link
                 key={loc.id}
-                to={`/properties?location=${encodeURIComponent(loc.name)}`}
+                to={`/locations/${loc.slug}`}
                 className="group relative rounded-2xl overflow-hidden aspect-[4/5] border border-borderlight shadow-md hover:shadow-xl transition-all duration-300"
               >
                 <img
                   src={loc.image}
                   alt={`${loc.name} - Dharuhera, Haryana Real Estate`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-white">
                   <span className="text-[11px] text-gold-400 font-bold uppercase tracking-wider block mb-1">
-                    {loc.properties_count || 12}+ Properties
+                    {loc.badge || 'Residential Plots'}
                   </span>
                   <h3 className="font-serif text-xl font-bold group-hover:text-gold-400 transition-colors">
                     {loc.name}
