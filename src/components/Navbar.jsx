@@ -96,7 +96,8 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center space-x-3">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-              className="p-2 rounded-full bg-charcoal-800 border border-gold-500/40 text-gold-400"
+              aria-label="Call Vedik Realty"
+              className="p-2.5 rounded-full bg-charcoal-800 border border-gold-500/40 text-gold-400"
             >
               <Phone className="w-4 h-4" />
             </a>

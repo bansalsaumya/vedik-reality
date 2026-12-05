@@ -42,6 +42,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 title="Instagram Page"
+                aria-label="Vedik Realty Instagram"
                 className="p-2.5 rounded-full bg-white hover:bg-gold-500 hover:text-white text-charcoal-800 border border-borderlight transition-all shadow-sm"
               >
                 <Instagram className="w-4 h-4" />
@@ -51,6 +52,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 title="Facebook Page"
+                aria-label="Vedik Realty Facebook"
                 className="p-2.5 rounded-full bg-white hover:bg-gold-500 hover:text-white text-charcoal-800 border border-borderlight transition-all shadow-sm"
               >
                 <Facebook className="w-4 h-4" />
@@ -60,6 +62,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 title="Google Maps Location"
+                aria-label="Vedik Realty Google Maps Location"
                 className="p-2.5 rounded-full bg-white hover:bg-amber-600 hover:text-white text-amber-700 border border-borderlight transition-all shadow-sm flex items-center gap-1 text-xs font-bold"
               >
                 <MapPin className="w-4 h-4 text-amber-600 hover:text-white" />
@@ -69,9 +72,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
+            <h3 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
               Explore Portfolio
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs font-semibold">
               <li>
                 <Link to="/invest-in-dharuhera" className="text-gold-600 hover:text-gold-700 font-bold transition-colors flex items-center gap-1">
@@ -118,9 +121,9 @@ export default function Footer() {
 
           {/* Corporate Links */}
           <div>
-            <h4 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
+            <h3 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
               Vedik Advisory
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs font-semibold">
               <li>
                 <Link to="/about" className="hover:text-gold-600 transition-colors">
@@ -178,9 +181,9 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div className="space-y-3 text-xs font-medium">
-            <h4 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
+            <h3 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
               Corporate Office & Advisory
-            </h4>
+            </h3>
             
             {settings.owners && (
               <p className="flex items-center gap-2 text-charcoal-800 font-semibold">
