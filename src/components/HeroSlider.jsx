@@ -38,12 +38,22 @@ const HERO_SLIDES = [
 
 export default function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0]));
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
 
   // Automatic slideshow transition every 4.5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      setCurrentSlide((prev) => {
+        const next = (prev + 1) % HERO_SLIDES.length;
+        setLoadedSlides((s) => {
+          if (s.has(next)) return s;
+          const updated = new Set(s);
+          updated.add(next);
+          return updated;
+        });
+        return next;
+      });
     }, 4500);
     return () => clearInterval(timer);
   }, []);
@@ -53,6 +63,7 @@ export default function HeroSlider() {
       
       {/* Background Images with Automatic Crossfade & Ken Burns Zoom */}
       {HERO_SLIDES.map((slide, index) => {
+        if (!loadedSlides.has(index)) return null;
         const isActive = index === currentSlide;
         return (
           <div
