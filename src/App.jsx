@@ -14,6 +14,7 @@ const PropertiesPage = lazy(() => import('./pages/PropertiesPage'));
 const PropertyDetailPage = lazy(() => import('./pages/PropertyDetailPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const LocationsPage = lazy(() => import('./pages/LocationsPage'));
+const LocationDetailPage = lazy(() => import('./pages/LocationDetailPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
@@ -49,6 +50,7 @@ export default function App() {
             <Route path="/properties/:slugOrId" element={<PropertyDetailPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/locations" element={<LocationsPage />} />
+            <Route path="/locations/:slug" element={<LocationDetailPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/contact" element={<ContactPage />} />

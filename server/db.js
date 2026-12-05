@@ -3,7 +3,7 @@ import { open } from 'sqlite';
 import bcrypt from 'bcryptjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { FALLBACK_PROPERTIES } from '../src/data/fallbackData.js';
+import { FALLBACK_PROPERTIES, FALLBACK_LOCATIONS } from '../src/data/fallbackData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -179,15 +179,10 @@ async function initDb(db) {
   // Seed Locations if empty
   const locCount = await db.get(`SELECT COUNT(*) as count FROM locations`);
   if (locCount.count === 0) {
-    const seedLocations = [
-      ['Sector 19 & 24 Dharuhera', 'sector-19-24-dharuhera', 35, '/anandam/gate.jpg', 'Home to Anandam Awaas & Anandam Estate 71-acre township.'],
-      ['Anandam Awaas Township', 'anandam-awaas-dharuhera', 28, '/anandam/housing.jpg', 'Premium gated residential township by MGH offering plots from 72 to 519 Sq.Yds.'],
-      ['NH-48 Dharuhera Corridor', 'nh48-dharuhera-corridor', 20, '/anandam/park.jpg', 'Strategic highway location with direct access to Delhi, Gurgaon & Rewari.']
-    ];
-    for (const loc of seedLocations) {
+    for (const loc of FALLBACK_LOCATIONS) {
       await db.run(
         `INSERT INTO locations (name, slug, property_count, image, description) VALUES (?, ?, ?, ?, ?)`,
-        loc
+        [loc.name, loc.slug, 0, loc.image, loc.description]
       );
     }
   }

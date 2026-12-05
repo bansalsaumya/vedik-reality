@@ -263,35 +263,212 @@ export const FALLBACK_PROJECTS = [
 export const FALLBACK_LOCATIONS = [
   {
     id: 1,
-    name: 'Sector 19 & 24 Dharuhera',
-    slug: 'sector-19-24-dharuhera',
-    property_count: 35,
-    image: '/anandam/gate.jpg',
-    description: 'Home to Anandam Awaas & Anandam Estate 71-acre township with residential and commercial plots.'
+    name: 'Sector 19, Dharuhera',
+    slug: 'sector-19-dharuhera',
+    badge: 'Residential Plots',
+    image: '/anandam/housing.jpg',
+    description: 'Home to MGH Anandam Awaas offering 102, 110 & 116 Sq.Yd residential plots in a gated township near NH-48.',
+    seoTitle: 'Property in Sector 19 Dharuhera | MGH Anandam Plots | Vedik Realty',
+    metaDescription: 'Explore property in Sector 19 Dharuhera including MGH Anandam Awaas residential plots with wide roads, parks and NH-48 connectivity. Enquire with Vedik Realty.',
+    focusKeyword: 'Property in Sector 19 Dharuhera',
+    keywords: 'Property in Sector 19 Dharuhera, MGH Anandam Sector 19, Anandam Awaas Dharuhera, Residential Plots in Sector 19 Dharuhera, Vedik Realty',
+    highlights: [
+      'Gated residential plotted township (MGH Anandam Awaas)',
+      'Plot options of 102, 110 and 116 Sq. Yards',
+      'Wide 30ft, 40ft and 60ft internal roads',
+      'Landscaped parks, temple and green spaces',
+      'Vedik Realty local office located in Sector 19'
+    ],
+    connectivity: [
+      'Direct road access towards NH-48 (Delhi–Jaipur Highway)',
+      'Connectivity towards KMP Expressway',
+      'Easy access to Bhiwadi, Rewari, Manesar & Gurugram'
+    ],
+    featuredPropertySlugs: ['anandam-awaas-dharuhera'],
+    relatedBlogSlugs: ['mgh-anandam-sector-19-dharuhera-plots-price', 'best-areas-to-buy-plots-in-dharuhera'],
+    serviceStatus: 'active'
   },
   {
     id: 2,
-    name: 'Sector 3 Dharuhera',
-    slug: 'sector-3-dharuhera',
-    property_count: 22,
-    image: '/tulip-1.jpg',
-    description: 'Home to Tulip City residential plot project offering 88 to 141 Sq.Yd plot options.'
+    name: 'Sector 24, Dharuhera',
+    slug: 'sector-24-dharuhera',
+    badge: 'Prime Location',
+    image: '/anandam/gate.jpg',
+    description: 'Home to Anandam Estate by MGH offering spacious 150 to 519 Sq.Yd residential plots in a planned gated enclave.',
+    seoTitle: 'Residential Plots in Sector 24 Dharuhera | Anandam Estate | Vedik Realty',
+    metaDescription: 'Explore residential plots in Sector 24 Dharuhera at Anandam Estate by MGH. Spacious gated township plots with parks and highway access.',
+    focusKeyword: 'Residential Plots in Sector 24',
+    keywords: 'Residential Plots in Sector 24, Anandam Estate Sector 24, Property in Sector 24 Dharuhera, Plots in Dharuhera, Vedik Realty',
+    highlights: [
+      'Spacious residential plots from 150 to 519 Sq. Yards',
+      'Part of the 71-acre Anandam township ecosystem',
+      'Gated security entrance & 30ft wide paved roads',
+      'Dedicated parks, temple complex & underground utilities'
+    ],
+    connectivity: [
+      'Quick access to NH-48 and Dharuhera main hubs',
+      'Connected to Sector 19 and nearby residential zones',
+      'Convenient commute towards Rewari and Manesar'
+    ],
+    featuredPropertySlugs: ['anandam-estate-dharuhera'],
+    relatedBlogSlugs: ['best-areas-to-buy-plots-in-dharuhera', 'residential-plots-in-dharuhera-buyers-checklist'],
+    serviceStatus: 'active'
   },
   {
     id: 3,
-    name: 'NH-48 Dharuhera Corridor',
-    slug: 'nh48-dharuhera-corridor',
-    property_count: 20,
-    image: '/anandam/park.jpg',
-    description: 'Strategic highway location with direct access to Delhi, Gurgaon & Rewari.'
+    name: 'Sector 3, Dharuhera',
+    slug: 'sector-3-dharuhera',
+    badge: 'Residential Plots',
+    image: '/tulip-1.jpg',
+    description: 'Home to Tulip City residential plotted development offering 88 to 141 Sq.Yd plots with NH-48 connectivity.',
+    seoTitle: 'Property in Sector 3 Dharuhera | Tulip City Plots | Vedik Realty',
+    metaDescription: 'Explore property in Sector 3 Dharuhera including Tulip City residential plots near NH-48. Check plot sizes, east-facing options and site visits with Vedik Realty.',
+    focusKeyword: 'Property in Sector 3 Dharuhera',
+    keywords: 'Property in Sector 3 Dharuhera, Tulip City Sector 3 Dharuhera, Residential Plots in Sector 3 Dharuhera, East Facing Plot Dharuhera, Vedik Realty',
+    highlights: [
+      'Tulip City residential plotted township in Sector 3',
+      'Featured 125 Sq. Yard east-facing & 88–141 Sq.Yd plot options',
+      'Interlocking paved roads, parks and street lighting',
+      'Planned residential surroundings near local markets'
+    ],
+    connectivity: [
+      'Close connectivity to Delhi–Jaipur Highway (NH-48)',
+      'Road access towards Gurugram, Manesar and Bhiwadi',
+      'Proximity to schools, hospitals and industrial hubs'
+    ],
+    featuredPropertySlugs: ['tulip-city-sector-3-dharuhera'],
+    relatedBlogSlugs: ['tulip-city-sector-3-dharuhera-plots-price', 'best-areas-to-buy-plots-in-dharuhera'],
+    serviceStatus: 'active'
   },
   {
     id: 4,
+    name: 'NH-48 Dharuhera Corridor',
+    slug: 'nh48-dharuhera',
+    badge: 'Highway Connectivity',
+    image: '/anandam/park.jpg',
+    description: 'Strategic Delhi–Jaipur Highway (NH-48) corridor offering direct connectivity to Gurugram, Manesar, Bhiwadi & Rewari.',
+    seoTitle: 'Property Near NH-48 Dharuhera | Residential Plots & Projects | Vedik Realty',
+    metaDescription: 'Find property near NH-48 Dharuhera with direct connectivity to Gurugram, Manesar and Rewari. Explore residential plots and townships with Vedik Realty.',
+    focusKeyword: 'Property Near NH-48 Dharuhera',
+    keywords: 'Property Near NH-48 Dharuhera, Plots Near NH-48, NH-48 Dharuhera Real Estate, Residential Plots Dharuhera, Vedik Realty',
+    highlights: [
+      'Direct access along the Delhi–Jaipur Highway (NH-48)',
+      'High-demand residential & industrial employment corridor',
+      'Connects Sector 3, Sector 19 and Sector 24 townships',
+      'Ideal for daily commuters to Manesar and Gurugram'
+    ],
+    connectivity: [
+      'Direct access to NH-48 (Delhi–Jaipur Expressway)',
+      'Smooth drive to IMT Manesar and Gurugram',
+      'Quick link to KMP Expressway and Rewari'
+    ],
+    featuredPropertySlugs: ['anandam-awaas-dharuhera', 'tulip-city-sector-3-dharuhera', 'anandam-estate-dharuhera'],
+    relatedBlogSlugs: ['property-investment-in-dharuhera', 'property-in-dharuhera-buyers-guide-2026'],
+    serviceStatus: 'active'
+  },
+  {
+    id: 5,
     name: 'Bhiwadi–Alwar Highway',
     slug: 'bhiwadi-alwar-highway',
-    property_count: 18,
+    badge: 'Residential Plots',
     image: '/ekta-enclave-gate.jpg',
-    description: 'Home to Ekta Enclave residential plotted development offering well-planned plots with excellent road connectivity.'
+    description: 'Home to Ekta Enclave residential plotted development offering gated plots with wide roads and highway access.',
+    seoTitle: 'Plots on Bhiwadi Alwar Highway | Ekta Enclave | Vedik Realty',
+    metaDescription: 'Explore residential plots on Bhiwadi–Alwar Highway including Ekta Enclave. Gated community, wide roads and registration open. Contact Vedik Realty.',
+    focusKeyword: 'Plots on Bhiwadi Alwar Highway',
+    keywords: 'Plots on Bhiwadi Alwar Highway, Ekta Enclave Bhiwadi Alwar Highway, Residential Plots Bhiwadi, Property on Alwar Highway, Vedik Realty',
+    highlights: [
+      'Ekta Enclave gated residential plotted development',
+      'Wide internal roads, green spaces & open environment',
+      'Limited plots available with registration open',
+      'Growing residential corridor with strong road access'
+    ],
+    connectivity: [
+      'Situated directly on the Bhiwadi–Alwar Highway',
+      'Easy access to Dharuhera, Bhiwadi industrial hubs & NH-48',
+      'Connected to major markets and daily essentials'
+    ],
+    featuredPropertySlugs: ['ekta-enclave-bhiwadi-alwar-highway'],
+    relatedBlogSlugs: ['residential-plots-in-dharuhera-buyers-checklist', 'property-in-dharuhera-buyers-guide-2026'],
+    serviceStatus: 'active'
+  },
+  {
+    id: 6,
+    name: 'KMP Expressway Corridor',
+    slug: 'kmp-expressway',
+    badge: 'Highway Connectivity',
+    image: '/tulip-2.jpg',
+    description: 'High-growth NCR connectivity corridor linking Dharuhera to Manesar, Gurugram, Sohna, Palwal & Kundli.',
+    seoTitle: 'Property Near KMP Expressway Dharuhera | Residential Plots | Vedik Realty',
+    metaDescription: 'Explore property near KMP Expressway around Dharuhera, Haryana. Discover residential plots in Sector 19 and nearby corridors with Vedik Realty.',
+    focusKeyword: 'Property Near KMP Expressway',
+    keywords: 'Property Near KMP Expressway, KMP Expressway Dharuhera Property, Plots Near KMP Expressway, Dharuhera Real Estate, Vedik Realty',
+    highlights: [
+      'Seamless NCR ring-road connectivity via KMP Expressway',
+      'Connects Dharuhera to IMT Manesar, Sohna & Gurugram',
+      'Supports residential demand from nearby industrial zones',
+      'Close to Sector 19 & Sector 24 plotted townships'
+    ],
+    connectivity: [
+      'Quick access to Kundli–Manesar–Palwal (KMP) Expressway',
+      'Direct link to NH-48 and Delhi–Mumbai Expressway corridors',
+      'Convenient travel across NCR and Haryana industrial hubs'
+    ],
+    featuredPropertySlugs: ['anandam-awaas-dharuhera', 'anandam-estate-dharuhera'],
+    relatedBlogSlugs: ['mgh-anandam-sector-19-dharuhera-plots-price', 'property-investment-in-dharuhera'],
+    serviceStatus: 'active'
+  },
+  {
+    id: 7,
+    name: 'Bhiwadi, Rajasthan',
+    slug: 'bhiwadi',
+    badge: 'Nearby Growth Hub',
+    image: '/ekta-enclave-full.jpg',
+    description: 'Adjacent industrial & residential hub bordering Dharuhera along the Bhiwadi–Alwar Highway and NH-48.',
+    seoTitle: 'Property in Bhiwadi | Residential Plots & Enquiries | Vedik Realty',
+    metaDescription: 'Looking for property in Bhiwadi near Dharuhera? Enquire with Vedik Realty for residential plot options along the Bhiwadi–Alwar Highway.',
+    focusKeyword: 'Property in Bhiwadi',
+    keywords: 'Property in Bhiwadi, Bhiwadi Real Estate, Plots in Bhiwadi Rajasthan, Bhiwadi Alwar Highway Plots, Vedik Realty',
+    highlights: [
+      'Major industrial and residential hub bordering Dharuhera',
+      'Proximity to Bhiwadi–Alwar Highway plotted developments',
+      'Strong employment base and established local markets',
+      'Enquire with Vedik Realty to confirm current inventory'
+    ],
+    connectivity: [
+      'Minutes from Dharuhera and NH-48 corridor',
+      'Connected via Bhiwadi–Alwar Highway',
+      'Access to Manesar, Gurugram and Rewari'
+    ],
+    featuredPropertySlugs: ['ekta-enclave-bhiwadi-alwar-highway'],
+    relatedBlogSlugs: ['property-in-dharuhera-buyers-guide-2026'],
+    serviceStatus: 'enquiry'
+  },
+  {
+    id: 8,
+    name: 'Rewari, Haryana',
+    slug: 'rewari',
+    badge: 'Nearby District Hub',
+    image: '/tulip-3.jpg',
+    description: 'District headquarters near Dharuhera offering strong rail, highway and regional connectivity across South Haryana.',
+    seoTitle: 'Property in Rewari Haryana | Residential Enquiries | Vedik Realty',
+    metaDescription: 'Explore property in Rewari, Haryana and nearby Dharuhera residential corridors. Contact Vedik Realty to check current availability and site visits.',
+    focusKeyword: 'Property in Rewari',
+    keywords: 'Property in Rewari, Real Estate in Rewari Haryana, Plots in Rewari, Dharuhera Rewari Property, Vedik Realty',
+    highlights: [
+      'Major district hub adjacent to Dharuhera',
+      'Strong railway junction and NH-48 / NH-352 connectivity',
+      'Growing residential demand across South Haryana',
+      'Enquire with Vedik Realty to confirm current availability'
+    ],
+    connectivity: [
+      'Connected to Dharuhera via NH-48 and state highways',
+      'Major rail connectivity to Delhi NCR and Rajasthan',
+      'Easy access to Bhiwadi, Manesar and Gurugram'
+    ],
+    featuredPropertySlugs: ['anandam-awaas-dharuhera', 'tulip-city-sector-3-dharuhera'],
+    relatedBlogSlugs: ['property-investment-in-dharuhera'],
+    serviceStatus: 'enquiry'
   }
 ];
 

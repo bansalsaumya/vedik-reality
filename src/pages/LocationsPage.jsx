@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -6,23 +6,14 @@ import { FALLBACK_LOCATIONS } from '../data/fallbackData';
 import SEO from '../components/SEO';
 
 export default function LocationsPage() {
-  const [locations, setLocations] = useState(FALLBACK_LOCATIONS);
-
-  useEffect(() => {
-    fetch('/api/locations')
-      .then(res => res.json())
-      .then(data => {
-        if (data.locations && data.locations.length > 0) setLocations(data.locations);
-      })
-      .catch(err => console.error(err));
-  }, []);
+  const [locations] = useState(FALLBACK_LOCATIONS);
 
   return (
     <div className="min-h-screen pt-28 pb-20 bg-ivory text-charcoal-800 font-sans">
       <SEO
-        title="Property Locations in Dharuhera & Sector 19 | Vedik Reality"
-        description="Explore top property locations in Dharuhera Haryana including Sector 19, Anandam Awaas, and NH-48 corridor properties."
-        keywords="Property in Sector 19 Dharuhera, Anandam Awaas Dharuhera, Properties Near NH-48 Dharuhera, Real Estate Agent in Sector 19 Dharuhera, Dharuhera Haryana"
+        title="Property Locations in Dharuhera | Sector 3, 19 & 24 | Vedik Realty"
+        description="Explore top property locations in Dharuhera Haryana including Sector 19, Sector 24, Sector 3, NH-48 corridor, Bhiwadi–Alwar Highway and KMP Expressway."
+        keywords="Property in Sector 19 Dharuhera, Residential Plots in Sector 24, Property in Sector 3 Dharuhera, Property Near NH-48 Dharuhera, Plots on Bhiwadi Alwar Highway, Property Near KMP Expressway"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -34,7 +25,7 @@ export default function LocationsPage() {
             Prime Property Locations in <span className="gold-gradient-text font-serif">Dharuhera</span>
           </h1>
           <p className="mt-2 text-sm text-slate-600 font-medium max-w-2xl">
-            In-depth property analysis across Sector 19 Dharuhera, Anandam Awaas, NH-48 corridor, and Rewari District.
+            Explore residential plot sectors and highway corridors across Sector 19, Sector 24, Sector 3, NH-48, Bhiwadi–Alwar Highway, KMP Expressway, and nearby hubs.
           </p>
         </div>
 
@@ -52,29 +43,29 @@ export default function LocationsPage() {
               <div className="relative aspect-[4/3] sm:aspect-auto overflow-hidden bg-cream">
                 <img
                   src={loc.image}
-                  alt={loc.name}
+                  alt={`${loc.focusKeyword || loc.name} - ${loc.name}`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-charcoal-950 shadow-md">
-                  {loc.properties_count || 12}+ Residences
+                  {loc.badge || 'Residential Plots'}
                 </div>
               </div>
 
               <div className="p-6 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-charcoal-800 mb-2">
+                  <h2 className="font-serif text-xl font-bold text-charcoal-800 mb-2">
                     {loc.name}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-600 leading-relaxed font-medium mb-4">
                     {loc.description}
                   </p>
                 </div>
 
                 <Link
-                  to={`/properties?location=${encodeURIComponent(loc.name)}`}
+                  to={`/locations/${loc.slug}`}
                   className="gold-button py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md"
                 >
-                  <span>Explore Listings</span>
+                  <span>Explore Location</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
