@@ -99,6 +99,7 @@ export default function PropertiesPage() {
         title={seoTitle}
         description={seoDesc}
         keywords="Property for Sale in Dharuhera, Property in Dharuhera, Residential Property in Dharuhera, Commercial Property in Dharuhera, Plots for Sale in Dharuhera, Anandam Awaas Dharuhera, Anandam Estate, Tulip City Sector 3"
+        url="https://vedikrealty.com/properties"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

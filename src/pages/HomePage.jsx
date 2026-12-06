@@ -104,6 +104,7 @@ export default function HomePage() {
         title="Real Estate in Dharuhera | Property Dealer & Consultant | Vedik Realty"
         description="Explore property in Dharuhera with Vedik Realty. Find residential plots, residential and commercial properties and real estate opportunities in Dharuhera, Haryana."
         keywords="Property in Dharuhera, Real Estate in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Residential Plots in Dharuhera, Commercial Property in Dharuhera, Property for Sale in Dharuhera, Plots for Sale in Dharuhera"
+        url="https://vedikrealty.com/"
       />
       
       {/* 1. HERO SLIDER */}

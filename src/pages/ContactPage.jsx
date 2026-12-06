@@ -44,6 +44,7 @@ export default function ContactPage() {
         title="Contact Vedik Realty | Property Consultant in Dharuhera"
         description="Contact Vedik Realty for property enquiries in Dharuhera, Haryana. Explore residential plots, residential and commercial properties and investment opportunities."
         keywords="Contact Vedik Realty, Property Consultant in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Residential Plots in Dharuhera, Anandam Awaas Sector 19"
+        url="https://vedikrealty.com/contact"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

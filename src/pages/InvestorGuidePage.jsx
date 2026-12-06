@@ -45,6 +45,7 @@ export default function InvestorGuidePage() {
         title="Plots for Sale in Dharuhera for Investors | Property Investment near Delhi NCR & Gurugram"
         description="Looking for high ROI property investment near Delhi NCR? Explore verified residential & commercial plots in Dharuhera, Haryana. Prime location near NH-48, Bhiwadi & Gurugram. Free consultation for out-of-state buyers."
         keywords="Plots for Sale in Dharuhera for Investors, Property Investment in Dharuhera, Residential Plots in Dharuhera, Plots Near Delhi NCR, Property Investment Near Gurugram, Dharuhera Property for Delhi Buyers, Dharuhera Property for NCR Investors, Investment Property in Haryana, Plots Near Bhiwadi, Real Estate Investment in Dharuhera"
+        url="https://vedikrealty.com/invest-in-dharuhera"
       />
 
       {/* Structured FAQ Schema for Google Search Snippets */}

@@ -22,6 +22,7 @@ export default function ServicesPage() {
         title="Real Estate Services in Dharuhera | Vedik Realty"
         description="Explore real estate services in Dharuhera with Vedik Realty. Get assistance with residential plots, residential properties, commercial properties and property enquiries."
         keywords="Real Estate Services in Dharuhera, Vedik Realty, Residential Property, Residential Plots, Commercial Property, Property Buying Assistance, Property Selling Assistance, Real Estate Investment Consultation"
+        url="https://vedikrealty.com/services"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         

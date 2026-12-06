@@ -95,6 +95,8 @@ export default function PropertyDetailPage() {
         title={pageSeoTitle}
         description={pageSeoDesc}
         keywords={pageKeywords}
+        url={`https://vedikrealty.com/properties/${property.slug || slugOrId}`}
+        image={propImages[0]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">

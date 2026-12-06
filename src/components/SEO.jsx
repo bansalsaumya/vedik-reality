@@ -37,17 +37,21 @@ export default function SEO({
       element.setAttribute('content', content);
     };
 
+    const resolvedImage = image && !image.startsWith('http')
+      ? `https://vedikrealty.com${image.startsWith('/') ? '' : '/'}${image}`
+      : image;
+
     setMetaTag('name', 'description', description);
     setMetaTag('name', 'keywords', keywords);
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:image', image);
+    setMetaTag('property', 'og:image', resolvedImage);
     setMetaTag('property', 'og:url', url);
     setMetaTag('property', 'og:type', 'website');
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', title);
     setMetaTag('name', 'twitter:description', description);
-    setMetaTag('name', 'twitter:image', image);
+    setMetaTag('name', 'twitter:image', resolvedImage);
 
     // 3. Canonical Link
     let canonicalLink = document.querySelector('link[rel="canonical"]');

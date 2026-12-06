@@ -14,6 +14,7 @@ export default function LocationsPage() {
         title="Property Locations in Dharuhera | Sector 3, 19 & 24 | Vedik Realty"
         description="Explore top property locations in Dharuhera Haryana including Sector 19, Sector 24, Sector 3, NH-48 corridor, Bhiwadi–Alwar Highway and KMP Expressway."
         keywords="Property in Sector 19 Dharuhera, Residential Plots in Sector 24, Property in Sector 3 Dharuhera, Property Near NH-48 Dharuhera, Plots on Bhiwadi Alwar Highway, Property Near KMP Expressway"
+        url="https://vedikrealty.com/locations"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

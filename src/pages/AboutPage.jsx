@@ -13,6 +13,7 @@ export default function AboutPage() {
         title="About Vedik Realty | Real Estate in Dharuhera"
         description="Learn about Vedik Realty, a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential and commercial property opportunities."
         keywords="Vedik Realty, Real Estate in Dharuhera, Property Consultant in Dharuhera, Property in Dharuhera, Residential Property, Commercial Property, Residential Plots, Dharuhera Haryana"
+        url="https://vedikrealty.com/about"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         

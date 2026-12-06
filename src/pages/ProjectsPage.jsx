@@ -41,6 +41,7 @@ export default function ProjectsPage() {
         title="Anandam Awaas & Anandam Estate | Residential Plots in Dharuhera"
         description="Explore Anandam Awaas and Anandam Estate by MGH in Sector 19 & 24, Dharuhera. Residential plots from 72–519 sq. yards across a 71-acre project."
         keywords="Anandam Awaas Dharuhera, Anandam Estate Dharuhera, MGH Dharuhera, Plots in Dharuhera Sector 19, Plots in Sector 24 Dharuhera"
+        url="https://vedikrealty.com/projects"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
