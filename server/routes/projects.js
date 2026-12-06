@@ -1,6 +1,7 @@
 import express from 'express';
 import { getDb } from '../db.js';
 import { authenticateAdmin } from '../middleware/auth.js';
+import { submitToIndexNow } from '../utils/indexnow.js';
 
 const router = express.Router();
 
@@ -72,6 +73,7 @@ router.post('/', authenticateAdmin, async (req, res) => {
     );
 
     res.status(201).json({ message: 'Project created successfully', id: result.lastID });
+    submitToIndexNow(['/projects', '/'], { reason: 'project_create' });
   } catch (error) {
     console.error('Create project error:', error);
     res.status(500).json({ error: 'Failed to create project' });
@@ -109,6 +111,7 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
     );
 
     res.json({ message: 'Project updated successfully' });
+    submitToIndexNow(['/projects', '/'], { reason: 'project_update' });
   } catch (error) {
     console.error('Update project error:', error);
     res.status(500).json({ error: 'Failed to update project' });
@@ -122,6 +125,7 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
     const { id } = req.params;
     await db.run(`DELETE FROM projects WHERE id = ?`, [id]);
     res.json({ message: 'Project deleted' });
+    submitToIndexNow(['/projects', '/'], { reason: 'project_delete' });
   } catch (error) {
     res.status(500).json({ error: 'Failed to delete project' });
   }

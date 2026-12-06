@@ -1,6 +1,7 @@
 import express from 'express';
 import { getDb } from '../db.js';
 import { authenticateAdmin } from '../middleware/auth.js';
+import { submitToIndexNow } from '../utils/indexnow.js';
 
 const router = express.Router();
 
@@ -208,6 +209,8 @@ router.post('/', authenticateAdmin, async (req, res) => {
       id: result.lastID,
       slug
     });
+
+    submitToIndexNow([`/properties/${slug}`, '/properties', '/'], { reason: 'property_create' });
   } catch (error) {
     console.error('Property creation error:', error);
     res.status(500).json({ error: 'Failed to create property' });
@@ -279,6 +282,8 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
     );
 
     res.json({ message: 'Property updated successfully' });
+
+    submitToIndexNow([`/properties/${prop.slug}`, '/properties', '/'], { reason: 'property_update' });
   } catch (error) {
     console.error('Property update error:', error);
     res.status(500).json({ error: 'Failed to update property' });
@@ -291,12 +296,18 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
     const db = await getDb();
     const { id } = req.params;
 
+    const existingProp = await db.get(`SELECT slug FROM properties WHERE id = ?`, [id]);
     const result = await db.run(`DELETE FROM properties WHERE id = ?`, [id]);
     if (result.changes === 0) {
       return res.status(404).json({ error: 'Property not found' });
     }
 
     res.json({ message: 'Property deleted successfully' });
+
+    submitToIndexNow(
+      existingProp?.slug ? [`/properties/${existingProp.slug}`, '/properties', '/'] : ['/properties', '/'],
+      { reason: 'property_delete' }
+    );
   } catch (error) {
     console.error('Property delete error:', error);
     res.status(500).json({ error: 'Failed to delete property' });

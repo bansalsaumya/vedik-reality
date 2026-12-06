@@ -13,6 +13,7 @@ import analyticsRoutes from './routes/analytics.js';
 import settingsRoutes from './routes/settings.js';
 import servicesRoutes from './routes/services.js';
 import testimonialsRoutes from './routes/testimonials.js';
+import indexnowRoutes from './routes/indexnow.js';
 import { getDb } from './db.js';
 
 dotenv.config();
@@ -43,6 +44,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/services', servicesRoutes);
 app.use('/api/testimonials', testimonialsRoutes);
+app.use('/api/indexnow', indexnowRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
