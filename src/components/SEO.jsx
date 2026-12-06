@@ -53,12 +53,16 @@ export default function SEO({
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', resolvedImage);
 
-    // 3. Canonical Link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    // 3. Canonical Link (ensure single canonical tag)
+    const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    let canonicalLink = existingCanonicals[0];
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalLink);
+    }
+    for (let i = 1; i < existingCanonicals.length; i++) {
+      existingCanonicals[i].remove();
     }
     canonicalLink.setAttribute('href', url);
 
