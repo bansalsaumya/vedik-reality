@@ -102,7 +102,7 @@ export default function HomePage() {
     <div className="space-y-0 bg-ivory text-charcoal-800 font-sans">
       <SEO
         title="Real Estate in Dharuhera | Property Dealer & Consultant | Vedik Realty"
-        description="Explore property in Dharuhera with Vedik Realty. Find residential plots, residential and commercial properties and real estate opportunities in Dharuhera, Haryana."
+        description="Explore property in Dharuhera, Haryana with Vedik Realty. Find residential plots, flats, and commercial properties near NH-48. Contact us for site visits."
         keywords="Property in Dharuhera, Real Estate in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Residential Plots in Dharuhera, Commercial Property in Dharuhera, Property for Sale in Dharuhera, Plots for Sale in Dharuhera"
         url="https://vedikrealty.com/"
       />

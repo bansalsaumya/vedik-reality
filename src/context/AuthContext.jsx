@@ -4,7 +4,9 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [admin, setAdmin] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('vedik_admin_token') || null);
+  const [token, setToken] = useState(
+    typeof window !== 'undefined' ? localStorage.getItem('vedik_admin_token') || null : null
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
