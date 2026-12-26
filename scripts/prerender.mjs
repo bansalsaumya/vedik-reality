@@ -25,8 +25,8 @@ console.log('✅ Pre-rendered / -> dist/index.html');
 // 2. Build route metadata map for all inner sitemap routes
 const routeMeta = {
   '/properties': {
-    title: 'Property for Sale in Dharuhera | Residential & Commercial | Vedik Realty',
-    description: 'Explore properties for sale in Dharuhera, Haryana with Vedik Realty. Find residential plots, residential and commercial properties and enquire directly.'
+    title: 'Plots & Property for Sale in Dharuhera | Residential Land | Vedik Realty',
+    description: 'Explore verified residential plots, freehold land, and commercial property for sale in Dharuhera, Haryana with Vedik Realty. Enquire directly for site visits.'
   },
   '/projects': {
     title: 'Anandam Awaas & Anandam Estate | Residential Plots in Dharuhera',
@@ -91,10 +91,11 @@ function escapeAttr(str) {
   return String(str || '').replace(/"/g, '&quot;');
 }
 
-// 3. Write per-route HTML with accurate <title>, <meta name="description">, and <link rel="canonical">
+// 3. Pre-render full body HTML + accurate <title>, <meta name="description">, and <link rel="canonical">
 for (const [routePath, meta] of Object.entries(routeMeta)) {
   const canonical = meta.canonical || `https://vedikrealty.com${routePath}`;
-  let html = template;
+  const pageBodyHtml = render(routePath);
+  let html = template.replace('<div id="root"></div>', `<div id="root">${pageBodyHtml}</div>`);
   html = html.replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`);
   html = html.replace(
     /<meta name="description" content=".*?" \/>/,
@@ -122,7 +123,7 @@ for (const [routePath, meta] of Object.entries(routeMeta)) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-console.log(`✅ Generated ${Object.keys(routeMeta).length} static route HTML files with per-route canonicals and metadata.`);
+console.log(`✅ Fully pre-rendered ${Object.keys(routeMeta).length} static route HTML files with H1, content, canonicals, and metadata.`);
 
 // Clean up temporary SSR bundle
 fs.rmSync(path.join(rootDir, 'dist-ssr'), { recursive: true, force: true });

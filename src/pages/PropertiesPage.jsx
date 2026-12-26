@@ -22,8 +22,8 @@ export default function PropertiesPage() {
   const [sort, setSort] = useState('newest');
 
   // Dynamic SEO Computation
-  let seoTitle = "Property for Sale in Dharuhera | Residential & Commercial | Vedik Realty";
-  let seoDesc = "Explore properties for sale in Dharuhera, Haryana with Vedik Realty. Find residential plots, residential and commercial properties and enquire directly.";
+  let seoTitle = "Plots & Property for Sale in Dharuhera | Residential Land | Vedik Realty";
+  let seoDesc = "Explore verified residential plots, freehold land, and commercial property for sale in Dharuhera, Haryana with Vedik Realty. Enquire directly for site visits.";
   
   if (type === 'Plot') {
     seoTitle = "Plots for Sale in Dharuhera | Residential Plots & Land | Vedik Realty";
@@ -98,7 +98,7 @@ export default function PropertiesPage() {
       <SEO
         title={seoTitle}
         description={seoDesc}
-        keywords="Property for Sale in Dharuhera, Property in Dharuhera, Residential Property in Dharuhera, Commercial Property in Dharuhera, Plots for Sale in Dharuhera, Anandam Awaas Dharuhera, Anandam Estate, Tulip City Sector 3"
+        keywords="Plots for Sale in Dharuhera, Land for Sale in Dharuhera, Residential Plots in Dharuhera, Property for Sale in Dharuhera, Property in Dharuhera, Freehold Plots Dharuhera, Anandam Awaas Dharuhera, Anandam Estate Sector 24, Tulip City Sector 3, Ekta Enclave Bhiwadi Alwar Highway"
         url="https://vedikrealty.com/properties"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -101,9 +101,9 @@ export default function HomePage() {
   return (
     <div className="space-y-0 bg-ivory text-charcoal-800 font-sans">
       <SEO
-        title="Real Estate in Dharuhera | Property Dealer & Consultant | Vedik Realty"
-        description="Explore property in Dharuhera, Haryana with Vedik Realty. Find residential plots, flats, and commercial properties near NH-48. Contact us for site visits."
-        keywords="Property in Dharuhera, Real Estate in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Residential Plots in Dharuhera, Commercial Property in Dharuhera, Property for Sale in Dharuhera, Plots for Sale in Dharuhera"
+        title="Plots & Land for Sale in Dharuhera | Vedik Realty"
+        description="Explore verified residential plots and land for sale in Dharuhera, Haryana with Vedik Realty. Sector 3, 19 & 24 plots near NH-48. Call for site visits."
+        keywords="Plots for Sale in Dharuhera, Land for Sale in Dharuhera, Residential Plots in Dharuhera, Property in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Freehold Plots Dharuhera, DDJAY Plots Dharuhera, MGH Anandam Sector 19, Tulip City Sector 3, Anandam Estate Sector 24"
         url="https://vedikrealty.com/"
       />
       
