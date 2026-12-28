@@ -83,8 +83,8 @@ Location & Connectivity:
       'DDJAY Plotted Scheme'
     ],
     images: [
-      '/anandam/housing.jpg',
       '/anandam/gate.jpg',
+      '/anandam/housing.jpg',
       '/anandam/logo.png',
       '/anandam/temple.jpg',
       '/anandam/park.jpg'

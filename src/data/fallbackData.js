@@ -95,7 +95,7 @@ export const FALLBACK_LOCATIONS = [
     name: 'Sector 19, Dharuhera',
     slug: 'sector-19-dharuhera',
     badge: 'DDJAY Residential Plots',
-    image: '/anandam/housing.jpg',
+    image: '/anandam/gate.jpg',
     description: 'Home to Anandam Awaas offering 102 to 177 Sq.Yd DDJAY residential plots in Sector 19, Dharuhera, Haryana.',
     seoTitle: 'Property in Sector 19 Dharuhera | Anandam Awaas Plots | Vedik Realty',
     metaDescription: 'Explore property in Sector 19 Dharuhera including Anandam Awaas DDJAY residential plots (102 to 177 sq. yards). Contact Vedik Realty for site visits.',
