@@ -11,8 +11,8 @@ export default function AboutPage() {
     <div className="min-h-screen pt-28 pb-20 bg-ivory text-charcoal-800 font-sans">
       <SEO
         title="About Vedik Realty | Real Estate in Dharuhera"
-        description="Learn about Vedik Realty, a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential and commercial property opportunities."
-        keywords="Vedik Realty, Real Estate in Dharuhera, Property Consultant in Dharuhera, Property in Dharuhera, Residential Property, Commercial Property, Residential Plots, Dharuhera Haryana"
+        description="Learn about Vedik Realty, a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential plots and residential land opportunities."
+        keywords="Vedik Realty, Real Estate in Dharuhera, Property Consultant in Dharuhera, Property in Dharuhera, Residential Plots in Dharuhera, Land for Sale in Dharuhera, Dharuhera Haryana"
         url="https://vedikrealty.com/about"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -26,7 +26,7 @@ export default function AboutPage() {
             About Vedik Realty – Real Estate in Dharuhera
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-700 font-medium leading-relaxed">
-            Vedik Realty is a real estate and property consultancy based in Dharuhera, Haryana. We help buyers explore residential plots, residential properties, commercial properties and real estate opportunities across Dharuhera and nearby areas.
+            Vedik Realty is a real estate and property consultancy based in Dharuhera, Haryana. We help buyers explore residential plots and residential land opportunities across Dharuhera and Bhiwadi.
           </p>
         </div>
 
@@ -37,20 +37,20 @@ export default function AboutPage() {
               Trusted Property Consultancy in <span className="gold-gradient-text font-serif">Dharuhera, Haryana</span>
             </h2>
             <p>
-              At <strong className="text-charcoal-900 font-bold">Vedik Realty</strong>, we serve as your trusted <strong className="text-charcoal-900 font-bold">property consultant in Dharuhera</strong>. Whether you are searching for freehold <strong className="text-charcoal-900 font-bold">residential plots</strong>, premium <strong className="text-charcoal-900 font-bold">residential property</strong>, or high-potential <strong className="text-charcoal-900 font-bold">commercial property</strong>, our team provides end-to-end guidance tailored to your goals.
+              At <strong className="text-charcoal-900 font-bold">Vedik Realty</strong>, we serve as your trusted <strong className="text-charcoal-900 font-bold">property consultant in Dharuhera</strong>. Whether you are searching for <strong className="text-charcoal-900 font-bold">residential plots</strong> or <strong className="text-charcoal-900 font-bold">land for residential purposes</strong>, our team provides end-to-end buying assistance tailored to your goals.
             </p>
             <p>
-              Situated at First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, we bring on-ground market expertise in <strong className="text-charcoal-900 font-bold">real estate in Dharuhera</strong>, helping buyers evaluate legal title verification, project master plans, and long-term capital growth potential.
+              Situated at First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, we bring on-ground market expertise in <strong className="text-charcoal-900 font-bold">real estate in Dharuhera</strong>, helping buyers evaluate plot options, project details, and site visits.
             </p>
             <p>
-              Explore verified{' '}
+              Explore{' '}
               <Link
                 to="/properties"
                 className="font-bold text-gold-700 hover:text-charcoal-900 underline decoration-gold-500 decoration-2 underline-offset-4"
               >
-                property in Dharuhera
+                residential plots in Dharuhera
               </Link>{' '}
-              — from residential plots to commercial spaces — directly on our listings page.
+              and Bhiwadi directly on our listings page.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-4">
@@ -190,9 +190,9 @@ export default function AboutPage() {
 
             <div className="glass-card p-6 rounded-2xl border border-borderlight bg-white shadow-sm">
               <TrendingUp className="w-8 h-8 text-gold-700 mb-4" />
-              <h3 className="font-serif text-lg font-bold text-charcoal-800 mb-2">High ROI Corridors</h3>
+              <h3 className="font-serif text-lg font-bold text-charcoal-800 mb-2">Growth Corridors</h3>
               <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                Micro-market analytics focused on capital appreciation and rental yield corridors along NH-48 Dharuhera.
+                Local market insights focused on residential plots and land corridors along NH-48 and Sector 19 Dharuhera.
               </p>
             </div>
 

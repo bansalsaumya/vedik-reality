@@ -15,8 +15,8 @@ const DEFAULT_NAP = {
 
 export default function SEO({
   title = "Vedik Realty | Property Dealer & Real Estate Agent in Dharuhera",
-  description = "Vedik Realty is a real estate consultant in Dharuhera, Haryana, helping clients explore residential and commercial properties, flats, plots and property investment opportunities. Contact us for property enquiries and professional assistance.",
-  keywords = "Plots for Sale in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Plots in Sector 19 Dharuhera, Plots in Sector 3 Dharuhera, Tulip City Dharuhera, Anandam Awaas Dharuhera, Anandam Estate Dharuhera, Residential Plots Dharuhera, Commercial Plots Dharuhera, Freehold Plots Dharuhera, Buy Plot in Dharuhera, House for Sale in Dharuhera, 2 BHK Flats Dharuhera, 3 BHK Flats Dharuhera, Property Investment in Dharuhera, Real Estate Consultant Dharuhera, Land for Sale in Dharuhera, Cheap Plots near Gurgaon, Property near NH 48 Dharuhera, Best Property Dealer in Sector 19 Dharuhera, SCO Commercial Shops Dharuhera, Plots near Bhiwadi, Plots near Rewari",
+  description = "Vedik Realty is a real estate consultant in Dharuhera, Haryana, helping buyers explore residential plots and residential land opportunities across Dharuhera and Bhiwadi. Contact us for site visits and pricing.",
+  keywords = "Plots for Sale in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Plots in Sector 19 Dharuhera, Plots in Sector 3 Dharuhera, Plots in Sector 24 Dharuhera, Tulip City Dharuhera, Anandam Awaas Dharuhera, Anandam Estate Dharuhera, Ekta Enclave Bhiwadi, Residential Plots Dharuhera, Freehold Plots Dharuhera, Land for Sale in Dharuhera, Property near NH 48 Dharuhera, Residential Plots in Bhiwadi",
   url = typeof window !== 'undefined' ? window.location.href : 'https://vedikrealty.com',
   image = "https://vedikrealty.com/logo.png",
   schemaType = "RealEstateAgent"
@@ -117,8 +117,9 @@ export default function SEO({
         "Plots in Sector 3 Dharuhera",
         "Tulip City Dharuhera Plots",
         "Anandam Awaas Dharuhera Plots",
-        "Commercial Property in Dharuhera",
-        "Freehold Residential Plots Dharuhera",
+        "Anandam Estate Dharuhera Plots",
+        "Ekta Enclave Bhiwadi Plots",
+        "Residential Land for Sale in Dharuhera",
         "Real Estate Consultant Dharuhera Haryana"
       ],
       "openingHoursSpecification": {

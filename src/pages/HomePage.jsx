@@ -9,7 +9,9 @@ import HeroSlider from '../components/HeroSlider';
 import SearchFilterBar from '../components/SearchFilterBar';
 import PropertyCard from '../components/PropertyCard';
 import EnquiryModal from '../components/EnquiryModal';
+import PlotPriceExplorer from '../components/PlotPriceExplorer';
 import SEO from '../components/SEO';
+import { trackEvent } from '../utils/analytics';
 import { useSettings } from '../context/SettingsContext';
 
 import {
@@ -42,12 +44,6 @@ export default function HomePage() {
         const locData = await locRes.json();
         const testData = await testRes.json();
 
-        if (propsData.properties && propsData.properties.length > 0) {
-          const featured = propsData.properties.filter(p => p.is_featured === 1);
-          setFeaturedProperties((featured.length > 0 ? featured : propsData.properties).slice(0, 3));
-          setLatestProperties(propsData.properties);
-        }
-        if (projData.projects && projData.projects.length >= FALLBACK_PROJECTS.length) setProjects(projData.projects);
         if (testData.testimonials && testData.testimonials.length >= FALLBACK_TESTIMONIALS.length) setTestimonials(testData.testimonials);
       } catch (err) {
         console.error('API load error, using fallbacks:', err);
@@ -64,8 +60,8 @@ export default function HomePage() {
       icon: ShieldCheck
     },
     {
-      title: 'Prime Dharuhera Locations',
-      desc: 'Verified residential plots, 2 BHK/3 BHK flats, and SCO commercial property near NH-48 Dharuhera.',
+      title: 'Prime Dharuhera & Bhiwadi Locations',
+      desc: 'Residential plots in Sector 3, Sector 19 & Sector 24 Dharuhera, plus Ekta Enclave in Bhiwadi.',
       icon: MapPin
     },
     {
@@ -77,24 +73,24 @@ export default function HomePage() {
 
   const faqs = [
     {
-      q: "Where can I buy the best residential plots in Dharuhera, Haryana?",
-      a: "The most sought-after residential plots in Dharuhera are in Sector 19 & Sector 24 (Anandam Awaas & Anandam Estate 71-acre gated township) and Sector 3 (Tulip City). Both developments feature demarcated plots with wide interlocking paved roads, underground utilities, green parks, and immediate registry assistance provided by Vedik Realty."
+      q: "Where can I explore residential plots in Dharuhera, Haryana?",
+      a: "Popular residential plotted developments in Dharuhera include Sector 19 & Sector 24 (Anandam Awaas & Anandam Estate), Sector 3 (Tulip City), and Bhiwadi–Alwar Highway (Ekta Enclave). Vedik Realty assists buyers with site visits, plot comparisons, and documentation guidance."
     },
     {
-      q: "What are the current plot prices & rates per Sq. Yard in Dharuhera?",
-      a: "Plot rates in Anandam Awaas and Anandam Estate range between ₹65,000 to ₹70,000 per Sq. Yard (Gaj) for sizes from 72 to 519 Sq. Yards. In Tulip City Sector 3, plots range from 88 to 141 Sq. Yards with attractive investor pricing. Property rates in Dharuhera are approximately 1/4th of Gurugram, ensuring superior capital growth."
+      q: "What plot sizes are available in Dharuhera through Vedik Realty?",
+      a: "Available residential plot options vary by project—from 72 to 177 Sq. Yards in Anandam Awaas (Sector 19) and 88 to 141 Sq. Yards in Tulip City (Sector 3) to 150 to 519 Sq. Yards in Anandam Estate (Sector 24). Contact Vedik Realty at +91 90538 48222 for current availability and indicative pricing."
     },
     {
-      q: "Why is Dharuhera a high ROI real estate investment corridor near Gurugram & Delhi NCR?",
-      a: "Dharuhera is strategically situated on NH-48 (Delhi-Jaipur Highway), just 25 minutes from Rajiv Chowk Gurgaon. Major growth drivers include the Delhi-Mumbai Expressway, proximity to IMT Manesar and Bhiwadi industrial hubs, and the proposed Delhi-Alwar RRTS Rapid Metro corridor."
+      q: "Why do Delhi NCR and Gurugram buyers consider Dharuhera for residential plots?",
+      a: "Dharuhera is situated along NH-48 (Delhi–Jaipur Highway) with connectivity towards Gurugram, IMT Manesar, Bhiwadi, and Rewari, as well as access towards the KMP Expressway. Buyers explore it for planned plotted townships and long-term residential ownership."
     },
     {
-      q: "Who is the top property dealer and real estate consultant in Dharuhera?",
-      a: "Vedik Realty is Dharuhera's premier real estate consultancy, located at First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, Haryana. Led by Deepak Lamba and Manish, we provide verified residential plots, commercial SCO spaces, flats, and 100% legal title assistance."
+      q: "What services does Vedik Realty provide in Dharuhera?",
+      a: "Vedik Realty is a real estate consultancy located at First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, Haryana. Led by Deepak Lamba and Manish, we assist buyers with residential plots, site visits, price information, and registry documentation coordination."
     },
     {
-      q: "Are residential plots in Anandam Awaas and Tulip City RERA approved?",
-      a: "Yes, flagship townships such as Anandam Awaas (Sector 19 & 24) and Tulip City (Sector 3) are HRERA approved and DTCP licensed with clear title deeds, bank loan assistance from leading PSU & private banks, and immediate registry readiness."
+      q: "What should buyers verify before purchasing a residential plot in Dharuhera?",
+      a: "Buyers should independently verify property ownership and title deeds, applicable RERA/DTCP project approvals, approved township layout, plot dimensions and facing, registry eligibility, and total purchase cost before making any booking."
     }
   ];
 
@@ -105,6 +101,25 @@ export default function HomePage() {
         description="Explore verified residential plots and land for sale in Dharuhera, Haryana with Vedik Realty. Sector 3, 19 & 24 plots near NH-48. Call for site visits."
         keywords="Plots for Sale in Dharuhera, Land for Sale in Dharuhera, Residential Plots in Dharuhera, Property in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Freehold Plots Dharuhera, DDJAY Plots Dharuhera, MGH Anandam Sector 19, Tulip City Sector 3, Anandam Estate Sector 24"
         url="https://vedikrealty.com/"
+      />
+
+      {/* Homepage-only FAQPage Schema matching visible FAQs */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faqs.map((faq) => ({
+              "@type": "Question",
+              "name": faq.q,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.a
+              }
+            }))
+          })
+        }}
       />
       
       {/* 1. HERO SLIDER */}
@@ -124,10 +139,10 @@ export default function HomePage() {
               <span>Out-of-State & Delhi NCR Investor Zone</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
-              Looking for High ROI Plots in Dharuhera Near Gurugram & Delhi NCR?
+              Exploring Residential Plots in Dharuhera Near Gurugram & Delhi NCR?
             </h2>
             <p className="text-xs sm:text-sm text-charcoal-300 leading-relaxed font-light">
-              Get verified residential plots & SCO commercial land at 1/4th of Gurugram property rates. High capital appreciation & complete legal title assistance.
+              Explore residential plots and land options in Dharuhera along NH-48 with site visit support and documentation guidance.
             </p>
           </div>
 
@@ -156,7 +171,7 @@ export default function HomePage() {
                 Properties in <span className="gold-gradient-text font-serif">Dharuhera</span>
               </h2>
               <p className="mt-3 text-sm text-slate-600 max-w-2xl font-medium leading-relaxed">
-                Explore residential plots, residential properties and commercial property opportunities in Dharuhera, Haryana. Vedik Realty helps buyers explore suitable properties and connect for genuine property enquiries.
+                Explore residential plots and residential land opportunities in Dharuhera, Haryana and Bhiwadi. Vedik Realty helps buyers compare plot sizes, indicative pricing, and schedule site visits.
               </p>
             </div>
 
@@ -293,6 +308,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 4B. INTERACTIVE PLOT PRICE EXPLORER */}
+      <PlotPriceExplorer />
+
       {/* 6. PRIME LOCATION CORRIDORS & PROJECTS */}
       <section className="py-20 bg-cream border-t border-borderlight">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -305,7 +323,7 @@ export default function HomePage() {
               Explore Prime Properties in <span className="gold-gradient-text font-serif">Dharuhera, Haryana</span>
             </h2>
             <p className="mt-3 text-xs sm:text-sm text-slate-600 font-medium">
-              Verified residential plots, luxury villas, and commercial real estate across Dharuhera's top developments.
+              Residential plots across Sector 19, Sector 24 &amp; Sector 3 in Dharuhera, and Ekta Enclave in Bhiwadi.
             </p>
             {/* Direct Project Links */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -446,6 +464,7 @@ export default function HomePage() {
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
                     className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                   >
                     <span className="font-serif text-sm sm:text-base font-bold text-charcoal-800 flex items-center gap-3">
@@ -478,12 +497,12 @@ export default function HomePage() {
             <div className="flex flex-wrap justify-center gap-2">
               {[
                 { label: 'Property in Dharuhera', link: '/properties' },
-                { label: 'Plots in Sector 19 Dharuhera', link: '/properties?location=Sector%2019%20%26%2024%20Dharuhera' },
+                { label: 'Plots in Sector 19 Dharuhera', link: '/locations/sector-19-dharuhera' },
                 { label: 'Anandam Awaas Plots (72-177 Sq.Yd)', link: '/properties/anandam-awaas-dharuhera' },
                 { label: 'Tulip City Plots Sector 3 (88-141 Sq.Yd)', link: '/properties/tulip-city-sector-3-dharuhera' },
                 { label: 'Ekta Enclave Plots (Bhiwadi–Alwar Hwy)', link: '/properties/ekta-enclave-bhiwadi-alwar-highway' },
-                { label: 'Anandam Estate Sector 24 Luxury Plots', link: '/properties/anandam-estate-dharuhera' },
-                { label: 'NH-48 Dharuhera Commercial SCO', link: '/properties?type=Commercial' },
+                { label: 'Anandam Estate Sector 24 Plots', link: '/properties/anandam-estate-dharuhera' },
+                { label: 'NH-48 Dharuhera Corridor', link: '/locations/nh48-dharuhera' },
                 { label: 'Delhi NCR Investor Guide', link: '/invest-in-dharuhera' },
                 { label: 'Property Dealer in Dharuhera', link: '/contact' }
               ].map((corridor, i) => (
@@ -515,6 +534,7 @@ export default function HomePage() {
               href="https://wa.me/919053848222?text=Hi%20Vedik%20Realty,%20I%20am%20looking%20for%20property%20in%20Dharuhera.%20Please%20guide%20me."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { source: 'HomePage Bottom CTA' })}
               className="px-8 py-3.5 rounded-xl text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg transition-all duration-300"
             >
               <MessageSquare className="w-4 h-4" />
@@ -522,6 +542,7 @@ export default function HomePage() {
             </a>
             <a
               href="tel:+919053848222"
+              onClick={() => trackEvent('call_click', { source: 'HomePage Bottom CTA' })}
               className="gold-button px-8 py-3.5 rounded-xl text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
             >
               <PhoneCall className="w-4 h-4" />

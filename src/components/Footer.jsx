@@ -92,13 +92,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/properties?type=Flats" className="hover:text-gold-600 transition-colors flex items-center gap-1">
-                  <span>2 BHK & 3 BHK Luxury Flats</span>
+                <Link to="/properties/anandam-awaas-dharuhera" className="hover:text-gold-600 transition-colors flex items-center gap-1">
+                  <span>Anandam Awaas (Sector 19)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/properties?type=Commercial" className="hover:text-gold-600 transition-colors flex items-center gap-1">
-                  <span>SCO Commercial Plots</span>
+                <Link to="/properties/anandam-estate-dharuhera" className="hover:text-gold-600 transition-colors flex items-center gap-1">
+                  <span>Anandam Estate (Sector 24)</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/properties/tulip-city-sector-3-dharuhera" className="hover:text-gold-600 transition-colors flex items-center gap-1">
+                  <span>Tulip City (Sector 3)</span>
                 </Link>
               </li>
               <li>

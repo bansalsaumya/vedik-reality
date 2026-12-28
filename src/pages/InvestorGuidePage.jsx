@@ -5,37 +5,35 @@ import EnquiryModal from '../components/EnquiryModal';
 
 export default function InvestorGuidePage() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [plotSize, setPlotSize] = useState(150); // Sq Yards
+  const [plotSize, setPlotSize] = useState(102); // Sq Yards
+  const [customRate, setCustomRate] = useState(65000); // User-entered hypothetical rate per sq. yd
+  const [hypotheticalGrowth, setHypotheticalGrowth] = useState(0); // User-entered % p.a. (default 0%)
   const [holdingYears, setHoldingYears] = useState(3);
 
-  // Estimated ROI calculation (Hypothetical appreciation ~ 15% p.a.)
-  const estimatedPricePerSqYd = 25000;
-  const currentTotal = plotSize * estimatedPricePerSqYd;
-  const projectedAppreciationRate = 0.16; 
-  const projectedFutureValue = Math.round(currentTotal * Math.pow(1 + projectedAppreciationRate, holdingYears));
-  const estimatedProfit = projectedFutureValue - currentTotal;
+  const currentTotal = plotSize * customRate;
+  const projectedFutureValue = Math.round(currentTotal * Math.pow(1 + hypotheticalGrowth / 100, holdingYears));
 
   // Rich FAQ items for Google snippet ranking
   const faqs = [
     {
-      q: "Why is Dharuhera a hot property investment hub for Delhi NCR & Out-of-State Buyers?",
-      a: "Dharuhera is strategically located on NH-48 (Delhi-Jaipur Highway), just 35-40 minutes drive from Rajiv Chowk, Gurugram and 50 minutes from IGI Airport Delhi. With rapid industrial expansion in Manesar, Bhiwadi, and Bawal, plus the upcoming Delhi-Alwar Rapid Rail (RRTS) and KMP Expressway, property values in Dharuhera offer high capital appreciation at a fraction of Gurugram property rates."
+      q: "Why do Delhi NCR buyers consider Dharuhera for residential plots and land?",
+      a: "Dharuhera is located along NH-48 (Delhi-Jaipur Highway) with road connectivity towards Gurugram, IMT Manesar, Bhiwadi, and Rewari, as well as access towards the KMP Expressway. Many buyers explore Dharuhera for planned residential plotted townships and long-term ownership."
     },
     {
-      q: "What types of plots are available in Dharuhera for out-of-state investors?",
-      a: "Vedik Realty offers prime HUDA approved, RERA registered, and DTCP approved residential plots, commercial SCO plots, gated township plots (such as Sector 19 Dharuhera, Anandam Awaas), and industrial plots ranging from 100 sq. yds. to 500+ sq. yds."
+      q: "What types of plots are available in Dharuhera?",
+      a: "Through Vedik Realty, buyers can explore residential plotted developments in Sector 19 (MGH Anandam Awaas), Sector 24 (Anandam Estate), Sector 3 (Tulip City), and along the Bhiwadi–Alwar Highway (Ekta Enclave). Buyers should verify applicable project approvals and plot sizes during site visits."
     },
     {
-      q: "How does property price in Dharuhera compare with Gurugram & Noida?",
-      a: "Plots in Gurugram currently cost ₹1.2 Lakh to ₹2.5 Lakh per sq. yard. In contrast, premium residential plots in Dharuhera are available at ₹20,000 to ₹45,000 per sq. yard, offering 4x-5x higher growth upside and affordable entry capital for smart real estate investors."
+      q: "How do Dharuhera residential plots compare with Gurugram & Noida?",
+      a: "Entry prices for residential plots in Dharuhera are typically more accessible than prime Gurugram or Noida micro-markets, allowing buyers to explore independent plot ownership. Exact per-sq-yard rates vary by sector, plot size, and location."
     },
     {
-      q: "Can investors from Delhi, Punjab, Rajasthan, or Gujarat easily buy property in Haryana?",
-      a: "Yes! Any Indian citizen can freely buy, register, and own freehold residential or commercial land in Haryana. Vedik Realty provides 100% end-to-end assistance including title verification, registry, mutation ( दाखिल ख़ारिज ), and legal documentation."
+      q: "Can buyers from Delhi NCR or other states purchase residential land in Haryana?",
+      a: "Yes, eligible Indian citizens can purchase and register freehold residential land in Haryana subject to applicable state rules. Vedik Realty assists with site visits and coordinates title verification and registry documentation."
     },
     {
-      q: "What is the expected ROI for real estate investment near Delhi NCR in Dharuhera?",
-      a: "Historically, well-located residential and commercial plots near NH-48 Dharuhera have delivered 12% to 18% annual capital growth. With upcoming infrastructure projects like RRTS metro stations and DMIC corridor, returns are projected to escalate significantly."
+      q: "What factors influence long-term appreciation in Dharuhera?",
+      a: "Future property appreciation depends on regional infrastructure progress, NH-48 and KMP Expressway connectivity, industrial employment demand, and local development. Future returns are not guaranteed, and buyers should evaluate each project independently."
     }
   ];
 
@@ -43,7 +41,7 @@ export default function InvestorGuidePage() {
     <div className="min-h-screen bg-ivory text-charcoal-900">
       <SEO 
         title="Plots for Sale in Dharuhera for Investors | Property Investment near Delhi NCR & Gurugram"
-        description="Looking for high ROI property investment near Delhi NCR? Explore verified residential & commercial plots in Dharuhera, Haryana. Prime location near NH-48, Bhiwadi & Gurugram. Free consultation for out-of-state buyers."
+        description="Explore residential plots in Dharuhera, Haryana near NH-48, KMP Expressway & Gurugram. Consultation and site visit assistance for Delhi NCR buyers."
         keywords="Plots for Sale in Dharuhera for Investors, Property Investment in Dharuhera, Residential Plots in Dharuhera, Plots Near Delhi NCR, Property Investment Near Gurugram, Dharuhera Property for Delhi Buyers, Dharuhera Property for NCR Investors, Investment Property in Haryana, Plots Near Bhiwadi, Real Estate Investment in Dharuhera"
         url="https://vedikrealty.com/invest-in-dharuhera"
       />
@@ -83,7 +81,7 @@ export default function InvestorGuidePage() {
           </h1>
 
           <p className="text-base sm:text-xl text-charcoal-200 max-w-3xl mb-8 leading-relaxed font-light">
-            Discover high-appreciation residential plots, commercial SCO spaces, and prime freehold land in Dharuhera, Haryana—just 35 minutes from Gurugram. Capitalize on massive infrastructure growth at 1/4th the price of Cyber City properties.
+            Explore residential plots and freehold land options in Dharuhera, Haryana along NH-48—with convenient road connectivity towards Gurugram, Manesar, Bhiwadi, and Rewari.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -197,23 +195,23 @@ export default function InvestorGuidePage() {
                 <tbody className="divide-y divide-gray-100 text-sm">
                   <tr className="hover:bg-gold-50/40">
                     <td className="p-4 font-semibold text-charcoal-900">Residential Plot Price / Sq. Yd</td>
-                    <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">₹20,000 – ₹45,000</td>
-                    <td className="p-4 text-charcoal-600">₹1,20,000 – ₹2,50,000+</td>
+                    <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">Varies by Sector &amp; Project (Enquire for Latest)</td>
+                    <td className="p-4 text-charcoal-600">Significantly Higher Entry Rates</td>
                   </tr>
                   <tr className="hover:bg-gold-50/40">
-                    <td className="p-4 font-semibold text-charcoal-900">Minimum Capital Investment</td>
-                    <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">₹25 Lakhs – ₹45 Lakhs</td>
-                    <td className="p-4 text-charcoal-600">₹1.5 Crores – ₹4 Crores+</td>
+                    <td className="p-4 font-semibold text-charcoal-900">Plot Options</td>
+                    <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">72 to 519 Sq. Yards (Gated Townships)</td>
+                    <td className="p-4 text-charcoal-600">Larger Ticket Sizes</td>
                   </tr>
                   <tr className="hover:bg-gold-50/40">
                     <td className="p-4 font-semibold text-charcoal-900">Distance to IGI Airport Delhi</td>
-                    <td className="p-4 font-medium text-charcoal-800">~50 mins via NH-48 Expressway</td>
-                    <td className="p-4 text-charcoal-600">~30–45 mins</td>
+                    <td className="p-4 font-medium text-charcoal-800">Accessible via NH-48 Expressway</td>
+                    <td className="p-4 text-charcoal-600">Direct NCR Access</td>
                   </tr>
                   <tr className="hover:bg-gold-50/40">
-                    <td className="p-4 font-semibold text-charcoal-900">Future Growth Potential (5 Yrs)</td>
-                    <td className="p-4 font-bold text-gold-600 bg-gold-50/30">High (2x – 3x Appreciation)</td>
-                    <td className="p-4 text-charcoal-600">Moderate (8–10% Steady)</td>
+                    <td className="p-4 font-semibold text-charcoal-900">Long-Term Drivers</td>
+                    <td className="p-4 font-bold text-gold-600 bg-gold-50/30">NH-48, KMP Expressway &amp; Industrial Belt</td>
+                    <td className="p-4 text-charcoal-600">Mature Corporate Market</td>
                   </tr>
                   <tr className="hover:bg-gold-50/40">
                     <td className="p-4 font-semibold text-charcoal-900">Rental Demand Source</td>
@@ -237,23 +235,57 @@ export default function InvestorGuidePage() {
                 <span>Estimate Your Growth</span>
               </div>
               <h3 className="text-3xl sm:text-4xl font-serif font-bold text-charcoal-900 mb-4">
-                Property ROI Calculator for Out-of-State Investors
+                Hypothetical Plot Value &amp; Growth Estimator
               </h3>
               <p className="text-charcoal-600 mb-6 text-base leading-relaxed">
-                Estimate your projected returns on residential and commercial plots in Dharuhera based on current market trends and infrastructure expansion.
+                Enter your own hypothetical rate per sq. yard and growth assumption to calculate an illustrative scenario. Future property appreciation is not guaranteed.
               </p>
 
               <div className="space-y-6 bg-ivory p-6 sm:p-8 rounded-2xl border border-gold-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="calc-rate" className="block text-xs font-semibold text-charcoal-800 mb-1.5">
+                      Hypothetical Rate (₹ / Sq. Yard)
+                    </label>
+                    <input
+                      id="calc-rate"
+                      type="number"
+                      min="10000"
+                      max="200000"
+                      step="1000"
+                      value={customRate}
+                      onChange={(e) => setCustomRate(Math.max(0, Number(e.target.value)))}
+                      className="w-full bg-white border border-gold-200 rounded-xl px-3.5 py-2 text-sm font-bold text-charcoal-900 focus:border-gold-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="calc-growth" className="block text-xs font-semibold text-charcoal-800 mb-1.5">
+                      Hypothetical Annual Change (%): {hypotheticalGrowth}%
+                    </label>
+                    <input
+                      id="calc-growth"
+                      type="range"
+                      min="0"
+                      max="15"
+                      step="1"
+                      value={hypotheticalGrowth}
+                      onChange={(e) => setHypotheticalGrowth(Number(e.target.value))}
+                      className="w-full accent-gold-500 cursor-pointer mt-2"
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <div className="flex justify-between text-sm font-semibold text-charcoal-800 mb-2">
-                    <span>Plot Size (Sq. Yards):</span>
+                    <label htmlFor="calc-size">Plot Size (Sq. Yards):</label>
                     <span className="text-gold-600 font-bold">{plotSize} Sq. Yd</span>
                   </div>
                   <input
+                    id="calc-size"
                     type="range"
-                    min="100"
-                    max="500"
-                    step="25"
+                    min="70"
+                    max="520"
+                    step="5"
                     value={plotSize}
                     onChange={(e) => setPlotSize(Number(e.target.value))}
                     className="w-full accent-gold-500 cursor-pointer"
@@ -262,10 +294,11 @@ export default function InvestorGuidePage() {
 
                 <div>
                   <div className="flex justify-between text-sm font-semibold text-charcoal-800 mb-2">
-                    <span>Investment Horizon (Years):</span>
+                    <label htmlFor="calc-years">Holding Period (Years):</label>
                     <span className="text-gold-600 font-bold">{holdingYears} Years</span>
                   </div>
                   <input
+                    id="calc-years"
                     type="range"
                     min="1"
                     max="10"
@@ -278,14 +311,17 @@ export default function InvestorGuidePage() {
 
                 <div className="pt-4 border-t border-gold-200 grid grid-cols-2 gap-4 text-center">
                   <div className="bg-white p-4 rounded-xl border border-gold-100">
-                    <p className="text-xs text-charcoal-500 uppercase font-semibold">Estimated Current Value</p>
+                    <p className="text-xs text-charcoal-500 uppercase font-semibold">Base Plot Value</p>
                     <p className="text-lg sm:text-xl font-bold text-charcoal-900 mt-1">₹{(currentTotal / 100000).toFixed(2)} Lakhs</p>
                   </div>
                   <div className="bg-gold-500/10 p-4 rounded-xl border border-gold-300">
-                    <p className="text-xs text-gold-700 uppercase font-bold">Projected Value ({holdingYears} Yrs)</p>
+                    <p className="text-xs text-gold-700 uppercase font-bold">Illustrative Value ({holdingYears} Yrs)</p>
                     <p className="text-lg sm:text-xl font-extrabold text-gold-600 mt-1">₹{(projectedFutureValue / 100000).toFixed(2)} Lakhs</p>
                   </div>
                 </div>
+                <p className="text-[11px] text-charcoal-500 italic">
+                  Disclaimer: Figures above are purely hypothetical based on user-entered assumptions and do not represent guaranteed or expected returns.
+                </p>
               </div>
             </div>
 

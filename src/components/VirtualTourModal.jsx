@@ -85,7 +85,7 @@ export default function VirtualTourModal({ isOpen, onClose, property }) {
                   <div className="p-3 bg-charcoal-900/80 rounded-xl border border-charcoal-700">
                     <span className="text-charcoal-400 block text-[10px] uppercase">Status</span>
                     <strong className="text-emerald-400 text-sm flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5" /> HRERA Approved / Demarcated
+                      <ShieldCheck className="w-3.5 h-3.5" /> Demarcated Township Plots
                     </strong>
                   </div>
                   <div className="p-3 bg-charcoal-900/80 rounded-xl border border-charcoal-700">

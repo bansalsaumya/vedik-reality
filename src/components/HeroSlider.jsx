@@ -18,21 +18,21 @@ const HERO_SLIDES = [
   },
   {
     image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1280&q=75&fm=webp',
-    title: 'Ready to Move 2 BHK & 3 BHK Flats',
-    location: 'Dharuhera, Haryana',
-    alt: 'Flats for Sale in Dharuhera 2 BHK 3 BHK'
+    title: 'Anandam Awaas Residential Plots',
+    location: 'Sector 19, Dharuhera',
+    alt: 'Anandam Awaas residential plots in Sector 19 Dharuhera'
   },
   {
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1280&q=75&fm=webp',
-    title: 'Commercial Property & SCO Shops',
-    location: 'NH-48 Corridor Dharuhera',
-    alt: 'Commercial Property in Dharuhera Haryana'
+    title: 'Anandam Estate Residential Plots',
+    location: 'Sector 24, Dharuhera',
+    alt: 'Anandam Estate residential plots in Sector 24 Dharuhera'
   },
   {
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=75&fm=webp',
-    title: 'Independent Houses & Villas',
-    location: 'Sector 19 & Rewari District',
-    alt: 'House for Sale in Dharuhera'
+    title: 'Tulip City Residential Plots',
+    location: 'Sector 3, Dharuhera',
+    alt: 'Tulip City residential plots in Sector 3 Dharuhera'
   },
 ];
 
@@ -109,7 +109,7 @@ export default function HeroSlider() {
 
         {/* Subheading / H1 ke immediately neeche intro */}
         <p className="mt-6 text-base sm:text-lg text-slate-200 font-normal max-w-2xl leading-relaxed drop-shadow">
-          Vedik Realty is a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential plots, residential properties, commercial properties and investment opportunities.
+          Vedik Realty is a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential plots and land opportunities across Dharuhera and Bhiwadi.
         </p>
 
         {/* Primary & Secondary CTAs */}

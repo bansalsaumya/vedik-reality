@@ -1,13 +1,15 @@
 import React from 'react';
 import { Phone, MessageCircle, Calendar } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
+import { trackEvent } from '../utils/analytics';
 
 export default function StickyMobileBar({ onEnquireClick }) {
   const { settings } = useSettings();
 
   const handleWhatsApp = () => {
-    const text = encodeURIComponent('Hi Vedik Reality, I am reaching out from your website to inquire about luxury property listings.');
-    window.open(`https://wa.me/${settings.whatsapp}?text=${text}`, '_blank');
+    trackEvent('whatsapp_click', { source: 'StickyMobileBar' });
+    const text = encodeURIComponent('Hi Vedik Realty, I am reaching out from your website to inquire about residential plots.');
+    window.open(`https://wa.me/${settings.whatsapp || '919053848222'}?text=${text}`, '_blank');
   };
 
   return (
@@ -15,6 +17,7 @@ export default function StickyMobileBar({ onEnquireClick }) {
       <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">
         <a
           href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+          onClick={() => trackEvent('call_click', { source: 'StickyMobileBar' })}
           className="flex flex-col items-center justify-center py-2 bg-charcoal-800 border border-slate-700 rounded-xl text-slate-200 active:scale-95 transition-transform"
         >
           <Phone className="w-4 h-4 text-gold-500 mb-0.5" />

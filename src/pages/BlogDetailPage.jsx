@@ -575,9 +575,9 @@ export default function BlogDetailPage() {
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
                   {[
                     'Residential Plots',
-                    'Residential Properties',
-                    'Commercial Properties',
-                    'Property Opportunities',
+                    'DDJAY Plotted Townships',
+                    'Residential Land Consultation',
+                    'Site Visit Assistance',
                     'Property Buying Assistance'
                   ].map((service, idx) => (
                     <li key={idx} className="flex items-center gap-2 text-slate-700">
@@ -610,7 +610,7 @@ export default function BlogDetailPage() {
                   Explore Properties in Dharuhera
                 </h3>
                 <p className="text-xs text-slate-600 max-w-md mx-auto">
-                  View verified plots, residential developments, and commercial listings.
+                  View residential plots and plotted township opportunities in Dharuhera and Bhiwadi.
                 </p>
                 <div>
                   <Link
@@ -668,7 +668,7 @@ export default function BlogDetailPage() {
               </p>
 
               <p>
-                At <Link to="/about" className="font-semibold text-gold-700 hover:underline">Vedik Realty</Link>, we work closely with prospective buyers and families to explore verified residential plots, residential properties, and commercial opportunities across Dharuhera, Haryana, helping them assess each location with practical, on-ground clarity.
+                At <Link to="/about" className="font-semibold text-gold-700 hover:underline">Vedik Realty</Link>, we work closely with prospective buyers and families to explore residential plots and residential land opportunities across Dharuhera, Haryana, helping them assess each location with practical, on-ground clarity.
               </p>
             </div>
 
@@ -688,7 +688,7 @@ export default function BlogDetailPage() {
                   <strong className="text-charcoal-900 font-semibold">Strategic Geographic Position:</strong> Direct frontage along NH-48 provides uninterrupted vehicular movement towards Gurugram, IGI Airport, and industrial centres such as Manesar, Bawal, and Bhiwadi.
                 </li>
                 <li>
-                  <strong className="text-charcoal-900 font-semibold">Variety of Property Options:</strong> The town features an assortment of options ranging from freehold <Link to="/properties" className="font-semibold text-gold-700 hover:underline">properties for sale in Dharuhera</Link>, plotted townships, low-rise residential floors, to SCO commercial spaces.
+                  <strong className="text-charcoal-900 font-semibold">Variety of Residential Plot Sizes:</strong> The town features plotted options ranging from compact <Link to="/properties" className="font-semibold text-gold-700 hover:underline">102–177 sq. yard DDJAY plots</Link> to larger 150–519 sq. yard residential plots across planned sectors.
                 </li>
                 <li>
                   <strong className="text-charcoal-900 font-semibold">Evolving Plotted Developments:</strong> Planned residential sectors—such as Sector 19, Sector 24, and Sector 3—provide organized layouts with demarcated boundary walls, wide internal roads, and underground utility conduits.
@@ -1055,7 +1055,7 @@ export default function BlogDetailPage() {
                   Connect with Vedik Realty for Genuine Property Guidance
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-                  Explore verified residential plots, residential properties, commercial SCO spaces, and flagship projects across Dharuhera and surrounding corridors.
+                  Explore residential plots and plotted township developments across Dharuhera and Bhiwadi.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <Link
@@ -1126,7 +1126,7 @@ export default function BlogDetailPage() {
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
                   {[
                     'Residential plotted township',
-                    'Plot options of 102, 110 and 116 square yards',
+                    'Plot options of 102, 110, 116, 145, 164 and 177 square yards',
                     'Wide internal roads',
                     'Parks and green spaces',
                     'Connectivity to NH-48 and KMP Expressway',
@@ -1167,8 +1167,8 @@ export default function BlogDetailPage() {
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
                   {[
                     'Residential plot options',
-                    '125 square yard plot option',
-                    'East-facing plot option',
+                    '125 and 141 square yard plot options',
+                    'DDJAY residential plotted development',
                     'Parks and green areas',
                     'Wide roads',
                     'Connectivity to NH-48'
@@ -1364,7 +1364,7 @@ export default function BlogDetailPage() {
                   Find the Right Property with Vedik Realty
                 </h2>
                 <p className="text-sm">
-                  Whether you are searching for residential plots, residential properties or commercial property in Dharuhera, Vedik Realty helps you explore suitable options based on your requirements.
+                  Whether you are searching for residential plots or residential land in Dharuhera, Vedik Realty helps you explore suitable options based on your requirements.
                 </p>
                 <p className="text-sm">
                   Explore{' '}
@@ -1454,9 +1454,9 @@ export default function BlogDetailPage() {
                     'Project Name: Tulip City',
                     'Location: Sector 3, Dharuhera, Haryana',
                     'Property Type: Residential Plot',
-                    'Plot Size: 125 Square Yards',
-                    'Facing: East Facing',
-                    'Advertised Price: ₹67,000 Per Gaj',
+                    'Plot Sizes: 125 and 141 Square Yards',
+                    'Scheme: DDJAY (Lord Venkateshwara Buildcon Pvt. Ltd.)',
+                    'Indicative Price: ₹75,000 Per Gaj',
                     'Connectivity: NH-48',
                     'Wide Internal Roads',
                     'Parks and Green Spaces',
@@ -1480,44 +1480,35 @@ export default function BlogDetailPage() {
                 Tulip City Dharuhera Plot Price
               </h2>
               <p>
-                If you are searching for a 125 gaj residential plot in Dharuhera, Tulip City offers a property option worth evaluating.
+                If you are searching for 125 or 141 gaj residential plots in Dharuhera, Tulip City offers DDJAY plotted options worth evaluating.
               </p>
 
               <div className="overflow-x-auto rounded-2xl border border-borderlight bg-white shadow-xs">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
                     <tr className="bg-cream border-b border-borderlight text-charcoal-800 font-bold">
-                      <th className="py-3.5 px-4">Property Details</th>
-                      <th className="py-3.5 px-4">Information</th>
+                      <th className="py-3.5 px-4">Plot Size</th>
+                      <th className="py-3.5 px-4">Indicative Rate</th>
+                      <th className="py-3.5 px-4">Estimated Base Value</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-borderlight">
                     <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Plot Size</td>
-                      <td className="py-3 px-4">125 Square Yards</td>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">125 Sq. Yards</td>
+                      <td className="py-3 px-4">₹75,000 Per Gaj</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹93,75,000 (₹93.75 Lakh)</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Approximate Area</td>
-                      <td className="py-3 px-4">1,125 Square Feet</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Facing</td>
-                      <td className="py-3 px-4">East Facing</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Advertised Rate</td>
-                      <td className="py-3 px-4">₹67,000 Per Gaj</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Estimated Base Price</td>
-                      <td className="py-3 px-4 font-bold text-gold-700">₹83.75 Lakh</td>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">141 Sq. Yards</td>
+                      <td className="py-3 px-4">₹75,000 Per Gaj</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹1,05,75,000 (₹1.06 Cr)</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 italic">
-                The estimated base price is calculated using the advertised rate of ₹67,000 per square yard. Registration charges, applicable taxes, development charges and other expenses may be additional. Buyers should confirm the final property cost and payment terms with Vedik Realty.
+                Prices are indicative base plot values based on information provided on 28 December 2026 (₹75,000 per sq. yard). Registration charges, applicable taxes, development charges and other expenses may be additional. Buyers should confirm the final property cost and payment terms with Vedik Realty.
               </p>
             </section>
 
@@ -1652,13 +1643,13 @@ export default function BlogDetailPage() {
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-semibold text-charcoal-800">Advertised Plot Sizes</td>
-                      <td className="py-3 px-4">125 Sq. Yards</td>
-                      <td className="py-3 px-4">102, 110 and 116 Sq. Yards</td>
+                      <td className="py-3 px-4">125 and 141 Sq. Yards</td>
+                      <td className="py-3 px-4">102, 110, 116, 145, 164 and 177 Sq. Yards</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Advertised Rate</td>
-                      <td className="py-3 px-4 font-bold text-gold-700">₹67,000 Per Gaj</td>
-                      <td className="py-3 px-4 font-bold text-gold-700">₹70,000 Per Gaj</td>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">Indicative Rate</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹75,000 Per Gaj</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹65,000 Per Gaj</td>
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-semibold text-charcoal-800">Property Type</td>
@@ -1719,7 +1710,7 @@ export default function BlogDetailPage() {
                 How Vedik Realty Can Help You
               </h2>
               <p>
-                Vedik Realty is a real estate and property consultancy based in Dharuhera, Haryana. We assist buyers in exploring suitable residential plots, residential properties and commercial property opportunities according to their requirements.
+                Vedik Realty is a real estate and property consultancy based in Dharuhera, Haryana. We assist buyers in exploring suitable residential plots and residential land opportunities according to their requirements.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
                 {[
@@ -1774,11 +1765,11 @@ export default function BlogDetailPage() {
                   },
                   {
                     q: 'What is the plot price in Tulip City Dharuhera?',
-                    a: 'The featured residential plot is advertised at ₹67,000 per gaj. Current pricing and availability should be confirmed with Vedik Realty.'
+                    a: 'Residential plots in Tulip City are indicatively priced at ₹75,000 per gaj (based on 28 December 2026 information). Current pricing and availability should be confirmed with Vedik Realty.'
                   },
                   {
-                    q: 'What is the estimated cost of a 125 gaj plot in Tulip City?',
-                    a: 'At the advertised rate of ₹67,000 per gaj, the estimated base price is ₹83.75 lakh, excluding additional applicable charges.'
+                    q: 'What is the estimated cost of 125 and 141 gaj plots in Tulip City?',
+                    a: 'At the indicative rate of ₹75,000 per gaj, the estimated base value is ₹93,75,000 (₹93.75 lakh) for 125 sq. yards and ₹1,05,75,000 (₹1.06 crore) for 141 sq. yards, excluding additional applicable charges.'
                   },
                   {
                     q: 'Is an east-facing plot available in Tulip City?',
@@ -1874,8 +1865,8 @@ export default function BlogDetailPage() {
                     'Project Name: MGH Anandam',
                     'Location: Sector 19, Dharuhera, Haryana',
                     'Property Type: Residential Plots',
-                    'Plot Sizes: 102, 110 and 116 square yards',
-                    'Advertised Price: ₹70,000 per gaj',
+                    'Plot Sizes: 102, 110, 116, 145, 164 and 177 square yards',
+                    'Indicative Price: ₹65,000 per gaj (DDJAY Scheme)',
                     'Gated Township',
                     'Wide Internal Roads',
                     'Parks and Green Spaces',
@@ -1912,18 +1903,33 @@ export default function BlogDetailPage() {
                   <tbody className="divide-y divide-borderlight">
                     <tr>
                       <td className="py-3 px-4 font-semibold text-charcoal-800">102 Sq. Yards</td>
-                      <td className="py-3 px-4">₹70,000</td>
-                      <td className="py-3 px-4 font-bold text-gold-700">₹71.40 Lakh</td>
+                      <td className="py-3 px-4">₹65,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹66,30,000 (₹66.30 Lakh)</td>
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-semibold text-charcoal-800">110 Sq. Yards</td>
-                      <td className="py-3 px-4">₹70,000</td>
-                      <td className="py-3 px-4 font-bold text-gold-700">₹77.00 Lakh</td>
+                      <td className="py-3 px-4">₹65,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹71,50,000 (₹71.50 Lakh)</td>
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-semibold text-charcoal-800">116 Sq. Yards</td>
-                      <td className="py-3 px-4">₹70,000</td>
-                      <td className="py-3 px-4 font-bold text-gold-700">₹81.20 Lakh</td>
+                      <td className="py-3 px-4">₹65,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹75,40,000 (₹75.40 Lakh)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">145 Sq. Yards</td>
+                      <td className="py-3 px-4">₹65,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹94,25,000 (₹94.25 Lakh)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">164 Sq. Yards</td>
+                      <td className="py-3 px-4">₹65,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹1,06,60,000 (₹1.07 Cr)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">177 Sq. Yards</td>
+                      <td className="py-3 px-4">₹65,000</td>
+                      <td className="py-3 px-4 font-bold text-gold-700">₹1,15,05,000 (₹1.15 Cr)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2106,7 +2112,7 @@ export default function BlogDetailPage() {
                   'Property price and availability assistance',
                   'Site visit coordination',
                   'Property buying and selling assistance',
-                  'Residential and commercial property enquiries'
+                  'Residential plot and land enquiries'
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <ShieldCheck className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
@@ -2138,15 +2144,15 @@ export default function BlogDetailPage() {
                   },
                   {
                     q: 'What plot sizes are available in MGH Anandam?',
-                    a: 'Advertised plot options include 102, 110 and 116 square yards. Current inventory is subject to availability.'
+                    a: 'Confirmed plot size options include 102, 110, 116, 145, 164 and 177 square yards. Current inventory is subject to availability.'
                   },
                   {
                     q: 'What is the plot price in MGH Anandam Dharuhera?',
-                    a: 'The advertised rate is ₹70,000 per gaj. Buyers should contact Vedik Realty for the latest price and complete cost details.'
+                    a: 'The indicative rate is ₹65,000 per gaj (based on 28 December 2026 information). Buyers should contact Vedik Realty for the latest price and complete cost details.'
                   },
                   {
                     q: 'What is the estimated price of a 116 gaj plot?',
-                    a: 'At the advertised rate of ₹70,000 per gaj, the estimated base price of a 116 square yard plot is ₹81.20 lakh, excluding additional applicable charges.'
+                    a: 'At the indicative rate of ₹65,000 per gaj, the estimated base price of a 116 square yard plot is ₹75,40,000 (₹75.40 lakh), excluding additional applicable charges.'
                   },
                   {
                     q: 'Is MGH Anandam connected to NH-48?',
@@ -2214,11 +2220,11 @@ export default function BlogDetailPage() {
               </p>
 
               <p>
-                Dharuhera has a growing residential and commercial property market, with options including{' '}
+                Dharuhera has an active residential plotted market, with options including{' '}
                 <Link to="/properties" className="font-semibold text-gold-700 hover:underline">
                   residential plots
                 </Link>
-                , residential properties and commercial opportunities across different sectors and developing areas. Current property portals show active listings for both plots and other property types in Dharuhera.{' '}
+                {' '}and residential land opportunities across different sectors and developing areas.{' '}
                 <a
                   href="https://housing.com/in/buy/dharuhera/plots-fid/"
                   target="_blank"
@@ -2320,20 +2326,20 @@ export default function BlogDetailPage() {
                   <span className="w-7 h-7 rounded-lg bg-cream text-gold-700 text-xs font-bold flex items-center justify-center border border-borderlight">
                     3
                   </span>
-                  Commercial Property in Dharuhera
+                  Residential Land &amp; DDJAY Plots in Dharuhera
                 </h3>
                 <p>
-                  Commercial properties may be considered by businesses and investors looking for suitable commercial locations.
+                  DDJAY and freehold residential plots allow families to plan and construct independent homes in planned sectors with wide roads and green spaces.
                 </p>
                 <p>
-                  The right commercial property can depend heavily on factors such as accessibility, surrounding development, visibility and the intended business use.
+                  Buyers can compare plot sizes across Sector 19, Sector 24, and Sector 3 in Dharuhera based on budget and connectivity.
                 </p>
                 <div className="pt-2">
                   <Link
-                    to="/properties?type=Commercial"
+                    to="/properties?type=Residential%20Plot"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-700 hover:text-charcoal-800 uppercase tracking-wider"
                   >
-                    <span>View Commercial Opportunities &rarr;</span>
+                    <span>View Residential Plots &rarr;</span>
                   </Link>
                 </div>
               </div>
@@ -2503,7 +2509,7 @@ export default function BlogDetailPage() {
                 Explore Property Opportunities with Vedik Realty
               </h2>
               <p>
-                If you are searching for property in Dharuhera, <strong>Vedik Realty</strong> can help you explore residential plots, residential properties and commercial property opportunities based on your requirement.
+                If you are searching for property in Dharuhera, <strong>Vedik Realty</strong> can help you explore residential plots and residential land opportunities based on your requirement.
               </p>
               <p>
                 You can explore available properties and projects on our website and connect with our team for further information.
@@ -2527,7 +2533,7 @@ export default function BlogDetailPage() {
                   Explore Properties in Dharuhera
                 </h3>
                 <p className="text-xs text-slate-600 max-w-md mx-auto">
-                  Browse our curated catalogue of verified residential plots, apartments, and commercial real estate.
+                  Browse our curated catalogue of residential plots and land opportunities in Dharuhera and Bhiwadi.
                 </p>
                 <div>
                   <Link

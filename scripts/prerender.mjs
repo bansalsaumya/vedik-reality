@@ -25,32 +25,32 @@ console.log('✅ Pre-rendered / -> dist/index.html');
 // 2. Build route metadata map for all inner sitemap routes
 const routeMeta = {
   '/properties': {
-    title: 'Plots & Property for Sale in Dharuhera | Residential Land | Vedik Realty',
-    description: 'Explore verified residential plots, freehold land, and commercial property for sale in Dharuhera, Haryana with Vedik Realty. Enquire directly for site visits.'
+    title: 'Plots for Sale in Dharuhera | Residential Land & Plots | Vedik Realty',
+    description: 'Explore residential plots and land for sale in Dharuhera, Haryana and Bhiwadi with Vedik Realty. Compare plot sizes, indicative prices, and schedule site visits.'
   },
   '/projects': {
-    title: 'Anandam Awaas & Anandam Estate | Residential Plots in Dharuhera',
-    description: 'Explore Anandam Awaas and Anandam Estate by MGH in Sector 19 & 24, Dharuhera. Residential plots from 72–519 sq. yards across a 71-acre project.'
+    title: 'Residential Plot Townships & Projects in Dharuhera | Vedik Realty',
+    description: 'Explore residential plotted townships and developments in Dharuhera, Haryana including MGH Anandam Awaas, Anandam Estate, Tulip City, and Ekta Enclave.'
   },
   '/locations': {
     title: 'Property Locations in Dharuhera | Sector 3, 19 & 24 | Vedik Realty',
     description: 'Explore top property locations in Dharuhera Haryana including Sector 19, Sector 24, Sector 3, NH-48 corridor, Bhiwadi–Alwar Highway and KMP Expressway.'
   },
   '/invest-in-dharuhera': {
-    title: 'Plots for Sale in Dharuhera for Investors | Property Investment near Delhi NCR & Gurugram',
-    description: 'Explore verified residential & commercial plots in Dharuhera, Haryana near NH-48, Bhiwadi & Gurugram. Consultation for Delhi NCR buyers.'
+    title: 'Plots for Sale in Dharuhera | Property Guide near Delhi NCR & Gurugram',
+    description: 'Explore residential plots in Dharuhera, Haryana near NH-48, KMP Expressway & Gurugram. Residential land consultation for Delhi NCR buyers.'
   },
   '/services': {
-    title: 'Real Estate Services in Dharuhera | Vedik Realty',
-    description: 'Explore real estate services in Dharuhera with Vedik Realty. Get assistance with residential plots, residential properties and commercial enquiries.'
+    title: 'Property Dealer in Dharuhera | Real Estate Consultant | Vedik Realty',
+    description: 'Explore real estate services in Dharuhera with Vedik Realty. Get assistance with residential plots, land consultation, project info, and site visits.'
   },
   '/about': {
     title: 'About Vedik Realty | Real Estate in Dharuhera',
-    description: 'Learn about Vedik Realty, a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential and commercial properties.'
+    description: 'Learn about Vedik Realty, a real estate and property consultancy in Dharuhera, Haryana, helping buyers explore residential plots and residential land opportunities.'
   },
   '/contact': {
     title: 'Contact Vedik Realty | Property Consultant in Dharuhera',
-    description: 'Contact Vedik Realty for property enquiries in Dharuhera, Haryana. Explore residential plots, residential and commercial properties.'
+    description: 'Contact Vedik Realty for residential plot enquiries in Dharuhera and Bhiwadi. Get project details, pricing, and site visit assistance.'
   },
   '/blog': {
     title: 'Dharuhera Real Estate Blog & Buyer Guides | Vedik Realty',

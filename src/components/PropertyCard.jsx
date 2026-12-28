@@ -4,6 +4,7 @@ import { MapPin, BedDouble, Maximize2, ShieldCheck, PhoneCall, MessageCircle, Ar
 import { motion } from 'framer-motion';
 import EnquiryModal from './EnquiryModal';
 import { useSettings } from '../context/SettingsContext';
+import { trackEvent } from '../utils/analytics';
 
 export default function PropertyCard({ property }) {
   const { settings } = useSettings();
@@ -14,7 +15,12 @@ export default function PropertyCard({ property }) {
 
   const handleWhatsApp = (e) => {
     e.stopPropagation();
-    const text = encodeURIComponent(`Hi Vedik Reality, I am interested in inquiring about "${property.title}" (${property.price}) located at ${property.location}. Please share complete details.`);
+    trackEvent('whatsapp_click', {
+      source: 'property_card',
+      project_name: property.title,
+      location: property.location,
+    });
+    const text = encodeURIComponent(`Hi Vedik Realty, I am interested in inquiring about "${property.title}" (${property.price}) located at ${property.location}. Please share complete details.`);
     window.open(`https://wa.me/${settings.whatsapp}?text=${text}`, '_blank');
   };
 
@@ -60,10 +66,10 @@ export default function PropertyCard({ property }) {
               </span>
             </div>
 
-            {property.rera_number && (
-              <div className="flex items-center gap-1 text-[10px] text-emerald-400 bg-black/80 px-2 py-1 rounded-lg border border-emerald-500/40 backdrop-blur-md font-semibold">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                <span>RERA Verified</span>
+            {property.scheme && (
+              <div className="flex items-center gap-1 text-[10px] text-gold-300 bg-black/80 px-2 py-1 rounded-lg border border-gold-500/40 backdrop-blur-md font-semibold">
+                <ShieldCheck className="w-3 h-3 text-gold-400" />
+                <span>{property.scheme}</span>
               </div>
             )}
           </div>
@@ -97,7 +103,7 @@ export default function PropertyCard({ property }) {
             <div className="mt-4 pt-3 border-t border-borderlight grid grid-cols-2 gap-2 text-xs text-slate-700 font-semibold">
               <div className="flex items-center gap-1.5">
                 <BedDouble className="w-4 h-4 text-gold-700" />
-                <span>{property.bhk || 'N/A'}</span>
+                <span>{property.plotSizeLabel || property.bhk || 'Residential Plot'}</span>
               </div>
               <div className="flex items-center gap-1.5 justify-end">
                 <Maximize2 className="w-3.5 h-3.5 text-gold-700" />
@@ -132,6 +138,7 @@ export default function PropertyCard({ property }) {
               onClick={handleWhatsApp}
               className="p-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white border border-emerald-600 transition-colors shadow-sm"
               title="Chat on WhatsApp"
+              aria-label={`Chat on WhatsApp about ${property.title}`}
             >
               <MessageCircle className="w-4 h-4" />
             </motion.button>

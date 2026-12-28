@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { MessageCircle, Phone, X, Calendar, ShieldCheck, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSettings } from '../context/SettingsContext';
+import { trackEvent } from '../utils/analytics';
 
 export default function FloatingContactWidget({ onEnquireClick }) {
   const { settings } = useSettings();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleWhatsApp = () => {
-    const text = encodeURIComponent('Hi Vedik Reality, I am inquiring from your website regarding property listings & site visit in Dharuhera.');
+    trackEvent('whatsapp_click', { source: 'FloatingContactWidget' });
+    const text = encodeURIComponent('Hi Vedik Realty, I am inquiring from your website regarding residential plot listings & site visit in Dharuhera.');
     window.open(`https://wa.me/${settings.whatsapp || '919053848222'}?text=${text}`, '_blank');
   };
 
   return (
-    <div className="fixed bottom-20 lg:bottom-8 right-5 lg:right-8 z-40 flex flex-col items-end">
+    <div className="hidden lg:flex fixed bottom-8 right-8 z-40 flex-col items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -41,6 +43,7 @@ export default function FloatingContactWidget({ onEnquireClick }) {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
+                aria-label="Close quick contact widget"
                 className="p-1 rounded-full text-slate-400 hover:text-charcoal-800 hover:bg-cream transition-colors"
               >
                 <X className="w-4 h-4" />

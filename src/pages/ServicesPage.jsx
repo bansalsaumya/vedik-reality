@@ -19,9 +19,9 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen pt-28 pb-20 bg-ivory text-charcoal-800 font-sans">
       <SEO
-        title="Real Estate Services in Dharuhera | Vedik Realty"
-        description="Explore real estate services in Dharuhera with Vedik Realty. Get assistance with residential plots, residential properties, commercial properties and property enquiries."
-        keywords="Real Estate Services in Dharuhera, Vedik Realty, Residential Property, Residential Plots, Commercial Property, Property Buying Assistance, Property Selling Assistance, Real Estate Investment Consultation"
+        title="Property Dealer & Real Estate Consultant in Dharuhera | Vedik Realty"
+        description="Vedik Realty is a property dealer and real estate consultant in Dharuhera, Haryana specializing in residential plot sales, land consultation, and site visits."
+        keywords="Property dealer in Dharuhera, Real estate consultant in Dharuhera, Residential plot sales Dharuhera, Residential land consultation, Vedik Realty"
         url="https://vedikrealty.com/services"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -35,7 +35,7 @@ export default function ServicesPage() {
             Real Estate Services in Dharuhera
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-700 font-medium leading-relaxed">
-            Vedik Realty provides real estate assistance in Dharuhera, Haryana, helping buyers explore residential plots, residential properties, commercial properties and suitable property opportunities.
+            Vedik Realty is a property dealer and real estate consultant in Dharuhera, Haryana, assisting buyers with residential plot sales, residential land consultation, property selection, and site visit coordination.
           </p>
         </div>
 
@@ -52,9 +52,9 @@ export default function ServicesPage() {
                   <div className="w-14 h-14 rounded-2xl bg-cream border border-borderlight flex items-center justify-center text-gold-700 mb-6 shadow-sm">
                     <IconComp className="w-7 h-7" />
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-charcoal-800 mb-3">
+                  <h2 className="font-serif text-xl font-bold text-charcoal-800 mb-3">
                     {service.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium mb-6">
                     {service.description}
                   </p>

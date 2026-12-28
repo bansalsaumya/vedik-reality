@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import SEO from '../components/SEO';
+import { trackEvent } from '../utils/analytics';
 
 export default function ContactPage() {
   const { settings } = useSettings();
@@ -30,6 +31,10 @@ export default function ContactPage() {
           source: 'Contact Page Form'
         })
       });
+      trackEvent('enquiry_submit_success', {
+        source: 'contact_page',
+        location: formData.preferredLocation || 'unspecified',
+      });
       setSubmitted(true);
     } catch (err) {
       console.error(err);
@@ -42,7 +47,7 @@ export default function ContactPage() {
     <div className="min-h-screen pt-28 pb-20 bg-ivory text-charcoal-800 font-sans">
       <SEO
         title="Contact Vedik Realty | Property Consultant in Dharuhera"
-        description="Contact Vedik Realty for property enquiries in Dharuhera, Haryana. Explore residential plots, residential and commercial properties and investment opportunities."
+        description="Contact Vedik Realty for residential plot enquiries in Dharuhera and Bhiwadi. Get project details, pricing, and site visit assistance."
         keywords="Contact Vedik Realty, Property Consultant in Dharuhera, Property Dealer in Dharuhera, Real Estate Agent in Dharuhera, Residential Plots in Dharuhera, Anandam Awaas Sector 19"
         url="https://vedikrealty.com/contact"
       />
@@ -56,7 +61,7 @@ export default function ContactPage() {
             Contact Vedik Realty – Property Consultant in Dharuhera
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-700 font-medium max-w-3xl leading-relaxed">
-            Looking for property in Dharuhera, Haryana? Contact Vedik Realty for assistance with residential plots, residential properties, commercial properties and real estate opportunities.
+            Looking for residential plots in Dharuhera or Bhiwadi? Contact Vedik Realty for project information, plot size availability, and site visit assistance.
           </p>
           <p className="mt-2 text-sm text-slate-600 font-medium">
             You can also{' '}
@@ -75,7 +80,7 @@ export default function ContactPage() {
           {/* Contact Details Card */}
           <div className="glass-card p-8 rounded-3xl border border-borderlight bg-white shadow-md space-y-8">
             <div>
-              <h3 className="font-serif text-2xl font-bold text-charcoal-800 mb-1">Vedik Realty</h3>
+              <h2 className="font-serif text-2xl font-bold text-charcoal-800 mb-1">Vedik Realty</h2>
               <p className="text-xs text-slate-600 font-medium">Genuine Property Consultation in Dharuhera, Haryana.</p>
             </div>
 
@@ -109,13 +114,23 @@ export default function ContactPage() {
                   <div className="space-y-1.5 mt-1">
                     <p className="text-xs text-slate-800">
                       <strong className="text-slate-500 font-medium">Call: </strong>
-                      <a href="tel:9053848222" className="text-gold-700 font-bold hover:underline">
+                      <a
+                        href="tel:9053848222"
+                        onClick={() => trackEvent('call_click', { source: 'contact_page' })}
+                        className="text-gold-700 font-bold hover:underline"
+                      >
                         90538 48222
                       </a>
                     </p>
                     <p className="text-xs text-slate-800">
                       <strong className="text-slate-500 font-medium">WhatsApp: </strong>
-                      <a href="https://wa.me/919053848222" target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-bold hover:underline">
+                      <a
+                        href="https://wa.me/919053848222"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent('whatsapp_click', { source: 'contact_page' })}
+                        className="text-emerald-700 font-bold hover:underline"
+                      >
                         90538 48222
                       </a>
                     </p>
@@ -196,7 +211,7 @@ export default function ContactPage() {
                   <label className="block text-xs font-semibold text-charcoal-800 mb-1">Property Requirement</label>
                   <input
                     type="text"
-                    placeholder="e.g. Residential Plot, Commercial SCO, 2/3 BHK Flat"
+                    placeholder="e.g. Residential Plot (102–177 Sq. Yards)"
                     value={formData.propertyRequirement}
                     onChange={(e) => setFormData({ ...formData, propertyRequirement: e.target.value })}
                     className="w-full bg-white border border-borderlight rounded-xl px-4 py-2.5 text-xs text-charcoal-800 focus:border-gold-500 focus:outline-none"

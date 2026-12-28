@@ -4,7 +4,7 @@ export const BLOG_POSTS = [
     slug: 'property-in-dharuhera-buyers-guide-2026',
     title: 'Property in Dharuhera: A Complete Guide for Buyers in 2026',
     metaTitle: 'Property in Dharuhera 2026 | Buyer’s Guide | Vedik Realty',
-    metaDescription: 'Looking for property in Dharuhera? Explore residential plots, residential properties, commercial property options and important factors to consider before buying in Dharuhera, Haryana.',
+    metaDescription: 'Looking for property in Dharuhera? Explore residential plots and residential land opportunities and important factors to consider before buying in Dharuhera, Haryana.',
     primaryKeyword: 'Property in Dharuhera',
     secondaryKeywords: [
       'property for sale in Dharuhera',
@@ -14,7 +14,7 @@ export const BLOG_POSTS = [
       'real estate in Dharuhera',
       'property consultant in Dharuhera'
     ],
-    excerpt: 'Looking for property in Dharuhera? Explore residential plots, residential properties, commercial property options and essential factors to consider before buying in Dharuhera, Haryana.',
+    excerpt: 'Looking for property in Dharuhera? Explore residential plots and residential land opportunities and essential factors to consider before buying in Dharuhera, Haryana.',
     author: 'Vedik Realty',
     publishedDate: '2026-10-22',
     readTime: '6 min read',
@@ -114,7 +114,7 @@ export const BLOG_POSTS = [
     slug: 'mgh-anandam-sector-19-dharuhera-plots-price',
     title: 'MGH Anandam Sector 19 Dharuhera: Residential Plots, Price, Location & Project Guide',
     metaTitle: 'MGH Anandam Sector 19 Dharuhera | Plots & Price',
-    metaDescription: 'Explore MGH Anandam Sector 19 Dharuhera, residential plots of 102, 110 and 116 sq. yards at ₹70,000 per gaj. Contact Vedik Realty for site visits.',
+    metaDescription: 'Explore MGH Anandam Sector 19 Dharuhera, DDJAY residential plots of 102 to 177 sq. yards at ₹65,000 per gaj. Contact Vedik Realty for site visits.',
     primaryKeyword: 'MGH Anandam Dharuhera',
     secondaryKeywords: [
       'MGH Anandam Sector 19',
@@ -130,7 +130,7 @@ export const BLOG_POSTS = [
       'Property Dealer in Dharuhera',
       'Vedik Realty'
     ],
-    excerpt: 'Explore MGH Anandam Sector 19 Dharuhera, a residential plotted township offering 102, 110 and 116 sq. yard plots at an advertised price of ₹70,000 per gaj. Discover project features, location advantages, estimated plot prices and site visit opportunities with Vedik Realty.',
+    excerpt: 'Explore MGH Anandam Sector 19 Dharuhera, a DDJAY residential plotted township offering 102, 110, 116, 145, 164 and 177 sq. yard plots at an indicative rate of ₹65,000 per gaj. Discover project features, location advantages, estimated plot prices and site visit opportunities with Vedik Realty.',
     author: 'Vedik Realty',
     publishedDate: '2026-12-05',
     readTime: '5–6 min read',
@@ -154,7 +154,7 @@ export const BLOG_POSTS = [
     slug: 'tulip-city-sector-3-dharuhera-plots-price',
     title: 'Tulip City Sector 3 Dharuhera: Residential Plots, Price, Location & Complete Project Guide',
     metaTitle: 'Tulip City Sector 3 Dharuhera | Residential Plots & Price',
-    metaDescription: 'Explore Tulip City Sector 3 Dharuhera, featuring a 125 sq. yard east-facing residential plot at ₹67,000 per gaj. Contact Vedik Realty for details.',
+    metaDescription: 'Explore Tulip City Sector 3 Dharuhera, featuring 125 and 141 sq. yard DDJAY residential plots at ₹75,000 per gaj. Contact Vedik Realty for details.',
     primaryKeyword: 'Tulip City Dharuhera',
     secondaryKeywords: [
       'Residential Plots in Sector 3 Dharuhera',
@@ -171,7 +171,7 @@ export const BLOG_POSTS = [
       'Property Dealer in Dharuhera',
       'Vedik Realty'
     ],
-    excerpt: 'Explore Tulip City Sector 3 Dharuhera, featuring a 125 sq. yard east-facing residential plot at an advertised rate of ₹67,000 per gaj. Discover project features, NH-48 connectivity, estimated property prices and site visit opportunities with Vedik Realty.',
+    excerpt: 'Explore Tulip City Sector 3 Dharuhera, featuring 125 and 141 sq. yard DDJAY residential plots at an indicative rate of ₹75,000 per gaj. Discover project features, NH-48 connectivity, estimated property prices and site visit opportunities with Vedik Realty.',
     author: 'Vedik Realty',
     publishedDate: '2026-12-05',
     readTime: '5–6 min read',

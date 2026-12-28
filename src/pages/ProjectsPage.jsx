@@ -16,7 +16,11 @@ export default function ProjectsPage() {
     fetch('/api/projects')
       .then(res => res.json())
       .then(data => {
-        if (data.projects && data.projects.length > 0) setProjects(data.projects);
+        if (data.projects && data.projects.length > 0) {
+          const authTitles = new Set(FALLBACK_PROJECTS.map(p => p.title.toLowerCase()));
+          const extras = data.projects.filter(p => p.title && !authTitles.has(p.title.toLowerCase()));
+          if (extras.length > 0) setProjects([...FALLBACK_PROJECTS, ...extras]);
+        }
       })
       .catch(err => console.error(err));
   }, []);
@@ -38,9 +42,9 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen pt-28 pb-20 bg-ivory text-charcoal-800 font-sans">
       <SEO
-        title="Anandam Awaas & Anandam Estate | Residential Plots in Dharuhera"
-        description="Explore Anandam Awaas and Anandam Estate by MGH in Sector 19 & 24, Dharuhera. Residential plots from 72–519 sq. yards across a 71-acre project."
-        keywords="Anandam Awaas Dharuhera, Anandam Estate Dharuhera, MGH Dharuhera, Plots in Dharuhera Sector 19, Plots in Sector 24 Dharuhera"
+        title="Residential Plot Townships & Projects in Dharuhera | Vedik Realty"
+        description="Explore residential plotted townships and developments in Dharuhera, Haryana including MGH Anandam Awaas, Anandam Estate, Tulip City, and Ekta Enclave."
+        keywords="Residential townships in Dharuhera, Plotted developments in Dharuhera, Anandam Awaas Dharuhera, Anandam Estate Dharuhera, Tulip City Sector 3, Ekta Enclave"
         url="https://vedikrealty.com/projects"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,7 +59,7 @@ export default function ProjectsPage() {
               Developer <span className="gold-gradient-text font-serif">Flagship Projects</span>
             </h1>
             <p className="mt-2 text-sm text-slate-600 font-medium max-w-2xl">
-              Explore 71-Acre RERA approved integrated townships, gated residential plot schemes, and commercial SCO markets in Dharuhera, Haryana.
+              Explore residential plotted townships and developments across Sector 19, Sector 24, Sector 3, and the Bhiwadi–Alwar Highway.
             </p>
           </div>
 
@@ -103,7 +107,7 @@ export default function ProjectsPage() {
 
                     <div className="absolute bottom-3 left-3 right-3 text-white">
                       <span className="text-xs text-gold-400 font-bold block">{projectPrice}</span>
-                      <h3 className="font-serif text-lg font-bold line-clamp-1 text-white">{projectTitle}</h3>
+                      <h2 className="font-serif text-lg font-bold line-clamp-1 text-white">{projectTitle}</h2>
                     </div>
                   </div>
 
@@ -148,7 +152,7 @@ export default function ProjectsPage() {
               Explore Verified Properties in Dharuhera
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl">
-              From residential plots in Sector 19 and Sector 24 to prime commercial SCO spaces along NH-48, find vetted opportunities with Vedik Realty.
+              Explore residential plots across Sector 19, Sector 24, and Sector 3 in Dharuhera, as well as Ekta Enclave in Bhiwadi with Vedik Realty.
             </p>
           </div>
 

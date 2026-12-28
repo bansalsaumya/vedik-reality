@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, Phone, Mail, User, Building, MessageSquare, Loader2, ShieldCheck } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 export default function EnquiryModal({
   isOpen,
@@ -45,6 +46,10 @@ export default function EnquiryModal({
       const data = await res.json();
       if (res.ok) {
         setSubmitted(true);
+        trackEvent('enquiry_submit_success', {
+          source,
+          project_name: formData.property_title || 'General'
+        });
       } else {
         setError(data.error || 'Failed to submit enquiry. Please try again.');
       }
@@ -157,7 +162,7 @@ export default function EnquiryModal({
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. 4 BHK Golf Course Road / Villa"
+                  placeholder="e.g. 102 Sq. Yards Plot in Anandam Awaas, Sector 19"
                   value={formData.property_title}
                   onChange={(e) => setFormData({ ...formData, property_title: e.target.value })}
                   className="w-full bg-white border border-borderlight rounded-xl px-4 py-2.5 text-xs text-charcoal-800 focus:border-gold-500 focus:outline-none"
