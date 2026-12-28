@@ -99,7 +99,7 @@ export default function ProjectsPage() {
                       alt={projectTitle}
                       className={`w-full h-full ${projectCoverImg.includes('logo') ? 'object-contain bg-white p-2' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
                     
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-charcoal-950 shadow-md">
                       By {projectDeveloper}
