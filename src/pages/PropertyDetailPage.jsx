@@ -363,6 +363,13 @@ export default function PropertyDetailPage() {
                     {leadSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <PhoneCall className="w-4 h-4" />}
                     <span>Request Callback</span>
                   </button>
+                  <p className="text-[11px] text-slate-500 text-center">
+                    By submitting, you acknowledge our{' '}
+                    <Link to="/privacy-policy" className="text-gold-700 font-semibold hover:underline">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
                 </form>
               )}
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Youtube, ShieldCheck, ExternalLink } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
+import { openConsentBanner } from '../utils/analytics';
 
 export default function Footer() {
   const { settings } = useSettings();
@@ -256,8 +257,16 @@ export default function Footer() {
         {/* Bottom Rights */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-4">
           <p>© {new Date().getFullYear()} Vedik Reality. All Rights Reserved. Luxury Real Estate Digital Growth Platform.</p>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link to="/contact" className="hover:text-gold-600 transition-colors">Contact Us</Link>
+            <Link to="/privacy-policy" className="hover:text-gold-600 transition-colors">Privacy Policy</Link>
+            <button
+              type="button"
+              onClick={openConsentBanner}
+              className="hover:text-gold-600 transition-colors cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
             <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold-600 transition-colors">Site Map Location</a>
             <span className="text-emerald-700 flex items-center gap-1 font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" /> RERA Compliance Ready

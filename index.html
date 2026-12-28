@@ -15,6 +15,29 @@
       fetchpriority="high"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google tag (gtag.js) - GA4 with Consent Mode v2 (default denied) & /admin exclusion -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (window.location.pathname.indexOf('/admin') !== 0) {
+        var storedConsent = null;
+        try {
+          storedConsent = window.localStorage.getItem('vedik_analytics_consent');
+        } catch (e) {}
+        gtag('consent', 'default', {
+          analytics_storage: storedConsent === 'granted' ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HDQWN6SQQK';
+        document.head.appendChild(gaScript);
+        gtag('js', new Date());
+        gtag('config', 'G-HDQWN6SQQK', { send_page_view: false });
+      }
+    </script>
     <meta name="google-site-verification" content="MehYqm9W0ZyyBDm-Za9gqSHldtgzsGH-82IqQuHH9B8" />
     <meta name="google-site-verification" content="rs_2GB29eqv0OYIufDOWo_mRonZfN0QogIN5PCipOMQ" />
     

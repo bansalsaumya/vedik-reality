@@ -55,6 +55,10 @@ const routeMeta = {
   '/blog': {
     title: 'Dharuhera Real Estate Blog & Buyer Guides | Vedik Realty',
     description: 'Read insightful real estate guides, property investment advice, and plot buying tips in Dharuhera, Haryana by Vedik Realty.'
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | Vedik Realty',
+    description: 'Read the Privacy Policy of Vedik Realty covering enquiry data collection, Google Analytics 4 usage, cookies, and your privacy preferences.'
   }
 };
 

@@ -21,7 +21,7 @@ export default function ContactPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await fetch('/api/leads', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -31,11 +31,13 @@ export default function ContactPage() {
           source: 'Contact Page Form'
         })
       });
-      trackEvent('enquiry_submit_success', {
-        source: 'contact_page',
-        location: formData.preferredLocation || 'unspecified',
-      });
-      setSubmitted(true);
+      if (res.ok) {
+        trackEvent('enquiry_submit_success', {
+          source: 'contact_page',
+          location: formData.preferredLocation || 'unspecified',
+        });
+        setSubmitted(true);
+      }
     } catch (err) {
       console.error(err);
     } finally {
@@ -248,6 +250,13 @@ export default function ContactPage() {
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   <span>Send Enquiry</span>
                 </button>
+                <p className="text-[11px] text-slate-500 text-center">
+                  By submitting, you acknowledge our{' '}
+                  <Link to="/privacy-policy" className="text-gold-700 font-semibold hover:underline">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </form>
             )}
           </div>

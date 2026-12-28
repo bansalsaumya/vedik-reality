@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Phone, Menu, X, ShieldCheck } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import { useAuth } from '../context/AuthContext';
+import { trackEvent } from '../utils/analytics';
 
 export default function Navbar() {
   const { settings } = useSettings();
@@ -96,6 +97,7 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center space-x-3">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+              onClick={() => trackEvent('call_click', { source: 'Navbar Mobile' })}
               aria-label="Call Vedik Realty"
               className="p-2.5 rounded-full bg-charcoal-800 border border-gold-500/40 text-gold-400"
             >
@@ -135,6 +137,7 @@ export default function Navbar() {
           <div className="pt-2 flex flex-col space-y-2">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+              onClick={() => trackEvent('call_click', { source: 'Navbar Drawer' })}
               className="w-full text-center py-2.5 rounded-lg gold-button font-bold text-sm"
             >
               Call {settings.phone}

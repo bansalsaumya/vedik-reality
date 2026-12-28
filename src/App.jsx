@@ -1,10 +1,12 @@
-import React, { useState, lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { trackPageView } from './utils/analytics';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import StickyMobileBar from './components/StickyMobileBar';
 import EnquiryModal from './components/EnquiryModal';
 import FloatingContactWidget from './components/FloatingContactWidget';
+import ConsentBanner from './components/ConsentBanner';
 
 import ScrollToTop from './components/ScrollToTop';
 
@@ -22,6 +24,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const InvestorGuidePage = lazy(() => import('./pages/InvestorGuidePage'));
 const BlogListPage = lazy(() => import('./pages/BlogListPage'));
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 
@@ -32,12 +35,24 @@ const PageLoader = () => (
   </div>
 );
 
+function AnalyticsTracker() {
+  const location = useLocation();
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      trackPageView(location.pathname, location.search, document.title);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.search]);
+  return null;
+}
+
 export default function App() {
   const [globalModalOpen, setGlobalModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-ivory text-charcoal-800 font-sans selection:bg-gold-500 selection:text-white">
       <ScrollToTop />
+      <AnalyticsTracker />
 
       <Navbar />
 
@@ -63,6 +78,7 @@ export default function App() {
             <Route path="/residential-plots-in-dharuhera-buyers-checklist" element={<BlogDetailPage />} />
             <Route path="/residential-plots-in-dharuhera" element={<BlogDetailPage />} />
             <Route path="/property-investment-in-dharuhera" element={<BlogDetailPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           </Routes>
@@ -76,6 +92,9 @@ export default function App() {
 
       {/* Floating Quick WhatsApp & Call Widget */}
       <FloatingContactWidget onEnquireClick={() => setGlobalModalOpen(true)} />
+
+      {/* Analytics Cookie Consent Banner */}
+      <ConsentBanner />
 
       {/* Global Quick Enquiry Modal */}
       {globalModalOpen && (

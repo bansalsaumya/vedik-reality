@@ -21,6 +21,7 @@ import ServicesPage from './pages/ServicesPage';
 import ContactPage from './pages/ContactPage';
 import BlogListPage from './pages/BlogListPage';
 import BlogDetailPage from './pages/BlogDetailPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 
 export function render(url) {
   return renderToString(
@@ -51,6 +52,7 @@ export function render(url) {
                   <Route path="/residential-plots-in-dharuhera-buyers-checklist" element={<BlogDetailPage />} />
                   <Route path="/residential-plots-in-dharuhera" element={<BlogDetailPage />} />
                   <Route path="/property-investment-in-dharuhera" element={<BlogDetailPage />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 </Routes>
               </main>
               <Footer />

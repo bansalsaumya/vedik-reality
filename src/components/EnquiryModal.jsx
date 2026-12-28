@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, CheckCircle2, Phone, Mail, User, Building, MessageSquare, Loader2, ShieldCheck } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
 
@@ -197,6 +198,13 @@ export default function EnquiryModal({
                   <span>Submit Instant Request</span>
                 )}
               </button>
+              <p className="text-[11px] text-slate-500 text-center pt-1">
+                By submitting, you acknowledge our{' '}
+                <Link to="/privacy-policy" onClick={onClose} className="text-gold-700 font-semibold hover:underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </form>
           </div>
         )}
