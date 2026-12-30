@@ -78,7 +78,7 @@ export default function AdminDashboardPage() {
               </span>
               <span className="text-xs text-slate-500 font-medium">Logged in as {admin?.email}</span>
             </div>
-            <h1 className="font-serif text-2xl font-bold text-charcoal-800">Vedik Reality Dashboard</h1>
+            <h1 className="font-serif text-2xl font-bold text-charcoal-800">Vedik Realty Dashboard</h1>
           </div>
 
           <div className="flex items-center gap-3">
