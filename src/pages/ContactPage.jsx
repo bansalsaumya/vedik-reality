@@ -10,6 +10,7 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     propertyRequirement: '',
     preferredLocation: '',
     message: ''
@@ -27,6 +28,7 @@ export default function ContactPage() {
         body: JSON.stringify({
           name: formData.name,
           phone: formData.phone,
+          email: formData.email.trim(),
           message: `Requirement: ${formData.propertyRequirement} | Preferred Location: ${formData.preferredLocation} | Note: ${formData.message}`,
           source: 'Contact Page Form'
         })
@@ -205,6 +207,17 @@ export default function ContactPage() {
                     placeholder="+91 90538 48222"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full bg-white border border-borderlight rounded-xl px-4 py-2.5 text-xs text-charcoal-800 focus:border-gold-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal-800 mb-1">Email Address</label>
+                  <input
+                    type="email"
+                    placeholder="yourname@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-white border border-borderlight rounded-xl px-4 py-2.5 text-xs text-charcoal-800 focus:border-gold-500 focus:outline-none"
                   />
                 </div>

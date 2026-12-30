@@ -80,7 +80,12 @@ const sendSmsLeadNotification = async (leadData) => {
 // CREATE Lead (Public form submission)
 router.post('/', async (req, res) => {
   try {
-    const { name, phone, email, property_title, property_id, message, source = 'Website' } = req.body;
+    const { name, phone, email, customer_email, emailAddress, property_title, property_id, message, source = 'Website' } = req.body;
+    let normalizedEmail = (email || customer_email || emailAddress || '').trim();
+    if (!normalizedEmail && typeof message === 'string') {
+      const matched = message.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      if (matched) normalizedEmail = matched[0];
+    }
 
     if (!name || !phone) {
       return res.status(400).json({ error: 'Name and Phone number are required' });
@@ -93,7 +98,7 @@ router.post('/', async (req, res) => {
       [
         name,
         phone,
-        email || '',
+        normalizedEmail,
         property_title || 'General Enquiry',
         property_id || null,
         message || '',
@@ -105,13 +110,13 @@ router.post('/', async (req, res) => {
 
     // Send instant email & SMS alerts synchronously before Vercel serverless terminates
     try {
-      await sendEmailLeadNotification({ name, phone, email, property_title, message, source });
+      await sendEmailLeadNotification({ name, phone, email: normalizedEmail, property_title, message, source });
     } catch (e) {
       console.error('Email notification error:', e);
     }
 
     try {
-      await sendSmsLeadNotification({ name, phone, email, property_title, message, source });
+      await sendSmsLeadNotification({ name, phone, email: normalizedEmail, property_title, message, source });
     } catch (e) {
       console.error('SMS notification error:', e);
     }
