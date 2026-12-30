@@ -122,9 +122,16 @@ for (const [routePath, meta] of Object.entries(routeMeta)) {
     `    <link rel="canonical" href="${canonical}" />\n  </head>`
   );
 
-  const outDir = path.join(distDir, routePath.replace(/^\//, ''));
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+  const cleanRoute = routePath.replace(/^\//, '');
+  if (process.env.NETLIFY) {
+    const outFile = path.join(distDir, `${cleanRoute}.html`);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, html, 'utf8');
+  } else {
+    const outDir = path.join(distDir, cleanRoute);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+  }
 }
 
 console.log(`✅ Fully pre-rendered ${Object.keys(routeMeta).length} static route HTML files with H1, content, canonicals, and metadata.`);
