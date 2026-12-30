@@ -15,7 +15,7 @@ router.get('/', async (req, res) => {
     const db = await getDb();
     const { is_featured } = req.query;
 
-    let query = `SELECT * FROM projects WHERE 1=1`;
+    let query = `SELECT * FROM projects WHERE status != 'Archived'`;
     const params = [];
 
     if (is_featured !== undefined) {

@@ -25,8 +25,8 @@ console.log('✅ Pre-rendered / -> dist/index.html');
 // 2. Build route metadata map for all inner sitemap routes
 const routeMeta = {
   '/properties': {
-    title: 'Plots for Sale in Dharuhera | Residential Land & Plots | Vedik Realty',
-    description: 'Explore residential plots and land for sale in Dharuhera, Haryana and Bhiwadi with Vedik Realty. Compare plot sizes, indicative prices, and schedule site visits.'
+    title: 'Residential Plots for Sale in Dharuhera | Vedik Realty',
+    description: 'Explore residential plots for sale in Dharuhera (Sector 3, 19 & 24) and Ekta Enclave in Bhiwadi. Compare DDJAY plot sizes, indicative prices and book site visits.'
   },
   '/projects': {
     title: 'Residential Plot Townships & Projects in Dharuhera | Vedik Realty',

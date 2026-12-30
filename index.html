@@ -19,7 +19,8 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      if (window.location.pathname.indexOf('/admin') !== 0) {
+      var isStagingHost = window.location.hostname.endsWith('.netlify.app') || window.location.hostname.endsWith('.vercel.app') || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (window.location.pathname.indexOf('/admin') !== 0 && !isStagingHost) {
         var storedConsent = null;
         try {
           storedConsent = window.localStorage.getItem('vedik_analytics_consent');
@@ -111,7 +112,8 @@
         "Plots in Sector 3 Dharuhera",
         "Tulip City Dharuhera Plots",
         "Anandam Awaas Dharuhera Plots",
-        "Commercial Property in Dharuhera",
+        "Anandam Estate Dharuhera Plots",
+        "Ekta Enclave Bhiwadi Plots",
         "Freehold Residential Plots Dharuhera",
         "Real Estate Consultant Dharuhera"
       ]

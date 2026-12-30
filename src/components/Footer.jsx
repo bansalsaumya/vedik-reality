@@ -35,7 +35,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Real estate advisory in Dharuhera & Sector 19. Providing verified residential plots, 2 BHK / 3 BHK flats, commercial SCO investments, and Anandam Awaas properties.
+              Real estate consultancy at SCO-02, Sector 19, Dharuhera, Haryana. Specializing in residential plots and DDJAY plotted townships across Dharuhera and Bhiwadi.
             </p>
             <div className="flex items-center space-x-3 pt-2">
               <a
@@ -133,7 +133,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs font-semibold">
               <li>
                 <Link to="/about" className="hover:text-gold-600 transition-colors">
-                  About Vedik Reality
+                  About Vedik Realty
                 </Link>
               </li>
               <li>
@@ -188,7 +188,7 @@ export default function Footer() {
           {/* Contact Details */}
           <div className="space-y-3 text-xs font-medium">
             <h3 className="font-serif text-sm font-bold text-charcoal-800 uppercase tracking-wider mb-4 border-l-2 border-gold-500 pl-3">
-              Corporate Office & Advisory
+              Office &amp; Property Advisory
             </h3>
             
             {settings.owners && (
@@ -256,7 +256,7 @@ export default function Footer() {
 
         {/* Bottom Rights */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-4">
-          <p>© {new Date().getFullYear()} Vedik Reality. All Rights Reserved. Luxury Real Estate Digital Growth Platform.</p>
+          <p>© {new Date().getFullYear()} Vedik Realty. All Rights Reserved. Residential Plots &amp; Land Consultancy, Dharuhera.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link to="/contact" className="hover:text-gold-600 transition-colors">Contact Us</Link>
             <Link to="/privacy-policy" className="hover:text-gold-600 transition-colors">Privacy Policy</Link>
@@ -269,7 +269,7 @@ export default function Footer() {
             </button>
             <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold-600 transition-colors">Site Map Location</a>
             <span className="text-emerald-700 flex items-center gap-1 font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" /> RERA Compliance Ready
+              <ShieldCheck className="w-3.5 h-3.5" /> Sector 19, Dharuhera • Residential Plots
             </span>
           </div>
         </div>

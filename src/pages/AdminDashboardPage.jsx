@@ -196,7 +196,7 @@ export default function AdminDashboardPage() {
                   <tr>
                     <th className="p-4">Property</th>
                     <th className="p-4">Location</th>
-                    <th className="p-4">Type / BHK</th>
+                    <th className="p-4">Type / Plot Size</th>
                     <th className="p-4">Price</th>
                     <th className="p-4">Status</th>
                   </tr>

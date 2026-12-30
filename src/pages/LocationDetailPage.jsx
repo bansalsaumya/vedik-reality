@@ -99,14 +99,20 @@ export default function LocationDetailPage() {
                 to="/properties"
                 className="gold-button px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-md"
               >
-                <span>Browse All Properties</span>
+                <span>View Plots in {location.name}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/contact"
-                className="px-6 py-3 rounded-xl border border-borderlight bg-white hover:border-gold-500 text-charcoal-800 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition shadow-xs"
+                to="/#plot-price-explorer"
+                className="px-5 py-3 rounded-xl bg-white border border-borderlight hover:border-gold-500 text-charcoal-800 text-xs font-bold uppercase tracking-wider transition"
               >
-                <span>Schedule Site Visit</span>
+                Compare Plot Prices
+              </Link>
+              <Link
+                to="/contact"
+                className="px-5 py-3 rounded-xl bg-cream border border-borderlight hover:border-gold-500 text-charcoal-800 text-xs font-bold uppercase tracking-wider transition"
+              >
+                Book Site Visit
               </Link>
             </div>
           </div>

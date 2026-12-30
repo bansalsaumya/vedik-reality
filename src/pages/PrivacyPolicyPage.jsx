@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-gold-600 shrink-0" />
-                <span>contact@vedikrealty.com / Vedikrealty@gmail.com</span>
+                <span>Vedikrealty@gmail.com</span>
               </li>
             </ul>
           </section>
@@ -115,8 +115,8 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-serif text-xl font-bold text-charcoal-800">5. Your Privacy Rights</h2>
             <p>
               You may decline or withdraw analytics cookie consent at any time using the button above or the Cookie Preferences link in our footer. You may also contact us at{' '}
-              <a href="mailto:contact@vedikrealty.com" className="font-bold text-gold-700 hover:underline">
-                contact@vedikrealty.com
+              <a href="mailto:Vedikrealty@gmail.com" className="font-bold text-gold-700 hover:underline">
+                Vedikrealty@gmail.com
               </a>{' '}
               or{' '}
               <a href="tel:+919053848222" className="font-bold text-gold-700 hover:underline">

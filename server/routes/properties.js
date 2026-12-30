@@ -57,6 +57,8 @@ router.get('/', async (req, res) => {
     if (status) {
       query += ` AND status = ?`;
       params.push(status);
+    } else {
+      query += ` AND status != 'Archived'`;
     }
 
     if (bhk) {

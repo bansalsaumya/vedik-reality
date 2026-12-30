@@ -29,6 +29,17 @@ const PII_KEYS = new Set([
 
 let lastTrackedPath = '';
 
+export function isStagingHost() {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname || '';
+  return (
+    host.endsWith('.netlify.app') ||
+    host.endsWith('.vercel.app') ||
+    host === 'localhost' ||
+    host === '127.0.0.1'
+  );
+}
+
 export function isAdminRoute(pathname) {
   const path =
     typeof pathname === 'string'
@@ -88,7 +99,7 @@ function sanitizeParams(params = {}) {
 
 export function trackPageView(pathname, search = '', title) {
   if (typeof window === 'undefined') return;
-  if (isAdminRoute(pathname)) return;
+  if (isAdminRoute(pathname) || isStagingHost()) return;
 
   const fullPath = `${pathname || '/'}${search || ''}`;
   if (lastTrackedPath === fullPath) return;
@@ -109,7 +120,7 @@ export function trackPageView(pathname, search = '', title) {
 
 export function trackEvent(eventName, params = {}) {
   if (typeof window === 'undefined') return;
-  if (isAdminRoute()) return;
+  if (isAdminRoute() || isStagingHost()) return;
 
   const safeParams = sanitizeParams(params);
 

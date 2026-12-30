@@ -48,7 +48,7 @@ app.use('/api/indexnow', indexnowRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', brand: 'Vedik Reality', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', brand: 'Vedik Realty', timestamp: new Date().toISOString() });
 });
 
 // Error handling middleware
@@ -57,7 +57,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal Server Error', details: err.message });
 });
 
-if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL && !process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
   app.listen(PORT, () => {
     console.log(`🚀 Vedik Reality Backend API running on http://localhost:${PORT}`);
   });

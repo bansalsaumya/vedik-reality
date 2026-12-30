@@ -1,29 +1,73 @@
-import sqlite3 from 'sqlite3';
-import { open } from 'sqlite';
+import { createClient } from '@libsql/client';
 import bcrypt from 'bcryptjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { FALLBACK_PROPERTIES, FALLBACK_LOCATIONS, FALLBACK_TESTIMONIALS } from '../src/data/fallbackData.js';
+import {
+  FALLBACK_PROPERTIES,
+  FALLBACK_PROJECTS,
+  FALLBACK_LOCATIONS,
+  FALLBACK_SERVICES,
+  FALLBACK_TESTIMONIALS
+} from '../src/data/fallbackData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 let dbInstance = null;
 
+function createLibsqlAdapter(client) {
+  return {
+    async exec(sql) {
+      await client.executeMultiple(sql);
+    },
+    async get(sql, params = []) {
+      const res = await client.execute({ sql, args: params });
+      return res.rows[0] ? { ...res.rows[0] } : undefined;
+    },
+    async all(sql, params = []) {
+      const res = await client.execute({ sql, args: params });
+      return res.rows.map((r) => ({ ...r }));
+    },
+    async run(sql, params = []) {
+      const res = await client.execute({ sql, args: params });
+      return {
+        lastID: res.lastInsertRowid !== undefined ? Number(res.lastInsertRowid) : 0,
+        changes: res.rowsAffected ?? 0
+      };
+    }
+  };
+}
+
 export async function getDb() {
   if (dbInstance) return dbInstance;
 
-  const dbPath = process.env.VERCEL
-    ? path.join('/tmp', 'vedik_reality.db')
-    : path.join(__dirname, '../vedik_reality.db');
+  const tursoUrl = process.env.TURSO_DATABASE_URL;
+  const tursoToken = process.env.TURSO_AUTH_TOKEN;
 
-  dbInstance = await open({
+  if (tursoUrl && tursoToken) {
+    const client = createClient({ url: tursoUrl, authToken: tursoToken });
+    const adapter = createLibsqlAdapter(client);
+    await initDb(adapter);
+    dbInstance = adapter;
+    return dbInstance;
+  }
+
+  if (process.env.VERCEL || process.env.NETLIFY || process.env.NODE_ENV === 'production') {
+    throw new Error(
+      'Persistent database configuration missing in production: TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be set.'
+    );
+  }
+
+  const { default: sqlite3 } = await import('sqlite3');
+  const { open } = await import('sqlite');
+  const dbPath = path.join(__dirname, '../vedik_reality.db');
+  const localDb = await open({
     filename: dbPath,
     driver: sqlite3.Database
   });
 
-
-  await initDb(dbInstance);
+  await initDb(localDb);
+  dbInstance = localDb;
   return dbInstance;
 }
 
@@ -137,16 +181,19 @@ async function initDb(db) {
     );
   `);
 
-  // Seed Admin if not exists
-  const defaultAdmins = ['Vedikrealty@gmail.com', 'admin@vedikreality.com'];
-  for (const adminEmail of defaultAdmins) {
-    const existingAdmin = await db.get(`SELECT * FROM admin_users WHERE LOWER(email) = LOWER(?)`, [adminEmail]);
-    if (!existingAdmin) {
-      const hashedPassword = await bcrypt.hash('admin123', 10);
-      await db.run(
-        `INSERT INTO admin_users (email, password, name) VALUES (?, ?, ?)`,
-        [adminEmail.toLowerCase(), hashedPassword, 'Vedik Reality Administrator']
-      );
+  // Seed Admin only if ADMIN_BOOTSTRAP_PASSWORD is explicitly set in environment
+  const bootstrapPass = process.env.ADMIN_BOOTSTRAP_PASSWORD;
+  if (bootstrapPass) {
+    const defaultAdmins = ['Vedikrealty@gmail.com', 'admin@vedikreality.com'];
+    for (const adminEmail of defaultAdmins) {
+      const existingAdmin = await db.get(`SELECT * FROM admin_users WHERE LOWER(email) = LOWER(?)`, [adminEmail]);
+      if (!existingAdmin) {
+        const hashedPassword = await bcrypt.hash(bootstrapPass, 10);
+        await db.run(
+          `INSERT INTO admin_users (email, password, name) VALUES (?, ?, ?)`,
+          [adminEmail.toLowerCase(), hashedPassword, 'Vedik Realty Administrator']
+        );
+      }
     }
   }
 
@@ -154,21 +201,22 @@ async function initDb(db) {
   const settingsCount = await db.get(`SELECT COUNT(*) as count FROM settings`);
   if (settingsCount.count === 0) {
     const defaultSettings = [
-      ['business_name', 'Vedik Reality'],
+      ['business_name', 'Vedik Realty'],
       ['owners', 'Deepak Lamba, Manish'],
-      ['tagline', 'Property Dealer & Real Estate Agent in Dharuhera'],
+      ['tagline', 'Residential Plots & Land Consultancy in Dharuhera'],
       ['phone', '+91 90538 48222'],
       ['alt_phone', '+91 97282 95353'],
       ['whatsapp', '919053848222'],
       ['email', 'Vedikrealty@gmail.com'],
-      ['address', 'First Floor, Anandam Awaas, SCO-02, Sector 19, Dharuhera, Haryana – 123106'],
+      ['website', 'https://vedikrealty.com/'],
+      ['address', 'SCO-02, First Floor, Anandam Awaas, Sector 19, Dharuhera, Haryana – 123106'],
       ['working_hours', 'Mon - Sat: 9:30 AM - 7:00 PM'],
       ['google_map_embed', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14068.329810577785!2d76.7972!3d28.2045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d359670000001%3A0x10b7eeec932e6005!2sSector%2019%2C%20Dharuhera%2C%20Haryana%20123106!5e0!3m2!1sen!2sin!4v1700000000000'],
       ['facebook', 'https://www.facebook.com/profile.php?id=61594850518441'],
       ['instagram', 'https://www.instagram.com/vedik_realty/'],
       ['youtube', 'https://youtube.com/@vedikreality'],
-      ['meta_default_title', 'Vedik Reality | Property Dealer & Real Estate Agent in Dharuhera'],
-      ['meta_default_description', 'Vedik Reality is a real estate consultant in Dharuhera, Haryana, helping clients explore residential and commercial properties, flats, plots and property investment opportunities. Contact us for property enquiries and professional assistance.']
+      ['meta_default_title', 'Residential Plots for Sale in Dharuhera | Vedik Realty'],
+      ['meta_default_description', 'Explore residential plots for sale in Dharuhera (Sector 3, 19 & 24) and Ekta Enclave in Bhiwadi with Vedik Realty.']
     ];
 
     for (const [key, val] of defaultSettings) {
@@ -223,65 +271,38 @@ async function initDb(db) {
     }
   }
 
-  // Seed Projects if empty
+  // Seed Projects if empty (uses authoritative FALLBACK_PROJECTS)
   const projCount = await db.get(`SELECT COUNT(*) as count FROM projects`);
   if (projCount.count === 0) {
-    const seedProjects = [
-      {
-        slug: 'anandam-awaas-anandam-estate',
-        name: 'Anandam Awaas & Anandam Estate',
-        location: 'Sector 19 & 24, Dharuhera, Haryana',
-        type: '71-Acre Residential Plot Township',
-        price_range: '72 Sq.Yds to 519 Sq.Yds Plots',
-        status: 'Ready to Construct / Registry Ready',
-        is_featured: 1,
-        description: `Anandam Awaas and Anandam Estate by MGH offer residential plot opportunities in Sector 19 & 24, Dharuhera, Haryana. Spread across a total land area of 71 acres, the projects provide multiple plot-size options for buyers looking for residential property in Dharuhera.
-
-Plot Options:
-• Anandam Awaas — 72–177 sq. yards
-• Anandam Estate — 150–519 sq. yards
-
-Why Explore This Project?
-• Residential plot options in Dharuhera
-• Located in Sector 19 & 24
-• Multiple plot-size options
-• 71-acre total project area
-• Suitable for buyers exploring property opportunities in Dharuhera`,
-        amenities: JSON.stringify(['71-Acre Integrated Township', 'Gated Security Entrance', 'In-House Temple', 'Children Play Area & Parks', 'Wide Demarcated Roads', 'Underground Utilities']),
-        images: JSON.stringify([
-          '/anandam/anandam-estate-logo.jpg',
-          '/anandam/logo.png',
-          '/anandam/housing.jpg',
-          '/anandam/gate.jpg',
-          '/anandam/temple.jpg',
-          '/anandam/park.jpg'
-        ]),
-        rera_number: 'HRERA Approved'
-      }
-    ];
-
-    for (const pr of seedProjects) {
+    for (const pr of FALLBACK_PROJECTS) {
       await db.run(
         `INSERT INTO projects (slug, name, location, type, price_range, status, is_featured, description, amenities, images, rera_number)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [pr.slug, pr.name, pr.location, pr.type, pr.price_range, pr.status, pr.is_featured, pr.description, pr.amenities, pr.images, pr.rera_number]
+        [
+          pr.slug,
+          pr.name,
+          pr.location,
+          pr.type,
+          pr.price_range,
+          pr.status,
+          pr.is_featured ?? 1,
+          pr.description,
+          JSON.stringify(pr.amenities || []),
+          JSON.stringify(pr.images || []),
+          pr.rera_number || ''
+        ]
       );
     }
   }
 
-  // Seed Services if empty
+  // Seed Services if empty (residential plots & land only)
   const servCount = await db.get(`SELECT COUNT(*) as count FROM services`);
   if (servCount.count === 0) {
-    const seedServices = [
-      ['Residential Property Advisory', 'Curated selection of high-end apartments, penthouses, and gated community villas tailored to your family requirement.', 'Home', 1],
-      ['Commercial & Corporate Advisory', 'Strategic Grade-A office spaces, retail showrooms, and high-yield commercial real estate investments.', 'Building', 1],
-      ['Investment Portfolio Advisory', 'Data-backed market insights helping HNIs and investors achieve maximum capital appreciation and rental yield.', 'TrendingUp', 1],
-      ['Property Legal & Valuation', 'End-to-end legal verification, RERA compliance check, property valuation, and smooth title transfer support.', 'ShieldCheck', 1],
-      ['Property Selling Assistance', 'Exclusively represent sellers to showcase properties to verified high-net-worth buyers with premium marketing.', 'Key', 1],
-      ['Luxury NRI Desk', 'Dedicated advisory desk for Non-Resident Indians seeking transparent property investments in India with virtual tours.', 'Globe', 1]
-    ];
-    for (const s of seedServices) {
-      await db.run(`INSERT INTO services (title, description, icon, is_active) VALUES (?, ?, ?, ?)`, s);
+    for (const s of FALLBACK_SERVICES) {
+      await db.run(
+        `INSERT INTO services (title, description, icon, is_active) VALUES (?, ?, ?, ?)`,
+        [s.title, s.description, s.icon || 'MapPin', 1]
+      );
     }
   }
 
@@ -296,24 +317,7 @@ Why Explore This Project?
     }
   }
 
-  // Seed Initial Sample Lead if empty
-  const leadCount = await db.get(`SELECT COUNT(*) as count FROM leads`);
-  if (leadCount.count === 0) {
-    await db.run(
-      `INSERT INTO leads (name, phone, email, property_title, message, source, status, notes)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        'Siddharth Malhotra',
-        '+91 98112 33445',
-        'siddharth.m@gmail.com',
-        'The Vedik Pinnacle Residences',
-        'Hi, I am looking to schedule a private site visit this Saturday afternoon for the 4 BHK apartment.',
-        'Property Detail Page',
-        'NEW',
-        'Initial inquiry received from website'
-      ]
-    );
-  }
+  // Sample lead seeding removed (real leads only)
 
   console.log('✅ SQLite Database Initialized and Seeded Successfully!');
 }

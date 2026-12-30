@@ -12,9 +12,9 @@ export default function DharuheraConnectivity() {
       color: 'border-gold-500/50 bg-cream'
     },
     {
-      title: 'Anandam Awas SCO Market',
+      title: 'Anandam Awas Sector 19',
       distance: '0 Mins (At Doorstep)',
-      desc: 'Located at SCO-02, Anandam Awaas main commercial marketplace.',
+      desc: 'Vedik Realty office at SCO-02, First Floor, Anandam Awaas, Sector 19, Dharuhera.',
       icon: Building2,
       color: 'border-gold-500/50 bg-cream'
     },

@@ -1228,38 +1228,44 @@ export default function BlogDetailPage() {
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
                     <tr className="bg-cream border-b border-borderlight text-charcoal-800 font-bold">
-                      <th className="py-3.5 px-4">Location</th>
+                      <th className="py-3.5 px-4">Sector</th>
                       <th className="py-3.5 px-4">Project</th>
-                      <th className="py-3.5 px-4">Property Type</th>
+                      <th className="py-3.5 px-4">Plot Sizes &amp; Starting Base Price</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-borderlight">
                     <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Sector 19</td>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">
+                        <Link to="/locations/sector-19-dharuhera" className="text-gold-700 hover:underline">Sector 19</Link>
+                      </td>
                       <td className="py-3 px-4">
                         <Link to="/properties/anandam-awaas-dharuhera" className="font-semibold text-gold-700 hover:underline">
-                          MGH Anandam Awaas
+                          MGH Anandam Awaas (DDJAY)
                         </Link>
                       </td>
-                      <td className="py-3 px-4">Residential Plots</td>
+                      <td className="py-3 px-4">102–177 Sq. Yards • ₹65,000/Sq.Yd (From ₹66.30 Lakh)</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Sector 3</td>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">
+                        <Link to="/locations/sector-3-dharuhera" className="text-gold-700 hover:underline">Sector 3</Link>
+                      </td>
                       <td className="py-3 px-4">
                         <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
-                          Tulip City
+                          Tulip City (DDJAY)
                         </Link>
                       </td>
-                      <td className="py-3 px-4">Residential Plots</td>
+                      <td className="py-3 px-4">125 &amp; 141 Sq. Yards • ₹75,000/Sq.Yd (From ₹93.75 Lakh)</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-4 font-semibold text-charcoal-800">Sector 24</td>
+                      <td className="py-3 px-4 font-semibold text-charcoal-800">
+                        <Link to="/locations/sector-24-dharuhera" className="text-gold-700 hover:underline">Sector 24</Link>
+                      </td>
                       <td className="py-3 px-4">
                         <Link to="/properties/anandam-estate-dharuhera" className="font-semibold text-gold-700 hover:underline">
                           Anandam Estate
                         </Link>
                       </td>
-                      <td className="py-3 px-4">Residential Plots</td>
+                      <td className="py-3 px-4">150–519 Sq. Yards • ₹55,000–₹70,000/Sq.Yd (From ₹1.05 Cr)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1670,7 +1676,15 @@ export default function BlogDetailPage() {
                 <Link to="/blog/mgh-anandam-sector-19-dharuhera-plots-price" className="font-semibold text-gold-700 hover:underline">
                   MGH Anandam Sector 19 Dharuhera project guide
                 </Link>{' '}
-                to learn more about residential plot opportunities in Sector 19.
+                or visit our{' '}
+                <Link to="/locations/sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  Sector 3 Dharuhera Location Guide
+                </Link>{' '}
+                and{' '}
+                <Link to="/properties/tulip-city-sector-3-dharuhera" className="font-semibold text-gold-700 hover:underline">
+                  Tulip City Project Page
+                </Link>
+                .
               </p>
             </section>
 
@@ -2120,13 +2134,25 @@ export default function BlogDetailPage() {
                   </li>
                 ))}
               </ul>
-              <div>
+              <div className="flex flex-wrap gap-3">
                 <Link
-                  to="/properties"
+                  to="/properties/anandam-awaas-dharuhera"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gold-500 text-white hover:text-charcoal-900 font-bold text-xs uppercase tracking-wider transition shadow-sm"
                 >
-                  <span>Explore Properties in Dharuhera</span>
+                  <span>View Anandam Awaas Plots</span>
                   <ChevronRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/locations/sector-19-dharuhera"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-borderlight hover:border-gold-500 text-charcoal-800 font-bold text-xs uppercase tracking-wider transition shadow-xs"
+                >
+                  <span>Sector 19 Location Guide</span>
+                </Link>
+                <Link
+                  to="/properties"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cream border border-borderlight hover:border-gold-500 text-charcoal-800 font-bold text-xs uppercase tracking-wider transition shadow-xs"
+                >
+                  <span>All Plots in Dharuhera</span>
                 </Link>
               </div>
             </section>

@@ -97,8 +97,8 @@ export const FALLBACK_LOCATIONS = [
     badge: 'DDJAY Residential Plots',
     image: '/anandam/gate.jpg',
     description: 'Home to Anandam Awaas offering 102 to 177 Sq.Yd DDJAY residential plots in Sector 19, Dharuhera, Haryana.',
-    seoTitle: 'Property in Sector 19 Dharuhera | Anandam Awaas Plots | Vedik Realty',
-    metaDescription: 'Explore property in Sector 19 Dharuhera including Anandam Awaas DDJAY residential plots (102 to 177 sq. yards). Contact Vedik Realty for site visits.',
+    seoTitle: 'Property in Sector 19 Dharuhera | Anandam Awas Plots (₹65,000/Sq.Yd) | Vedik Realty',
+    metaDescription: 'Explore DDJAY residential plots in Sector 19 Dharuhera at Anandam Awas (102–177 sq. yd. from ₹66.30 lakh). Compare sizes & book a site visit with Vedik Realty.',
     focusKeyword: 'Property in Sector 19 Dharuhera',
     keywords: 'Property in Sector 19 Dharuhera, Anandam Awaas Dharuhera, DDJAY plots in Sector 19 Dharuhera, Residential Plots in Sector 19 Dharuhera, Vedik Realty',
     highlights: [
@@ -124,7 +124,7 @@ export const FALLBACK_LOCATIONS = [
     image: '/anandam/gate.jpg',
     description: 'Home to Anandam Estate offering 150 to 519 Sq.Yd residential plots in Sector 24, Dharuhera, Haryana.',
     seoTitle: 'Residential Plots in Sector 24 Dharuhera | Anandam Estate | Vedik Realty',
-    metaDescription: 'Explore residential plots in Sector 24 Dharuhera at Anandam Estate (150 to 519 sq. yards). Compare size-wise indicative rates with Vedik Realty.',
+    metaDescription: 'Explore residential plots in Sector 24 Dharuhera at Anandam Estate (150–519 sq. yd., starting ₹1.05 crore). Compare size-wise indicative rates with Vedik Realty.',
     focusKeyword: 'Residential Plots in Sector 24',
     keywords: 'Residential Plots in Sector 24, Anandam Estate Sector 24, Property in Sector 24 Dharuhera, Plots in Dharuhera, Vedik Realty',
     highlights: [
@@ -149,8 +149,8 @@ export const FALLBACK_LOCATIONS = [
     badge: 'DDJAY Residential Plots',
     image: '/tulip-1.jpg',
     description: 'Home to Tulip City by Lord Venkateshwara Buildcon Pvt. Ltd. offering 125 & 141 Sq.Yd DDJAY residential plots.',
-    seoTitle: 'Property in Sector 3 Dharuhera | Tulip City Plots | Vedik Realty',
-    metaDescription: 'Explore property in Sector 3 Dharuhera including Tulip City DDJAY residential plots (125 & 141 sq. yards). Contact Vedik Realty for site visits.',
+    seoTitle: 'Property in Sector 3 Dharuhera | Tulip City DDJAY Plots | Vedik Realty',
+    metaDescription: 'Explore DDJAY residential plots in Sector 3 Dharuhera at Tulip City (125 & 141 sq. yd. at ₹75,000/sq.yd). Contact Vedik Realty for site visits.',
     focusKeyword: 'Property in Sector 3 Dharuhera',
     keywords: 'Property in Sector 3 Dharuhera, Tulip City Sector 3 Dharuhera, Residential Plots in Sector 3 Dharuhera, DDJAY plots Dharuhera, Vedik Realty',
     highlights: [

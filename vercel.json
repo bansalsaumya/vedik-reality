@@ -2,6 +2,13 @@
   "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/properties/anandam-awaas-anandam-estate-dharuhera",
+      "destination": "/properties/anandam-awaas-dharuhera",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

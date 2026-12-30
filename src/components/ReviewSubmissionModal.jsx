@@ -6,7 +6,7 @@ export default function ReviewSubmissionModal({ isOpen, onClose, onReviewSubmitt
   const [formData, setFormData] = useState({
     client_name: '',
     location: 'Dharuhera, Haryana',
-    property_purchased: 'Residential Plot / Flat',
+    property_purchased: 'Residential Plot',
     rating: 5,
     content: ''
   });

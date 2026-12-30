@@ -8,11 +8,19 @@ const router = express.Router();
 // Helper to send instant Email Alert to Owner
 const sendEmailLeadNotification = async (leadData) => {
   try {
-    const appPassword = process.env.NOTIFICATION_EMAIL_PASS || 'fwumrtvllaszldon';
+    const emailUser = process.env.NOTIFICATION_EMAIL;
+    const appPassword = process.env.NOTIFICATION_EMAIL_PASS;
+    const recipient = process.env.NOTIFICATION_RECIPIENT_EMAIL || emailUser || 'info.vedikrealty@gmail.com';
+
+    if (!emailUser || !appPassword) {
+      console.warn('Email notification skipped: NOTIFICATION_EMAIL or NOTIFICATION_EMAIL_PASS not set.');
+      return;
+    }
+
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: process.env.NOTIFICATION_EMAIL || 'info.vedikrealty@gmail.com',
+        user: emailUser,
         pass: appPassword
       },
       tls: {
@@ -21,8 +29,8 @@ const sendEmailLeadNotification = async (leadData) => {
     });
 
     const mailOptions = {
-      from: `"Vedik Realty Lead Alert" <info.vedikrealty@gmail.com>`,
-      to: 'info.vedikrealty@gmail.com',
+      from: `"Vedik Realty Lead Alert" <${emailUser}>`,
+      to: recipient,
       subject: `🚨 NEW LEAD ALERT: ${leadData.name} - ${leadData.phone}`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #FAF7F2; border: 1px solid #C59B27; border-radius: 12px;">
@@ -47,14 +55,19 @@ const sendEmailLeadNotification = async (leadData) => {
   }
 };
 
-// Helper to send instant Text SMS Alert to Mobile Phone (+91 90538 48222)
+// Helper to send instant Text SMS Alert to Mobile Phone
 const sendSmsLeadNotification = async (leadData) => {
   try {
-    const smsApiKey = process.env.FAST2SMS_API_KEY || 'Q6yxpVU3Jme8TNaj7vWsI1io5grbu9HLOD4KcG0zqFnXdCPkBRi8XkShRw7Gc1jKQVrgJyFo2esNxpD9';
+    const smsApiKey = process.env.FAST2SMS_API_KEY;
+    const smsPhone = process.env.NOTIFICATION_SMS_PHONE || '9053848222';
+    if (!smsApiKey) {
+      console.warn('SMS notification skipped: FAST2SMS_API_KEY not set.');
+      return;
+    }
 
     // Send via Fast2SMS Transactional OTP Route (Overrides DND & guarantees instant delivery)
     const otpMsg = `${leadData.name}-${leadData.phone}`;
-    const url = `https://www.fast2sms.com/dev/bulkV2?authorization=${smsApiKey}&route=otp&variables_values=${encodeURIComponent(otpMsg)}&flash=0&numbers=9053848222`;
+    const url = `https://www.fast2sms.com/dev/bulkV2?authorization=${smsApiKey}&route=otp&variables_values=${encodeURIComponent(otpMsg)}&flash=0&numbers=${smsPhone}`;
     
     const response = await fetch(url);
     const resData = await response.json();

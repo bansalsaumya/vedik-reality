@@ -146,8 +146,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-bold text-charcoal-800 text-xs uppercase tracking-wider">Email Inquiry</h4>
-                  <a href={`mailto:${settings.email || 'contact@vedikrealty.com'}`} className="text-slate-700 text-xs font-semibold hover:text-gold-700 transition-colors mt-0.5 block">
-                    {settings.email || 'contact@vedikrealty.com'}
+                  <a href={`mailto:${settings.email || 'Vedikrealty@gmail.com'}`} className="text-slate-700 text-xs font-semibold hover:text-gold-700 transition-colors mt-0.5 block">
+                    {settings.email || 'Vedikrealty@gmail.com'}
                   </a>
                 </div>
               </div>

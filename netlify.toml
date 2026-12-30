@@ -1,0 +1,35 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["sqlite3", "sqlite"]
+
+# Preserve permanent 301 redirect for archived duplicate property URL
+[[redirects]]
+  from = "/properties/anandam-awaas-anandam-estate-dharuhera"
+  to = "/properties/anandam-awaas-dharuhera"
+  status = 301
+  force = true
+
+# Route all /api/* requests to the Express Netlify Function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback (only when no pre-rendered dist/<route>/index.html or static file exists)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Staging protection: prevent search engines from indexing the temporary netlify.app staging site.
+# Remove this header block before merging to main for production on vedikrealty.com.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

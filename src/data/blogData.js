@@ -113,8 +113,8 @@ export const BLOG_POSTS = [
     id: 4,
     slug: 'mgh-anandam-sector-19-dharuhera-plots-price',
     title: 'MGH Anandam Sector 19 Dharuhera: Residential Plots, Price, Location & Project Guide',
-    metaTitle: 'MGH Anandam Sector 19 Dharuhera | Plots & Price',
-    metaDescription: 'Explore MGH Anandam Sector 19 Dharuhera, DDJAY residential plots of 102 to 177 sq. yards at ₹65,000 per gaj. Contact Vedik Realty for site visits.',
+    metaTitle: 'MGH Anandam Sector 19 Dharuhera | Plots & Price (₹65,000/Sq.Yd)',
+    metaDescription: 'Explore MGH Anandam Awas Sector 19 Dharuhera DDJAY plots (102–177 sq. yd. at ₹65,000/sq. yd., starting ₹66.30 lakh). Compare sizes & book a site visit.',
     primaryKeyword: 'MGH Anandam Dharuhera',
     secondaryKeywords: [
       'MGH Anandam Sector 19',
@@ -153,8 +153,8 @@ export const BLOG_POSTS = [
     id: 5,
     slug: 'tulip-city-sector-3-dharuhera-plots-price',
     title: 'Tulip City Sector 3 Dharuhera: Residential Plots, Price, Location & Complete Project Guide',
-    metaTitle: 'Tulip City Sector 3 Dharuhera | Residential Plots & Price',
-    metaDescription: 'Explore Tulip City Sector 3 Dharuhera, featuring 125 and 141 sq. yard DDJAY residential plots at ₹75,000 per gaj. Contact Vedik Realty for details.',
+    metaTitle: 'Tulip City Sector 3 Dharuhera | DDJAY Plots & Price (₹75,000/Sq.Yd)',
+    metaDescription: 'Explore Tulip City Sector 3 Dharuhera DDJAY residential plots (125 & 141 sq. yd. at ₹75,000/sq. yd., starting ₹93.75 lakh). Contact Vedik Realty for details.',
     primaryKeyword: 'Tulip City Dharuhera',
     secondaryKeywords: [
       'Residential Plots in Sector 3 Dharuhera',
@@ -194,8 +194,8 @@ export const BLOG_POSTS = [
     id: 6,
     slug: 'best-areas-to-buy-plots-in-dharuhera',
     title: 'Best Areas to Buy Residential Plots in Dharuhera: Sector 3, 19 & 24',
-    metaTitle: 'Best Areas to Buy Plots in Dharuhera – Sector 3, 19 & 24',
-    metaDescription: 'Explore residential plots in Dharuhera across Sector 3, Sector 19 and Sector 24. Compare locations, connectivity and property options with Vedik Realty.',
+    metaTitle: 'Best Areas to Buy Plots in Dharuhera – Sector 3, 19 & 24 Guide',
+    metaDescription: 'Compare residential plots in Dharuhera across Sector 19 (Anandam Awas), Sector 24 (Anandam Estate) & Sector 3 (Tulip City) with indicative rates.',
     primaryKeyword: 'Best areas to buy plots in Dharuhera',
     secondaryKeywords: [
       'Property in Dharuhera',
