@@ -2,6 +2,7 @@
   command = "npm run build"
   publish = "dist"
   functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
 
 [functions]
   node_bundler = "esbuild"
@@ -21,15 +22,54 @@
   status = 200
   force = true
 
-# SPA fallback (only when no pre-rendered dist/<route>/index.html or static file exists)
+# Valid client-side routes not in the 28 pre-rendered SEO HTML files
 [[redirects]]
-  from = "/*"
+  from = "/admin"
   to = "/index.html"
   status = 200
 
-# Staging protection: prevent search engines from indexing the temporary netlify.app staging site.
-# Remove this header block before merging to main for production on vedikrealty.com.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/investor-guide"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blogs"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blogs/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/property-in-dharuhera-buyers-guide-2026"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/residential-plots-in-dharuhera-buyers-checklist"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/residential-plots-in-dharuhera"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/property-investment-in-dharuhera"
+  to = "/index.html"
+  status = 200
+
+# Return real HTTP 404 for unknown URLs (pre-rendered dist/*.html files still serve 200 OK first)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

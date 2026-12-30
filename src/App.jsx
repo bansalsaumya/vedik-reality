@@ -81,6 +81,23 @@ export default function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+            <Route
+              path="*"
+              element={
+                <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16">
+                  <h1 className="font-serif text-4xl font-bold text-charcoal-900 mb-3">404 – Page Not Found</h1>
+                  <p className="text-charcoal-600 mb-6 max-w-md">
+                    The page you are looking for does not exist or may have moved.
+                  </p>
+                  <a
+                    href="/"
+                    className="px-6 py-3 bg-charcoal-900 text-white text-sm font-semibold rounded-lg hover:bg-gold-600 transition-colors"
+                  >
+                    Return to Homepage
+                  </a>
+                </div>
+              }
+            />
           </Routes>
         </Suspense>
       </main>
