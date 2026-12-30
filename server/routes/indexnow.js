@@ -6,8 +6,8 @@ import { authenticateAdmin } from '../middleware/auth.js';
 import { submitToIndexNow, getIndexNowLogs } from '../utils/indexnow.js';
 
 const router = express.Router();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __filename = import.meta?.url ? fileURLToPath(import.meta.url) : process.cwd();
+const __dirname = import.meta?.url ? path.dirname(__filename) : process.cwd();
 
 // Admin: Get recent IndexNow submission logs
 router.get('/status', authenticateAdmin, (req, res) => {

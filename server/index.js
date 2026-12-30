@@ -18,8 +18,8 @@ import { getDb } from './db.js';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __filename = import.meta?.url ? fileURLToPath(import.meta.url) : process.cwd();
+const __dirname = import.meta?.url ? path.dirname(__filename) : process.cwd();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
